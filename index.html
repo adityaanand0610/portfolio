@@ -2538,6 +2538,104 @@ header.topbar{
   #tpanel-portfolio .pf-row{ padding:14px; }
 }
 
+
+/* ===== Market State indicator ===== */
+.ms-card{ padding:20px !important; border-radius:var(--radius-xl) !important; }
+.ms-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.ms-title{ font-weight:800; font-size:17px; letter-spacing:-.01em; }
+.ms-sub{ font-size:12px; color:var(--ink-dim); margin-top:3px; } .ms-sub b{ color:var(--ink); font-family:'IBM Plex Mono',ui-monospace,monospace; }
+.ms-sub .pos,.ms-f-v.pos,.ms-edge .pos{ color:var(--teal); } .ms-sub .neg,.ms-f-v.neg,.ms-edge .neg{ color:var(--rose); }
+.ms-live{ color:var(--teal); font-weight:700; }
+.ms-refresh{ border:1px solid var(--line); background:var(--surface-raised); color:var(--ink-dim); width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer; flex:0 0 auto; }
+.ms-refresh:hover{ color:var(--ink); } .ms-refresh.spin{ animation:msSpin 1s linear infinite; } @keyframes msSpin{ to{ transform:rotate(360deg); } }
+.ms-empty{ text-align:center; color:var(--ink-dim); font-size:13px; padding:26px 10px; line-height:1.55; }
+.ms-warn{ font-size:11.5px; color:var(--rose-dim); background:var(--rose-bg); border-radius:10px; padding:6px 10px; margin-bottom:10px; }
+.ms-play{ display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--radius-lg); border:1px solid var(--line); background:var(--surface-raised); flex-wrap:wrap; }
+.ms-play.green{ background:var(--teal-bg); border-color:rgba(63,125,83,.35); } .ms-play.red{ background:var(--rose-bg); border-color:rgba(189,81,56,.35); } .ms-play.amber{ background:var(--accent-bg); border-color:rgba(192,127,44,.35); }
+.ms-light{ width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:rgba(0,0,0,.06); flex:0 0 auto; }
+.ms-light i{ width:20px; height:20px; border-radius:50%; background:var(--ink-faint); box-shadow:0 0 0 4px rgba(0,0,0,.05); }
+.ms-play.green .ms-light i{ background:var(--teal); box-shadow:0 0 14px var(--teal); } .ms-play.red .ms-light i{ background:var(--rose); box-shadow:0 0 14px var(--rose); } .ms-play.amber .ms-light i{ background:var(--accent); box-shadow:0 0 14px var(--accent); }
+.ms-play-main{ flex:1 1 260px; min-width:0; } .ms-play-h{ font-weight:800; font-size:15.5px; line-height:1.3; } .ms-play-s{ font-size:12px; color:var(--ink-dim); margin-top:4px; line-height:1.45; } .ms-play-s b{ color:var(--ink); }
+.ms-size{ min-width:130px; text-align:right; } .ms-size-lbl{ font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:700; }
+.ms-size-v{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:24px; font-weight:800; line-height:1.1; margin-top:2px; }
+.ms-size-bar{ height:5px; border-radius:4px; background:rgba(0,0,0,.09); margin:6px 0 4px; overflow:hidden; } .ms-size-bar i{ display:block; height:100%; background:var(--ink); border-radius:4px; }
+.ms-size-s{ font-size:10.5px; color:var(--ink-faint); }
+.ms-flags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.ms-flag{ font-size:11.5px; padding:4px 10px; border-radius:999px; background:var(--surface-raised); color:var(--ink-dim); border:1px solid var(--line); }
+.ms-flag.warn{ background:var(--accent-bg); color:var(--accent-dim); border-color:transparent; } .ms-flag.bad{ background:var(--rose-bg); color:var(--rose-dim); border-color:transparent; }
+.ms-grid{ display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; } @media (min-width:760px){ .ms-grid{ grid-template-columns:1fr 1fr; } }
+.ms-panel{ border:1px solid var(--line); border-radius:var(--radius-lg); padding:14px 16px 16px; text-align:center; background:var(--surface); }
+.ms-ptag{ display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); text-align:left; }
+.ms-ptag span{ font-weight:600; text-transform:none; letter-spacing:0; color:var(--ink-faint); font-size:11.5px; }
+.ms-gauge{ width:100%; max-width:230px; height:auto; margin:6px auto 0; display:block; }
+.ms-reg{ font-size:20px; font-weight:800; letter-spacing:-.01em; margin-top:2px; } .ms-reg.up{ color:var(--teal); } .ms-reg.down{ color:var(--rose); } .ms-reg.flat{ color:var(--accent-dim); }
+.ms-reg-sub{ font-size:12px; color:var(--ink-faint); margin-top:2px; font-family:'IBM Plex Mono',ui-monospace,monospace; }
+.ms-lv{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; margin-top:10px; font-size:11.5px; color:var(--ink-faint); } .ms-lv b{ color:var(--ink); font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:600; }
+.ms-note{ margin-top:10px; font-size:12.5px; color:var(--ink-dim); line-height:1.5; text-align:left; background:var(--surface-raised); border-radius:12px; padding:9px 12px; }
+.ms-phase{ margin-top:8px; font-size:11.5px; color:var(--ink-faint); text-align:left; }
+.ms-why{ margin-top:14px; border-top:1px dashed var(--line); padding-top:10px; } .ms-why summary{ cursor:pointer; font-weight:700; font-size:13px; color:var(--ink-dim); padding:4px 0; }
+.ms-why-grid{ display:grid; grid-template-columns:1fr; gap:18px; margin-top:12px; } @media (min-width:760px){ .ms-why-grid{ grid-template-columns:1fr 1fr; } }
+.ms-h{ font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); margin-bottom:8px; } .ms-h-s{ font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-faint); }
+.ms-f{ margin-bottom:11px; } .ms-f-top{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; } .ms-f-v{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; }
+.ms-f-track{ position:relative; height:6px; border-radius:4px; background:var(--surface-raised); margin:5px 0 3px; } .ms-f-mid{ position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--ink-faint); opacity:.6; }
+.ms-f-track b{ position:absolute; top:0; bottom:0; border-radius:4px; } .ms-f-track b.pos{ background:var(--teal); } .ms-f-track b.neg{ background:var(--rose); }
+.ms-f-txt{ font-size:11.5px; color:var(--ink-faint); line-height:1.4; }
+.ms-hist-lbl{ margin-top:16px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-dim); }
+.ms-hist{ display:flex; gap:3px; margin-top:8px; } .ms-hist i{ flex:1; height:22px; border-radius:4px; background:var(--ink-faint); min-width:3px; } .ms-hist i.up{ background:var(--teal); } .ms-hist i.down{ background:var(--rose); } .ms-hist i.flat{ background:var(--accent); }
+.ms-edge{ width:100%; border-collapse:collapse; font-size:12.5px; } .ms-edge th{ text-align:right; font-size:10.5px; color:var(--ink-faint); font-weight:700; padding:4px 6px; } .ms-edge th:first-child, .ms-edge td:first-child{ text-align:left; }
+.ms-edge td{ text-align:right; padding:7px 6px; border-top:1px solid var(--line); font-family:'IBM Plex Mono',ui-monospace,monospace; } .ms-edge td:first-child{ font-family:inherit; }
+.ms-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; background:var(--ink-faint); } .ms-dot.up,.ms-dot.with{ background:var(--teal); } .ms-dot.down,.ms-dot.against{ background:var(--rose); } .ms-dot.flat{ background:var(--accent); }
+.ms-hint{ font-size:11.5px; color:var(--ink-faint); line-height:1.5; }
+.ms-fill{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 10px; } .ms-fill-st{ font-size:11.5px; color:var(--ink-faint); }
+#tpanel-overview > #msCard{ grid-column:1 / -1; }
+@media (max-width:560px){ .ms-size{ text-align:left; width:100%; } .ms-card{ padding:16px !important; } }
+
+
+/* ===== Market Breadth ===== */
+.bd-card,.bd-onb{ padding:20px !important; border-radius:var(--radius-xl) !important; }
+.bd-onb a{ color:var(--accent-dim); font-weight:600; }
+.bd-steps{ display:grid; gap:10px; margin:16px 0; } .bd-steps > div{ display:flex; gap:12px; align-items:flex-start; font-size:13px; line-height:1.5; color:var(--ink-dim); }
+.bd-steps span{ min-width:0; flex:1; }
+.bd-steps b{ flex:0 0 24px; height:24px; border-radius:50%; background:var(--accent-bg); color:var(--accent-dim); display:grid; place-items:center; font-size:12px; }
+.bd-import-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:8px 0; }
+.bd-file{ cursor:pointer; display:inline-flex; align-items:center; }
+.bd-paste{ width:100%; min-height:70px; border:1px solid var(--line); border-radius:12px; background:var(--surface-raised); color:var(--ink); padding:10px 12px; font:inherit; font-size:12.5px; margin:6px 0 10px; resize:vertical; }
+.bd-primary{ background:var(--accent) !important; color:var(--accent-ink) !important; border-color:transparent !important; }
+.bd-prog{ height:6px; border-radius:4px; background:var(--surface-raised); overflow:hidden; margin:8px 0 6px; } .bd-prog i{ display:block; height:100%; background:var(--accent); border-radius:4px; transition:width .3s; }
+.bd-hero{ display:grid; grid-template-columns:1fr; gap:14px; align-items:center; border:1px solid var(--line); border-radius:var(--radius-lg); padding:14px 16px; background:var(--surface); margin-top:6px; }
+@media (min-width:860px){ .bd-hero{ grid-template-columns:260px 1fr; } }
+.bd-hero-g{ text-align:center; }
+.bd-chips{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } @media (min-width:560px){ .bd-chips{ grid-template-columns:repeat(3,minmax(0,1fr)); } } @media (min-width:1000px){ .bd-hero .bd-chips{ grid-template-columns:repeat(3,minmax(0,1fr)); } .bd-tech .bd-chips{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.bd-chip{ background:var(--surface-raised); border-radius:12px; padding:10px 12px; min-width:0; } .bd-chip span{ display:block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); }
+.bd-chip b{ display:block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:19px; margin-top:3px; } .bd-chip b.pos{ color:var(--teal); } .bd-chip b.neg{ color:var(--rose); } .bd-chip small{ font-size:11px; color:var(--ink-faint); }
+.bd-ad{ margin-top:14px; } .bd-ad-bar{ display:flex; height:16px; border-radius:8px; overflow:hidden; background:var(--surface-raised); } .bd-ad-bar i{ display:block; height:100%; } .bd-ad-bar .adv{ background:var(--teal); } .bd-ad-bar .unch{ background:var(--ink-faint); opacity:.5; } .bd-ad-bar .dec{ background:var(--rose); }
+.bd-ad-lbl{ display:flex; justify-content:space-between; font-size:12px; margin-top:6px; font-family:'IBM Plex Mono',ui-monospace,monospace; color:var(--ink-dim); } .bd-ad-lbl .pos{ color:var(--teal); } .bd-ad-lbl .neg{ color:var(--rose); }
+.bd-grid2{ display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px; } @media (min-width:860px){ .bd-grid2{ grid-template-columns:1fr 1fr; } }
+.bd-sub{ border:1px solid var(--line); border-radius:var(--radius-lg); padding:14px 16px; background:var(--surface); min-width:0; } .bd-tech{ margin-top:14px; }
+.bd-hist{ display:flex; align-items:flex-end; gap:5px; height:150px; margin-top:8px; } .bd-hcol{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; min-width:0; }
+.bd-hcol i{ display:block; width:100%; border-radius:4px 4px 0 0; } .bd-hcol i.pos{ background:var(--teal); } .bd-hcol i.neg{ background:var(--rose); }
+.bd-hv{ font-size:10.5px; font-family:'IBM Plex Mono',ui-monospace,monospace; color:var(--ink-dim); margin-bottom:3px; } .bd-hl{ font-size:9.5px; color:var(--ink-faint); margin-top:5px; white-space:nowrap; }
+.bd-spark{ width:100%; height:54px; display:block; margin-top:6px; }
+.bd-tech-head{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start; } .bd-tech-ctl{ display:flex; gap:8px; align-items:center; } .bd-tech-ctl select{ border:1px solid var(--line); background:var(--surface-raised); color:var(--ink); border-radius:10px; padding:6px 8px; font:inherit; font-size:12px; }
+.bd-bars{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; } @media (min-width:700px){ .bd-bars{ grid-template-columns:repeat(3,1fr); } }
+.bd-bar-top{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; } .bd-bar-top b{ font-family:'IBM Plex Mono',ui-monospace,monospace; }
+.bd-bar-track{ position:relative; height:10px; border-radius:6px; background:var(--surface-raised); margin:6px 0 4px; overflow:hidden; } .bd-bar-track i{ display:block; height:100%; border-radius:6px; } .bd-bar-track u{ position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--ink-faint); opacity:.7; }
+.bd-bar-sub{ font-size:11px; color:var(--ink-faint); }
+.bd-mv{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); cursor:pointer; font-size:12.5px; } .bd-mv:first-of-type{ border-top:none; } .bd-mv:hover .bd-mv-s{ color:var(--accent-dim); }
+.bd-mv-s{ font-weight:700; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; } .bd-mv-px,.bd-mv-p{ font-family:'IBM Plex Mono',ui-monospace,monospace; } .bd-mv-px{ color:var(--ink-dim); } .bd-mv-p{ min-width:64px; text-align:right; font-weight:700; } .bd-mv-p.pos{ color:var(--teal); } .bd-mv-p.neg{ color:var(--rose); }
+.bd-auto{ font-size:12px; color:var(--ink-dim); display:inline-flex; align-items:center; gap:6px; }
+.ms-flag-btn{ cursor:pointer; font:inherit; font-size:11.5px; border:1px solid var(--line); }
+@media (max-width:560px){ .bd-card,.bd-onb{ padding:16px !important; } .bd-hl{ font-size:8.5px; } .bd-hv{ font-size:9.5px; } }
+
+
+.ms-risk{ margin-top:8px; font-size:11px; color:var(--ink-dim); line-height:1.5; } .ms-risk b{ font-family:'IBM Plex Mono',ui-monospace,monospace; color:var(--ink); }
+.ms-risk input{ width:48px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); padding:1px 4px; font:inherit; font-size:11px; }
+.fv-ms-chip{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; border:1px solid var(--line); background:var(--surface-raised); margin-bottom:12px; cursor:pointer; }
+.fv-ms-chip.green{ background:var(--teal-bg); border-color:rgba(63,125,83,.3); } .fv-ms-chip.red{ background:var(--rose-bg); border-color:rgba(189,81,56,.3); } .fv-ms-chip.amber{ background:var(--accent-bg); border-color:rgba(192,127,44,.3); }
+.fv-ms-chip .ms-d{ width:12px; height:12px; border-radius:50%; background:var(--ink-faint); flex:0 0 auto; } .fv-ms-chip.green .ms-d{ background:var(--teal); box-shadow:0 0 10px var(--teal); } .fv-ms-chip.red .ms-d{ background:var(--rose); box-shadow:0 0 10px var(--rose); } .fv-ms-chip.amber .ms-d{ background:var(--accent); box-shadow:0 0 10px var(--accent); }
+.fv-ms-t{ flex:1; min-width:0; font-size:13px; line-height:1.35; } .fv-ms-t span{ display:block; font-size:11.5px; color:var(--ink-dim); margin-top:1px; }
+.fv-ms-s{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:800; font-size:17px; text-align:right; line-height:1.1; } .fv-ms-s small{ display:block; font-family:inherit; font-size:9.5px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; }
+
 /* P&L: sticky period filter + side-by-side chart groups */
 .pl-toolbar{ display:flex; align-items:center; gap:10px; margin:0 0 2px; overflow-x:auto; scrollbar-width:none; }
 .pl-toolbar::-webkit-scrollbar{ display:none; }
@@ -3285,6 +3383,7 @@ body.sidebar-open{ overflow:hidden; }
   <button class="tab-btn tab-sub" type="button" data-tnav="portfolio"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="tab-label">Portfolio</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="pnl"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M9 4c5 0 5 7 0 7H6l8 9"/></svg></span><span class="tab-label">P&amp;L</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="chart"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="7" rx="1"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg></span><span class="tab-label">Chart</span></button>
+  <button class="tab-btn tab-sub" type="button" data-tnav="breadth"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="tab-label">Breadth</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="history"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="tab-label">Trades</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="calendar"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="tab-label">Calendar</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="analytics"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span class="tab-label">Analysis</span></button>
@@ -3357,6 +3456,7 @@ body.sidebar-open{ overflow:hidden; }
           <div><div class="fv-panel-title">Market pulse</div><div class="fv-panel-sub" id="fvPulseSub">How is the market feeling today?</div></div>
           <button class="fv-mini-btn" id="fvPulseNote" type="button">📝 Trade note</button>
         </div>
+        <div class="fv-ms-chip" id="fvMsChip" style="display:none;" role="button" tabindex="0"></div>
         <div class="fv-pulse-moods" id="fvPulseMoods"></div>
         <div class="fv-pulse-ctl">
           <div><span class="fv-seg-lbl">Index</span><span class="fv-seg" id="fvPulseTrend"><button type="button" data-v="up">↗ Up</button><button type="button" data-v="side">→ Side</button><button type="button" data-v="down">↘ Down</button></span></div>
@@ -3441,6 +3541,7 @@ body.sidebar-open{ overflow:hidden; }
         <button class="trade-subnav-btn" data-tpanel="portfolio">Portfolio</button>
         <button class="trade-subnav-btn" data-tpanel="pnl">P&amp;L</button>
         <button class="trade-subnav-btn" data-tpanel="chart">Chart</button>
+        <button class="trade-subnav-btn" data-tpanel="breadth">Breadth</button>
         <button class="trade-subnav-btn" data-tpanel="history">Trades</button>
         <button class="trade-subnav-btn" data-tpanel="analytics">Analysis</button>
         <button class="trade-subnav-btn entry-btn" data-tpanel="entry">+ New Trade</button>
@@ -3454,6 +3555,7 @@ body.sidebar-open{ overflow:hidden; }
 </div>
 <div class="trade-panel active" id="tpanel-overview">
       <div id="tdDailyLimitBanner"></div>
+      <div class="td-card ms-card" id="msCard"></div>
       <div class="td-hero-card" id="tdHeroCard"></div>
       <div class="td-stat-grid" id="tdOverviewStats"></div>
       <div class="td-card" id="tdEquityCard">
@@ -3663,6 +3765,8 @@ body.sidebar-open{ overflow:hidden; }
       </div>
 </div></div>
 </div>
+
+    <div class="trade-panel" id="tpanel-breadth"><div id="bdRoot"></div></div>
 
     <div class="trade-panel" id="tpanel-chart">
       <div class="bk-live-row">
@@ -3953,6 +4057,7 @@ body.sidebar-open{ overflow:hidden; }
             <div class="modal-field"><label>Nifty / index trend</label><div class="picker-row" id="trIdxTrend"><div class="picker-btn" data-val="up" style="width:auto; padding:0 12px;">↗ Up</div><div class="picker-btn" data-val="side" style="width:auto; padding:0 12px;">→ Sideways</div><div class="picker-btn" data-val="down" style="width:auto; padding:0 12px;">↘ Down</div></div></div>
             <div class="modal-field"><label>Volatility</label><div class="picker-row" id="trMktVol"><div class="picker-btn" data-val="calm" style="width:auto; padding:0 12px;">Calm</div><div class="picker-btn" data-val="normal" style="width:auto; padding:0 12px;">Normal</div><div class="picker-btn" data-val="wild" style="width:auto; padding:0 12px;">Wild</div></div></div>
           </div>
+          <div class="ms-fill"><button type="button" class="fv-mini-btn" id="trMsFill">⚡ Fill from Market State</button><span id="trMsFillSt" class="ms-fill-st">Auto-reads Nifty trend, VIX and today's session</span></div>
           <div class="modal-field"><label>Sector strength</label><div class="picker-row" id="trSectorStr"><div class="picker-btn" data-val="strong" style="width:auto; padding:0 12px;">Strong</div><div class="picker-btn" data-val="neutral" style="width:auto; padding:0 12px;">Neutral</div><div class="picker-btn" data-val="weak" style="width:auto; padding:0 12px;">Weak</div></div></div>
           <div class="tr-risk-indicator" id="trAlignInd" style="display:none;"></div>
       </div></details>
@@ -4923,6 +5028,7 @@ body.sidebar-open{ overflow:hidden; }
     setChips('trPartialExitReasonChips', []);
     trUpdates = []; if(trNotesW) trNotesW.render();
     fvPrefillMoodFromPulse();
+    try{ msAutoFill(); }catch(e){}
     updatePartialExitAvailability();
   }
 
@@ -11689,11 +11795,771 @@ body.sidebar-open{ overflow:hidden; }
     if(bkReady()) bkTestConnection();
   }
 
+  /* =====================================================================
+     MARKET STATE ENGINE — swing (daily) + intraday regime for Nifty 50
+     Pure functions: take candles, return scores / labels / playbook.
+     ===================================================================== */
+  var MS = (function(){
+    function clamp(x, a, b){ a = a===undefined?-1:a; b = b===undefined?1:b; return x<a?a:(x>b?b:x); }
+    function sma(a, n, end){ end = end===undefined ? a.length : end; if(end<n) return null; var s = 0; for(var i=end-n;i<end;i++) s += a[i]; return s/n; }
+    function emaSeries(a, n){ var k = 2/(n+1), out = [], e = null; for(var i=0;i<a.length;i++){ e = e===null ? a[i] : a[i]*k + e*(1-k); out.push(e); } return out; }
+    function rsi(c, n){ n = n||14; if(c.length<n+1) return null; var g = 0, l = 0, i;
+      for(i=1;i<=n;i++){ var d = c[i]-c[i-1]; if(d>=0) g += d; else l -= d; } g /= n; l /= n;
+      for(i=n+1;i<c.length;i++){ var d2 = c[i]-c[i-1]; g = (g*(n-1) + (d2>0?d2:0))/n; l = (l*(n-1) + (d2<0?-d2:0))/n; }
+      return l===0 ? 100 : 100 - 100/(1+g/l); }
+    function trSeries(b){ return b.map(function(x,i){ var pc = i? b[i-1].c : x.o; return Math.max(x.h-x.l, Math.abs(x.h-pc), Math.abs(x.l-pc)); }); }
+    function atr(b, n, end){ n = n||14; end = end===undefined ? b.length : end; if(end<n+1) return null; var tr = trSeries(b), a = 0, i;
+      for(i=1;i<=n;i++) a += tr[i]; a /= n; for(i=n+1;i<end;i++) a = (a*(n-1)+tr[i])/n; return a; }
+    function pct(a, b){ return b ? (a/b-1)*100 : 0; }
+    function lerp(x, x0, x1, y0, y1){ if(x<=x0) return y0; if(x>=x1) return y1; return y0 + (y1-y0)*(x-x0)/(x1-x0); }
+    function sgn(x){ return x>0?1:(x<0?-1:0); }
+    function fmt(n, d){ return Number(n).toLocaleString('en-IN', {maximumFractionDigits: d===undefined?0:d, minimumFractionDigits: d||0}); }
+
+    // ---------- swing: needs ≥ 60 daily bars ({date,o,h,l,c}) ----------
+    // opts.vix {ltp, chg5}, opts.mid / opts.small = arrays of closes, opts.lite = skip vix/breadth (history backfill)
+    function swing(bars, opts){
+      opts = opts || {};
+      var n = bars.length; if(n<60) return null;
+      var c = bars.map(function(x){ return x.c; }), last = c[n-1];
+      var A = atr(bars, 14) || last*0.01, atrPct = A/last*100;
+      var e20 = emaSeries(c, 20), e20n = e20[n-1], e20p = e20[n-6];
+      var s50 = sma(c, 50), s200 = n>=200 ? sma(c, 200) : null;
+      var parts = [], flags = [];
+      // 1. trend
+      var a = clamp((last-e20n)/A/2.5), b = clamp((last-s50)/A/5), cc = s200!==null ? clamp((last-s200)/A/10) : null;
+      var align = (e20n>s50?1:-1)*0.5 + (s200!==null ? (s50>s200?1:-1)*0.5 : 0);
+      var slope = clamp((e20n-e20p)/A/1.5);
+      var tr = s200!==null ? 0.25*a + 0.2*b + 0.2*cc + 0.15*align + 0.2*slope : (0.3*a + 0.3*b + 0.15*align + 0.25*slope);
+      var trTxt = 'Nifty '+fmt(last)+' is '+(last>e20n?'above':'below')+' 20EMA'+' · '+(last>s50?'above':'below')+' 50DMA'+(s200!==null ? ' · '+(last>s200?'above':'below')+' 200DMA' : '');
+      parts.push({k:'trend', label:'Trend', w:0.35, s:clamp(tr), txt:trTxt});
+      // 2. momentum
+      var r = rsi(c, 14), roc10 = pct(last, c[n-11]);
+      var mom = 0.6*clamp(((r===null?50:r)-50)/20) + 0.4*clamp(roc10/(atrPct*3));
+      parts.push({k:'momentum', label:'Momentum', w:0.20, s:clamp(mom), txt:'RSI '+(r===null?'–':r.toFixed(0))+' · 10-day '+(roc10>=0?'+':'')+roc10.toFixed(1)+'%'});
+      // 3. structure
+      var look = c.slice(-20), hh = Math.max.apply(null, bars.slice(-20).map(function(x){ return x.h; })), ll = Math.min.apply(null, bars.slice(-20).map(function(x){ return x.l; }));
+      var posIn = hh>ll ? (last-ll)/(hh-ll) : 0.5;
+      var hi252 = Math.max.apply(null, bars.slice(-252).map(function(x){ return x.h; })), dd = pct(last, hi252);
+      var ddS = lerp(dd, -12, -2, -1, 1);
+      var st = 0.65*(posIn-0.5)*2 + 0.35*ddS;
+      parts.push({k:'structure', label:'Structure', w:0.15, s:clamp(st), txt:'In '+Math.round(posIn*100)+'% of 20-day range · '+(dd>-0.5?'at':fmt(Math.abs(dd),1)+'% below')+' 52-wk high'});
+      // 4. participation (mid / small caps)
+      if(!opts.lite){
+        var ps = [], pt = [];
+        [['Midcap', opts.mid], ['Smallcap', opts.small]].forEach(function(p){
+          var arr = p[1]; if(!arr || arr.length<25) return;
+          var r10 = pct(arr[arr.length-1], arr[arr.length-11]), e = emaSeries(arr, 20), above = arr[arr.length-1] > e[e.length-1];
+          var rel = r10 - roc10;
+          ps.push(0.45*clamp(r10/5) + 0.35*(above?1:-1) + 0.2*clamp(rel/3)); pt.push(p[0]+(above?' ↑':' ↓')+' '+(r10>=0?'+':'')+r10.toFixed(1)+'%');
+        });
+        var bb = opts.breadth, bl = [];
+        if(bb){ if(bb.adPct!=null) bl.push(clamp((bb.adPct-50)/25)); if(bb.p50!=null) bl.push(clamp((bb.p50-50)/30)); if(bb.p200!=null) bl.push(clamp((bb.p200-50)/30)); }
+        if(bl.length){ var bs = bl.reduce(function(x,y){ return x+y; },0)/bl.length; ps.push(bs, bs); pt.push('All-stock breadth'+(bb.adPct!=null?' '+bb.adPct.toFixed(0)+'% adv':'')+(bb.p50!=null?' · '+bb.p50.toFixed(0)+'% >50DMA':'')); }
+        if(ps.length) parts.push({k:'breadth', label:'Participation', w:0.15, s:clamp(ps.reduce(function(x,y){ return x+y; },0)/ps.length), txt:pt.join(' · ')+(bl.length?'':' (10d)')});
+        // 5. fear / volatility
+        var v = opts.vix, vs = null, vt = '';
+        if(v && v.ltp>0){
+          vs = v.ltp<=12 ? 0.6 : v.ltp<=15 ? lerp(v.ltp,12,15,0.6,0.25) : v.ltp<=18 ? lerp(v.ltp,15,18,0.25,-0.1) : v.ltp<=22 ? lerp(v.ltp,18,22,-0.1,-0.5) : v.ltp<=28 ? lerp(v.ltp,22,28,-0.5,-0.9) : -1;
+          if(v.chg5!==undefined && v.chg5!==null){ vs += v.chg5>10 ? -0.25 : (v.chg5<-10 ? 0.2 : 0); }
+          vt = 'India VIX '+v.ltp.toFixed(1)+(v.chg5!=null ? ' ('+(v.chg5>=0?'+':'')+v.chg5.toFixed(0)+'% 5d)' : '');
+        }else{
+          var atrs = []; for(var i=60;i<=n;i++){ var q = atr(bars.slice(0,i),14); if(q) atrs.push(q/c[i-1]*100); }
+          var avg = atrs.length ? atrs.reduce(function(x,y){ return x+y; },0)/atrs.length : atrPct, ratio = atrPct/avg;
+          vs = ratio<0.8 ? 0.3 : ratio<1.2 ? 0 : ratio<1.5 ? -0.35 : -0.7; vt = 'ATR '+atrPct.toFixed(2)+'% · '+ratio.toFixed(1)+'× its average (no VIX)';
+        }
+        parts.push({k:'fear', label:'Volatility', w:0.15, s:clamp(vs), txt:vt});
+      }
+      var W = 0, S = 0; parts.forEach(function(p){ W += p.w; S += p.w*p.s; });
+      var score = Math.round(S/W*100);
+      // flags
+      var ext = (last-e20n)/A;
+      var overbought = (r!==null && r>72) || ext>3.5, oversold = (r!==null && r<30) || ext<-3.5;
+      // squeeze: Bollinger width percentile over last 120 bars
+      var bw = []; for(var j=Math.max(20,n-120); j<=n; j++){ var seg = c.slice(j-20,j), m = seg.reduce(function(x,y){ return x+y; },0)/20, sd = Math.sqrt(seg.reduce(function(x,y){ return x+(y-m)*(y-m); },0)/20); bw.push(4*sd/m); }
+      var curW = bw[bw.length-1], rank = bw.filter(function(x){ return x<=curW; }).length/bw.length;
+      var squeeze = rank<=0.2;
+      var vixHigh = opts.vix && opts.vix.ltp>=20, vixPanic = opts.vix && opts.vix.ltp>=26;
+      var volElev = vixHigh || (!opts.vix && parts.some(function(p){ return p.k==='fear' && p.s<=-0.35; })) || atrPct>1.6;
+      var regime, tone, size, light, favour, avoid, stops;
+      var pullback = score>-30 && score<55 && last<e20n && last>=s50*0.985 && e20n>s50;
+      if(score>=55){ regime = overbought ? 'Strong Uptrend · Stretched' : 'Strong Uptrend'; }
+      else if(pullback){ regime = 'Pullback in Uptrend'; }
+      else if(score>=20){ regime = overbought ? 'Uptrend · Extended' : 'Uptrend'; }
+      else if(score>-20){ regime = squeeze ? 'Coiling · Squeeze' : 'Range / Choppy'; }
+      else if(score>-55){ regime = last>e20n ? 'Relief Bounce in Downtrend' : 'Downtrend'; }
+      else { regime = oversold ? 'Strong Downtrend · Oversold' : (last>e20n ? 'Relief Bounce in Downtrend' : 'Strong Downtrend'); }
+      var table = {
+        'Strong Uptrend':               {tone:'up',   size:100, light:'green', favour:'Breakouts and shallow pullbacks to the 10/20 EMA in leaders; hold winners, trail under the 10 EMA.', avoid:'Fading strength or shorting.'},
+        'Strong Uptrend · Stretched':   {tone:'up',   size:70,  light:'amber', favour:'Buy only tight bases / flags; take partial profits into strength.', avoid:'Chasing extended candles; adding at highs.'},
+        'Uptrend':                      {tone:'up',   size:100, light:'green', favour:'Pullback buys at 20 EMA / base breakouts with volume; swing positions are fine.', avoid:'Counter-trend shorts.'},
+        'Uptrend · Extended':           {tone:'up',   size:60,  light:'amber', favour:'Wait for a pullback; book partials; keep stops tight.', avoid:'Fresh breakout buys far from the 20 EMA.'},
+        'Pullback in Uptrend':          {tone:'up',   size:70,  light:'amber', favour:'Watch the 20/50 support — buy relative-strength leaders only after the hold is confirmed.', avoid:'Catching falling knives before support shows.'},
+        'Range / Choppy':               {tone:'flat', size:50,  light:'amber', favour:'Trade the edges of the range, quick targets, smaller size; intraday over swing.', avoid:'Breakout chasing (most fail) and overnight risk.'},
+        'Coiling · Squeeze':            {tone:'flat', size:50,  light:'amber', favour:'Prepare watchlist; take the first decisive expansion with a starter position.', avoid:'Big size before direction is clear.'},
+        'Relief Bounce in Downtrend':   {tone:'down', size:40,  light:'amber', favour:'Quick intraday long scalps; shorts on rallies into the 20 EMA.', avoid:'Holding swing longs; assuming the bottom is in.'},
+        'Downtrend':                    {tone:'down', size:25,  light:'red',   favour:'Mostly cash; intraday only; short rallies into resistance.', avoid:'New swing longs; averaging down.'},
+        'Strong Downtrend':             {tone:'down', size:15,  light:'red',   favour:'Capital protection. Only A+ intraday setups at minimum size.', avoid:'Bottom-fishing and swing longs.'},
+        'Strong Downtrend · Oversold':  {tone:'down', size:25,  light:'red',   favour:'Expect sharp bounces — trade them intraday, don\'t marry them.', avoid:'Swing longs until a base forms.'}
+      };
+      var row = table[regime] || table['Range / Choppy'];
+      size = row.size; tone = row.tone; light = row.light; favour = row.favour; avoid = row.avoid;
+      if(volElev){ size = Math.round(size*0.75/5)*5; flags.push({t:'warn', x:'Volatility elevated — widen stops, cut size'}); if(light==='green') light = 'amber'; }
+      if(vixPanic){ size = Math.min(size, 25); flags.push({t:'bad', x:'VIX in panic zone (≥26) — capital protection first'}); light = 'red'; }
+      if(overbought) flags.push({t:'warn', x:'Overbought / extended from 20 EMA ('+ext.toFixed(1)+' ATR)'});
+      if(oversold) flags.push({t:'info', x:'Oversold / stretched below 20 EMA — bounces are violent both ways'});
+      if(squeeze) flags.push({t:'info', x:'Volatility squeeze — expansion likely, direction unknown'});
+      return {score:score, regime:regime, tone:tone, light:light, size:size, favour:favour, avoid:avoid, flags:flags, parts:parts, last:last, atrPct:atrPct, rsi:r, e20:e20n, s50:s50, s200:s200, date:bars[n-1].date, coverage:parts.length};
+    }
+
+    // ---------- intraday: today's 15m bars ({t,o,h,l,c}), prev daily close, daily atrPct ----------
+    function intraday(bars, prevClose, atrPct, opts){
+      opts = opts || {};
+      if(!bars || !bars.length || !prevClose) return null;
+      var o = bars[0].o, last = bars[bars.length-1].c, H = Math.max.apply(null, bars.map(function(b){ return b.h; })), L = Math.min.apply(null, bars.map(function(b){ return b.l; }));
+      var chg = pct(last, prevClose), gap = pct(o, prevClose), ap = atrPct || 1;
+      var orBars = bars.slice(0, 2), ORH = Math.max.apply(null, orBars.map(function(b){ return b.h; })), ORL = Math.min.apply(null, orBars.map(function(b){ return b.l; }));
+      var twap = bars.reduce(function(s,b){ return s + (b.h+b.l+b.c)/3; }, 0)/bars.length;
+      var posR = H>L ? (last-L)/(H-L) : 0.5, rangePct = pct(H, L), rangeX = rangePct/ap;
+      var k = bars.slice(-4), slope = k.length>1 ? pct(k[k.length-1].c, k[0].o) : 0;
+      var orState = bars.length<=2 ? 0 : (last>ORH ? 1 : (last<ORL ? -1 : clamp((last-(ORH+ORL)/2)/((ORH-ORL)||1)*0.5)));
+      var parts = [
+        {k:'day',  label:'Day move',   w:0.30, s:clamp(chg/(ap*0.7)), txt:(chg>=0?'+':'')+chg.toFixed(2)+'% vs prev close ('+(chg/ap).toFixed(1)+'× daily ATR)'},
+        {k:'twap', label:'vs Day average', w:0.20, s:clamp(pct(last, twap)/(ap*0.35)), txt:'Price '+(last>=twap?'above':'below')+' day average '+fmt(twap)},
+        {k:'orb',  label:'Opening range', w:0.20, s:orState, txt: bars.length<=2 ? 'Opening range still forming (till 9:45)' : (last>ORH?'Above':last<ORL?'Below':'Inside')+' opening range '+fmt(ORL)+'–'+fmt(ORH)},
+        {k:'pos',  label:'Range position', w:0.15, s:(posR-0.5)*2, txt:'Trading in '+Math.round(posR*100)+'% of today\'s range'},
+        {k:'mom',  label:'Last hour drift', w:0.15, s:clamp(slope/(ap*0.25)), txt:(slope>=0?'+':'')+slope.toFixed(2)+'% over last '+k.length+' bars'}
+      ];
+      var W = 0, S = 0; parts.forEach(function(p){ W += p.w; S += p.w*p.s; });
+      var score = Math.round(S/W*100);
+      var mins = opts.minutes; // minutes since midnight IST of the last bar end (optional)
+      var phase = '';
+      if(mins!==undefined){ phase = mins<585 ? 'Pre-open' : mins<615 ? 'Opening drive (9:15–10:15 is the noisiest hour)' : mins<690 ? 'Morning session' : mins<810 ? 'Mid-day lull — low edge, avoid forcing trades' : mins<870 ? 'Afternoon session' : mins<=930 ? 'Closing hour — trends resolve, positioning for overnight' : 'Session closed'; }
+      var filled = (gap>0 && last<=prevClose) || (gap<0 && last>=prevClose);
+      var type, guide;
+      if(bars.length<=2){ type = 'Opening — wait'; guide = 'Let the 9:15–9:45 range form; trade the break, not the first candle.'; }
+      else if(Math.abs(gap)>=ap*0.5 && filled){ type = 'Gap '+(gap>0?'Up':'Down')+' Failed'; guide = 'Gap has filled — fade-the-gap day; trade with the fill, not the open.'; }
+      else if(Math.abs(score)>=45 && rangeX>=0.5 && ((score>0 && posR>=0.65) || (score<0 && posR<=0.35))){ type = score>0 ? 'Trend Day ↑' : 'Trend Day ↓'; guide = score>0 ? 'Buy dips toward the day average / ORH; don\'t fade strength; trail stops under higher lows.' : 'Sell rallies toward the day average / ORL; avoid bottom-fishing; trail above lower highs.'; }
+      else if(rangeX<0.45 && bars.length>=8){ type = 'Range / Choppy Day'; guide = 'Fade the extremes of the range with small size and quick targets; skip breakouts until range expands.'; }
+      else if(Math.abs(score)>=20){ type = score>0 ? 'Bullish Bias' : 'Bearish Bias'; guide = score>0 ? 'Prefer long setups on pullbacks; short only with strong confirmation.' : 'Prefer short setups on bounces; longs only at clear support with confirmation.'; }
+      else { type = 'Balanced / Two-way'; guide = 'No edge from direction — be selective, reduce size, wait for a break of the day range.'; }
+      var label = score>=45 ? 'Bullish' : score>=15 ? 'Mild Bullish' : score>-15 ? 'Neutral' : score>-45 ? 'Mild Bearish' : 'Bearish';
+      return {score:score, label:label, type:type, guide:guide, phase:phase, parts:parts, last:last, chg:chg, gap:gap, H:H, L:L, ORH:ORH, ORL:ORL, twap:twap, rangeX:rangeX, bars:bars.length};
+    }
+
+    // swing regime for every day in the tail (history backfill, lite = no VIX / breadth)
+    function history(bars, days){
+      var out = [], n = bars.length;
+      for(var i=Math.max(60, n-days); i<=n; i++){ var s = swing(bars.slice(0,i), {lite:true}); if(s) out.push({date:bars[i-1].date, score:s.score, regime:s.regime, tone:s.tone}); }
+      return out;
+    }
+    return {swing:swing, intraday:intraday, history:history, rsi:rsi, atr:atr, ema:emaSeries, sma:sma};
+  })();
+
+  /* =====================================================================
+     MARKET STATE — data, rendering, live refresh
+     ===================================================================== */
+  var msState = {bars:null, intra:null, vix:null, nq:null, vq:null, res:null, hist:null, loading:false, err:'', at:0, intraAt:0, quoteAt:0, open:false, lastSave:0};
+  var MS_SYMS = ['NSE:NIFTY 50', 'NSE:NIFTY'];
+  var msDetailsOpen = false;
+  function msLoadC(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function msSaveC(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function msToBars(arr){
+    return tcClean(arr||[]).map(function(c){ return {t:c.t, date:bkIstDate(c.t), o:c.o, h:c.h, l:c.l, c:c.c}; }).filter(function(b){ return b.c>0; }).sort(function(a,b){ return a.t-b.t; });
+  }
+  async function msCandles(symbols, interval, from, to){
+    var lastErr = null;
+    for(var i=0;i<symbols.length;i++){
+      try{
+        var r = await bkGet('/candles', {symbol:symbols[i], interval:interval, from:from, to:to, broker:bkCfg().pref}, 40000);
+        var bars = msToBars(r.candles);
+        if(bars.length) return bars;
+        lastErr = new Error('No candles for '+symbols[i]);
+      }catch(e){ lastErr = e; if(bkIsRateLimit(e)){ bkStartCooldown(); throw e; } if(e.code==='no_proxy' || e.code==='kite_login') throw e; }
+    }
+    throw lastErr || new Error('No data');
+  }
+  async function msFetchDaily(force){
+    var c = msLoadC('fv_ms_daily_v1'), open = bkMarketOpen();
+    var fresh = c && c.bars && c.bars.length>=60 && Date.now()-c.at < (open ? 10*60000 : 6*3600000) && (c.bars[c.bars.length-1].date >= benchExpectedLast() || Date.now()-c.at < 15*60000);
+    if(fresh && !force) return c.bars;
+    if(Date.now() < bkCooldownUntil) return c && c.bars ? c.bars : null;
+    var from = new Date(); from.setDate(from.getDate()-430);
+    var bars = await msCandles(MS_SYMS, 'day', todayKey(from), todayKey());
+    msSaveC('fv_ms_daily_v1', {at:Date.now(), bars:bars});
+    return bars;
+  }
+  async function msFetchIntra(force){
+    var c = msLoadC('fv_ms_intra_v1'), open = bkMarketOpen();
+    if(c && c.bars && !force && Date.now()-c.at < (open ? 75000 : 30*60000)) return c.bars;
+    if(Date.now() < bkCooldownUntil) return c && c.bars ? c.bars : null;
+    var from = new Date(); from.setDate(from.getDate()-7);
+    var bars = await msCandles(MS_SYMS, '15minute', todayKey(from), todayKey());
+    msSaveC('fv_ms_intra_v1', {at:Date.now(), bars:bars});
+    return bars;
+  }
+  async function msFetchVix(force){
+    var c = msLoadC('fv_ms_vix_v1');
+    if(c && c.bars && !force && Date.now()-c.at < 30*60000) return c.bars;
+    if(Date.now() < bkCooldownUntil) return c && c.bars ? c.bars : null;
+    var from = new Date(); from.setDate(from.getDate()-20);
+    try{
+      var bars = await msCandles(['NSE:INDIA VIX', 'NSE:INDIAVIX'], 'day', todayKey(from), todayKey());
+      msSaveC('fv_ms_vix_v1', {at:Date.now(), bars:bars}); return bars;
+    }catch(e){ return c && c.bars ? c.bars : null; }
+  }
+  async function msFetchQuotes(){
+    if(Date.now() < bkCooldownUntil) return;
+    try{
+      var r = await bkGet('/quotes', {symbols:'NSE:NIFTY 50,NSE:INDIA VIX', broker:bkCfg().pref});
+      var q = (r && r.quotes) || {};
+      if(q['NSE:NIFTY 50'] && parseFloat(q['NSE:NIFTY 50'].ltp)>0) msState.nq = q['NSE:NIFTY 50'];
+      if(q['NSE:INDIA VIX'] && parseFloat(q['NSE:INDIA VIX'].ltp)>0) msState.vq = q['NSE:INDIA VIX'];
+      msState.quoteAt = Date.now();
+    }catch(e){ if(bkIsRateLimit(e)) bkStartCooldown(); }
+  }
+  function msBreadthCloses(k){ var p = cmpIdxPoints(k); return p && p.length>=25 ? p.map(function(x){ return x.close; }) : null; }
+
+  function msCompute(){
+    var bars = msState.bars; if(!bars || bars.length<60){ msState.res = null; return; }
+    bars = bars.map(function(b){ return Object.assign({}, b); });
+    var nq = msState.nq, today = todayKey();
+    if(nq && bkMarketOpen()){
+      var lt = parseFloat(nq.ltp), lb = bars[bars.length-1];
+      if(lt>0){
+        if(lb.date===today){ lb.c = lt; lb.h = Math.max(lb.h, lt); lb.l = Math.min(lb.l, lt); }
+        else if(lb.date<today){ var pc = parseFloat(nq.prevClose) || lb.c; bars.push({t:Math.floor(Date.now()/1000), date:today, o:lt, h:Math.max(lt,pc), l:Math.min(lt,pc), c:lt}); bars[bars.length-1].h = lt; bars[bars.length-1].l = lt; }
+      }
+    }
+    var vb = msState.vix, vix = null;
+    if(vb && vb.length){
+      var vl = vb[vb.length-1].c, v5 = vb.length>=6 ? vb[vb.length-6].c : null;
+      if(msState.vq && bkMarketOpen()) vl = parseFloat(msState.vq.ltp) || vl;
+      vix = {ltp:vl, chg5: v5 ? (vl/v5-1)*100 : null};
+    }else if(msState.vq){ vix = {ltp:parseFloat(msState.vq.ltp), chg5:null}; }
+    var sw = MS.swing(bars, {vix:vix, mid:msBreadthCloses('midcap100'), small:msBreadthCloses('smallcap250'), breadth:(function(){ try{ return bdForMS(); }catch(e){ return null; } })()});
+    if(!sw){ msState.res = null; return; }
+    // intraday: latest session in the 15m data
+    var it = null, sess = '', sessDate = '';
+    var ib = msState.intra;
+    if(ib && ib.length){
+      sessDate = ib[ib.length-1].date;
+      var day = ib.filter(function(b){ return b.date===sessDate; });
+      var prevBar = null; for(var i=bars.length-1;i>=0;i--){ if(bars[i].date<sessDate){ prevBar = bars[i]; break; } }
+      var prevClose = prevBar ? prevBar.c : null;
+      if(!prevClose){ var before = ib.filter(function(b){ return b.date<sessDate; }); if(before.length) prevClose = before[before.length-1].c; }
+      var lastT = day[day.length-1].t, mins = ((lastT+19800)%86400)/60 + 15;
+      it = MS.intraday(day, prevClose, sw.atrPct, {minutes:mins});
+      if(it){ it.date = sessDate; it.live = (sessDate===today && bkMarketOpen()); }
+    }
+    msState.res = {sw:sw, it:it, vix:vix, bars:bars};
+    // history (backfill) — recompute only when last daily date changes
+    var key = bars[bars.length-1].date+'|'+bars.length;
+    if(!msState.hist || msState.hist.key!==key){ msState.hist = {key:key, list:MS.history(bars.slice(0, bars.length - (bars[bars.length-1].date===today && bkMarketOpen()?1:0)), 320)}; }
+    // persist today's reading (for your own journal / stats)
+    try{
+      db.marketStates = db.marketStates || {};
+      var rec = {s:sw.score, r:sw.regime, i:it?it.score:null, it:it?it.type:'', v:vix?Math.round(vix.ltp*10)/10:null};
+      var prev = db.marketStates[today];
+      if(!prev || prev.s!==rec.s || prev.r!==rec.r){ db.marketStates[today] = rec; if(Date.now()-msState.lastSave>300000){ msState.lastSave = Date.now(); saveDB(); } }
+    }catch(e){}
+  }
+
+  async function msRefresh(force){
+    if(msState.loading) return;
+    var host = bkEl('msCard'); if(!host) return;
+    if(!bkReady()){ msState.err = 'noproxy'; msRender(); return; }
+    msState.loading = true; msState.err = ''; msRender();
+    try{
+      msState.open = bkMarketOpen();
+      msState.bars = await msFetchDaily(force);
+      try{ await msFetchQuotes(); }catch(e){}
+      try{ msState.intra = await msFetchIntra(force); }catch(e){ if(!msState.intra){ var ci = msLoadC('fv_ms_intra_v1'); msState.intra = ci && ci.bars; } }
+      try{ msState.vix = await msFetchVix(force); }catch(e){}
+      try{ ['midcap100','smallcap250'].forEach(function(k){ if(!cmpIdxPoints(k)) ensureBenchmarkLoaded(k).then(function(){ msCompute(); msRender(); }).catch(function(){}); }); }catch(e){}
+      msCompute(); msState.at = Date.now(); msState.intraAt = Date.now();
+      if(!msState.res) msState.err = 'nodata';
+    }catch(e){
+      msState.err = e.code==='kite_login' ? 'login' : (e.message || 'Could not load market data');
+      if(!msState.bars){ var cc = msLoadC('fv_ms_daily_v1'); if(cc && cc.bars){ msState.bars = cc.bars; var ci2 = msLoadC('fv_ms_intra_v1'); msState.intra = ci2 && ci2.bars; var cv = msLoadC('fv_ms_vix_v1'); msState.vix = cv && cv.bars; msCompute(); } }
+    }
+    msState.loading = false; msRender();
+  }
+  setInterval(function(){
+    if(document.hidden || !bkPanelActive('overview') || !bkReady() || msState.loading) return;
+    if(bkMarketOpen() && Date.now()-msState.intraAt > 60000) msRefresh(false);
+  }, 15000);
+
+  // ---------- rendering ----------
+  function msArc(cx, cy, r, d0, d1){
+    var p = function(d){ var a = d*Math.PI/180; return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1); };
+    return 'M'+p(d0)+' A'+r+' '+r+' 0 0 1 '+p(d1);
+  }
+  function msGauge(score){
+    var segs = ['var(--rose)','#D98A56','var(--ink-faint)','#7FA86A','var(--teal)'], g = '';
+    segs.forEach(function(c,i){ g += '<path d="'+msArc(100,102,78,180+i*36+1.5,180+(i+1)*36-1.5)+'" stroke="'+c+'" stroke-width="13" fill="none" opacity=".92"/>'; });
+    var ang = (180 + (Math.max(-100,Math.min(100,score))+100)/200*180)*Math.PI/180;
+    var nx = 100+62*Math.cos(ang), ny = 102+62*Math.sin(ang);
+    return '<svg class="ms-gauge" viewBox="0 0 200 118" role="img" aria-label="Score '+score+' out of 100">'+g+
+      '<line x1="100" y1="102" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="102" r="6" fill="var(--ink)"/>'+
+      '<text x="14" y="116" font-size="9" fill="var(--ink-faint)">Bearish</text><text x="186" y="116" font-size="9" fill="var(--ink-faint)" text-anchor="end">Bullish</text></svg>';
+  }
+  function msToneCls(score){ return score>=20 ? 'up' : (score<=-20 ? 'down' : 'flat'); }
+  function msFactorRow(p){
+    var s = p.s, w = Math.abs(s)*50, left = s>=0 ? 50 : 50-w;
+    return '<div class="ms-f"><div class="ms-f-top"><span>'+escapeHtml(p.label)+'</span><span class="ms-f-v '+(s>=0.15?'pos':(s<=-0.15?'neg':''))+'">'+(s>=0?'+':'')+Math.round(s*100)+'</span></div>'+
+      '<div class="ms-f-track"><i class="ms-f-mid"></i><b class="'+(s>=0?'pos':'neg')+'" style="left:'+left+'%;width:'+w+'%"></b></div><div class="ms-f-txt">'+escapeHtml(p.txt)+'</div></div>';
+  }
+  function msHeadline(sw, it){
+    var up = sw.tone==='up', dn = sw.tone==='down', ib = it ? it.score : 0;
+    if(up && ib>=15) return {l:'Green light — press longs', c:'green'};
+    if(up && ib<=-15) return {l:'Uptrend, weak day — wait for support to hold', c:'amber'};
+    if(up) return {l:'Uptrend — buy pullbacks, stay selective', c:sw.light};
+    if(dn && ib<=-15) return {l:'Stay defensive — sell rallies or sit out', c:'red'};
+    if(dn && ib>=15) return {l:'Bounce inside a downtrend — intraday only, no carry', c:'amber'};
+    if(dn) return {l:'Downtrend — protect capital, small size', c:'red'};
+    return {l:'Chop — trade the edges, small size, quick targets', c:'amber'};
+  }
+  function msEdgeHtml(){
+    var hist = msState.hist && msState.hist.list; if(!hist || !hist.length) return '';
+    var byDate = {}; hist.forEach(function(h){ byDate[h.date] = h; });
+    var dates = hist.map(function(h){ return h.date; });
+    var stateBefore = function(d){ var lo = 0, hi = dates.length-1, ans = -1; while(lo<=hi){ var mid = (lo+hi)>>1; if(dates[mid]<d){ ans = mid; lo = mid+1; } else hi = mid-1; } return ans>=0 ? hist[ans] : null; };
+    var buckets = {up:{n:0,w:0,p:0}, flat:{n:0,w:0,p:0}, down:{n:0,w:0,p:0}}, withT = {n:0,w:0,p:0}, againstT = {n:0,w:0,p:0}, tot = 0;
+    (db.trades||[]).forEach(function(t){
+      if(!t.exitDT) return; var pnl = parseFloat(t.pnl); if(isNaN(pnl)) return;
+      var d = String(t.entryDT||t.date||'').slice(0,10); if(!d || d<dates[0]) return;
+      var st = stateBefore(d); if(!st) return; tot++;
+      var k = msToneCls(st.score), bk = buckets[k]; bk.n++; bk.p += pnl; if(pnl>0) bk.w++;
+      var dir = String(t.direction||'long').toLowerCase();
+      var al = (dir==='long' && k==='up') || (dir==='short' && k==='down') ? withT : ((dir==='long' && k==='down') || (dir==='short' && k==='up') ? againstT : null);
+      if(al){ al.n++; al.p += pnl; if(pnl>0) al.w++; }
+    });
+    if(tot<1) return '<div class="ms-hint">Your trade results by market regime will appear here once you have closed trades inside the tracked window.</div>';
+    var row = function(lbl, o, cls){ if(!o.n) return ''; return '<tr><td><span class="ms-dot '+cls+'"></span>'+lbl+'</td><td>'+o.n+'</td><td>'+Math.round(o.w/o.n*100)+'%</td><td class="'+(o.p>=0?'pos':'neg')+'">'+plMoney(Math.round(o.p/o.n))+'</td><td class="'+(o.p>=0?'pos':'neg')+'">'+plMoney(Math.round(o.p))+'</td></tr>'; };
+    return '<table class="ms-edge"><thead><tr><th>Regime when you entered</th><th>Trades</th><th>Win %</th><th>Avg P&amp;L</th><th>Total</th></tr></thead><tbody>'+
+      row('Uptrend', buckets.up, 'up') + row('Range / mixed', buckets.flat, 'flat') + row('Downtrend', buckets.down, 'down') +
+      row('<b>With the trend</b>', withT, 'with') + row('<b>Against the trend</b>', againstT, 'against') + '</tbody></table>';
+  }
+  function msRender(){
+    var host = bkEl('msCard'); if(!host) return;
+    var head = function(sub, busy){ return '<div class="ms-head"><div><div class="ms-title">Market State</div><div class="ms-sub">'+sub+'</div></div><button type="button" class="ms-refresh'+(busy?' spin':'')+'" id="msRefreshBtn" aria-label="Refresh market state" title="Refresh">↻</button></div>'; };
+    if(!bkReady()){ host.innerHTML = head('Needs your broker connection for live index data', false) + '<div class="ms-empty">Connect the broker proxy in Settings → Broker connection and this card will score the market for you — swing trend, intraday behaviour and how much size to take.<br><button type="button" class="fv-mini-btn" data-goto-settings="1" style="margin-top:10px;">Open broker settings</button></div>'; return; }
+    var r = msState.res;
+    if(!r){
+      var msg = msState.loading ? 'Reading the market…' : (msState.err==='login' ? 'Data-provider token not approved yet — approve it, then tap refresh.' : (msState.err ? escapeHtml(msState.err) : 'Tap refresh to load Nifty data.'));
+      host.innerHTML = head('Nifty 50 · swing + intraday', msState.loading) + '<div class="ms-empty">'+msg+'</div>'; return;
+    }
+    var sw = r.sw, it = r.it, hl = msHeadline(sw, it), last = sw.last;
+    var prevC = r.bars.length>1 ? r.bars[r.bars.length-2].c : last, dchg = (last/prevC-1)*100;
+    if(msState.nq && bkMarketOpen()){ var d2 = parseFloat(msState.nq.dayChangePct); if(!isNaN(d2)) dchg = d2; }
+    var upd = msState.at ? new Date(msState.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) : '';
+    var sub = 'Nifty 50 <b>'+Math.round(last).toLocaleString('en-IN')+'</b> <span class="'+(dchg>=0?'pos':'neg')+'">'+(dchg>=0?'+':'')+dchg.toFixed(2)+'%</span>'+(upd?' · updated '+upd:'')+(bkMarketOpen()?' · <span class="ms-live">● live</span>':' · market closed');
+    var intraCard;
+    if(it){
+      var tone = msToneCls(it.score), sdate = it.live ? 'Live now' : (it.date===todayKey() ? 'Today · closed' : 'Last session · '+new Date(it.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
+      intraCard = '<div class="ms-panel"><div class="ms-ptag">Intraday <span>'+sdate+'</span></div>'+msGauge(it.score)+
+        '<div class="ms-reg '+tone+'">'+escapeHtml(it.type)+'</div><div class="ms-reg-sub">'+escapeHtml(it.label)+' · score '+(it.score>=0?'+':'')+it.score+'</div>'+
+        '<div class="ms-lv"><span>Range <b>'+Math.round(it.L).toLocaleString('en-IN')+'–'+Math.round(it.H).toLocaleString('en-IN')+'</b></span><span>OR <b>'+Math.round(it.ORL).toLocaleString('en-IN')+'–'+Math.round(it.ORH).toLocaleString('en-IN')+'</b></span><span>Avg <b>'+Math.round(it.twap).toLocaleString('en-IN')+'</b></span></div>'+
+        '<div class="ms-note">'+escapeHtml(it.guide)+'</div>'+(it.phase && it.live ? '<div class="ms-phase">🕒 '+escapeHtml(it.phase)+'</div>' : '')+'</div>';
+    }else{
+      intraCard = '<div class="ms-panel"><div class="ms-ptag">Intraday</div><div class="ms-empty" style="padding:30px 8px;">No intraday candles yet — they appear once the session starts (after 9:15 IST).</div></div>';
+    }
+    var swCard = '<div class="ms-panel"><div class="ms-ptag">Swing <span>Daily trend</span></div>'+msGauge(sw.score)+
+      '<div class="ms-reg '+sw.tone+'">'+escapeHtml(sw.regime)+'</div><div class="ms-reg-sub">score '+(sw.score>=0?'+':'')+sw.score+' · '+sw.coverage+'/5 factors</div>'+
+      '<div class="ms-lv"><span>20 EMA <b>'+Math.round(sw.e20).toLocaleString('en-IN')+'</b></span><span>50 DMA <b>'+Math.round(sw.s50).toLocaleString('en-IN')+'</b></span>'+(sw.s200?'<span>200 DMA <b>'+Math.round(sw.s200).toLocaleString('en-IN')+'</b></span>':'')+'</div>'+
+      '<div class="ms-note">'+escapeHtml(sw.favour)+'</div></div>';
+    var sizeW = Math.max(0, Math.min(100, sw.size));
+    var play = '<div class="ms-play '+hl.c+'"><div class="ms-light"><i></i></div><div class="ms-play-main"><div class="ms-play-h">'+escapeHtml(hl.l)+'</div>'+
+      '<div class="ms-play-s"><b>Avoid:</b> '+escapeHtml(sw.avoid)+'</div></div>'+
+      '<div class="ms-size"><div class="ms-size-lbl">Position size</div><div class="ms-size-v">'+sw.size+'%</div><div class="ms-size-bar"><i style="width:'+sizeW+'%"></i></div><div class="ms-size-s">of your normal risk</div>'+msRiskHtml(sw.size)+'</div></div>';
+    var bdm = null; try{ bdm = bdForMS(); }catch(e){}
+    var prevSt = null; try{ var ks = Object.keys(db.marketStates||{}).filter(function(k){ return k<todayKey(); }).sort(); if(ks.length) prevSt = {d:ks[ks.length-1], r:db.marketStates[ks[ks.length-1]]}; }catch(e){}
+    var chgChip = (prevSt && prevSt.r && prevSt.r.r && prevSt.r.r!==sw.regime) ? '<span class="ms-flag info">🔄 Regime change: '+escapeHtml(prevSt.r.r)+' → '+escapeHtml(sw.regime)+' (since '+new Date(prevSt.d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+')</span>' : '';
+    var flags = (sw.flags.length || bdm || chgChip) ? '<div class="ms-flags">'+chgChip+sw.flags.map(function(f){ return '<span class="ms-flag '+f.t+'">'+(f.t==='bad'?'⛔':f.t==='warn'?'⚠️':'ℹ️')+' '+escapeHtml(f.x)+'</span>'; }).join('')+(bdm ? '<button type="button" class="ms-flag ms-flag-btn" data-bdgo="1">📊 Breadth: '+(bdm.adPct!=null?bdm.adPct.toFixed(0)+'% advancing':'')+(bdm.p50!=null?(bdm.adPct!=null?' · ':'')+bdm.p50.toFixed(0)+'% above 50 DMA':'')+' →</button>' : '')+'</div>' : '';
+    var histStrip = '';
+    if(msState.hist && msState.hist.list.length){
+      var hl2 = msState.hist.list.slice(-40);
+      histStrip = '<div class="ms-hist-lbl">Swing regime — last '+hl2.length+' sessions</div><div class="ms-hist">'+hl2.map(function(h){ return '<i class="'+msToneCls(h.score)+'" style="opacity:'+(0.45+Math.min(1,Math.abs(h.score)/80)*0.55).toFixed(2)+'" title="'+h.date+' · '+escapeHtml(h.regime)+' ('+h.score+')"></i>'; }).join('')+'</div>';
+    }
+    var why = '<details class="ms-why" id="msWhy"'+(msDetailsOpen?' open':'')+'><summary>Why this reading &amp; your edge by regime</summary>'+
+      '<div class="ms-why-grid"><div><div class="ms-h">Swing factors</div>'+sw.parts.map(msFactorRow).join('')+'</div>'+
+      '<div><div class="ms-h">Intraday factors</div>'+(it ? it.parts.map(msFactorRow).join('') : '<div class="ms-hint">Waiting for the session.</div>')+'</div></div>'+
+      histStrip + '<div class="ms-h" style="margin-top:14px;">Your results by market regime <span class="ms-h-s">(state known before your entry day)</span></div>'+msEdgeHtml()+
+      '<div class="ms-hint" style="margin-top:10px;">Score = weighted blend of trend (35%), momentum (20%), structure (15%), midcap/smallcap participation (15%) and VIX (15%). It describes conditions — it is not a buy/sell signal. History uses trend, momentum and structure only.'+(r.vix?'':' VIX unavailable — using realised volatility instead.')+'</div></details>';
+    host.innerHTML = head(sub, msState.loading) + (msState.err && msState.err!=='nodata' ? '<div class="ms-warn">Showing last loaded data — '+escapeHtml(String(msState.err).slice(0,140))+'</div>' : '') +
+      play + flags + '<div class="ms-grid">'+swCard+intraCard+'</div>' + why;
+    var w = bkEl('msWhy'); if(w) w.addEventListener('toggle', function(){ msDetailsOpen = w.open; });
+  }
+  document.addEventListener('click', function(e){ if(e.target.closest('#msRefreshBtn')){ msRefresh(true); } });
+
+  function msRiskPct(){ var v = parseFloat(localStorage.getItem('fv_ms_risk')||''); return v>0 && v<=10 ? v : 1; }
+  function msRiskHtml(size){
+    var cap = 0; try{ cap = parseFloat(appSettings.accountCapital) || 0; }catch(e){}
+    if(!(cap>0)) return '<div class="ms-risk">Add your account capital in Settings to see ₹ risk per trade.</div>';
+    var rp = msRiskPct(), amt = cap*rp/100*size/100;
+    return '<div class="ms-risk">Risk / trade ≈ <b>'+fmtMoney(Math.round(amt))+'</b><br><label>at <input type="number" id="msRiskIn" value="'+rp+'" min="0.1" max="10" step="0.25"> % base risk</label></div>';
+  }
+  document.addEventListener('change', function(e){ if(e.target && e.target.id==='msRiskIn'){ var v = parseFloat(e.target.value); if(v>0 && v<=10){ try{ localStorage.setItem('fv_ms_risk', String(v)); }catch(x){} } msRender(); } });
+  // offline warm-up from the on-device cache so Home / the trade form have a reading without visiting Overview
+  function msWarm(){
+    if(msState.res) return;
+    try{
+      var d = msLoadC('fv_ms_daily_v1'); if(!d || !d.bars || d.bars.length<60) return;
+      msState.bars = d.bars; var i = msLoadC('fv_ms_intra_v1'); msState.intra = i && i.bars; var v = msLoadC('fv_ms_vix_v1'); msState.vix = v && v.bars; msState.at = d.at;
+      msCompute();
+    }catch(e){}
+  }
+  var msHomeAt = 0;
+  function msHomeChip(){
+    var el = bkEl('fvMsChip'); if(!el) return;
+    msWarm();
+    if(bkReady() && !msState.loading && Date.now()-msHomeAt > 300000 && Date.now() >= bkCooldownUntil){ msHomeAt = Date.now(); msRefresh(false).then(function(){ msHomeChip(); }); }
+    var r = msState.res; if(!r){ el.style.display = 'none'; return; }
+    var sw = r.sw, it = r.it, hl = msHeadline(sw, it); el.style.display = '';
+    el.className = 'fv-ms-chip '+hl.c; el.setAttribute('data-msgo','1');
+    el.innerHTML = '<i class="ms-d"></i><div class="fv-ms-t"><b>'+escapeHtml(sw.regime)+'</b>'+(it ? ' · '+escapeHtml(it.type) : '')+'<span>'+escapeHtml(hl.l)+'</span></div><div class="fv-ms-s">'+sw.size+'%<small>size</small></div>';
+  }
+  document.addEventListener('click', function(e){ if(e.target.closest('[data-msgo]')){ e.preventDefault(); openTradeNav('overview'); } });
+  // new trade form: pre-fill mood / trend / volatility from the live reading when still empty
+  function msAutoFill(){
+    try{
+      msWarm(); var s = msSuggest(); if(!s) return;
+      var empty = function(id){ var v = getPickerValue(id); return v===undefined || v===null || v===''; };
+      var did = false;
+      if(empty('trMktMood')){ setPickerValue('trMktMood', s.mood); did = true; }
+      if(empty('trIdxTrend')){ setPickerValue('trIdxTrend', s.trend); did = true; }
+      if(empty('trMktVol')){ setPickerValue('trMktVol', s.vol); did = true; }
+      var lbl = bkEl('trMsFillSt'); if(lbl && did) lbl.textContent = 'Pre-filled from Market State: '+msState.res.sw.regime+(msState.res.it?' · '+msState.res.it.type:'')+' — change if you disagree';
+    }catch(e){}
+  }
+
+  // "Fill from Market State" in the trade form
+  function msSuggest(){
+    var r = msState.res; if(!r) return null;
+    var sw = r.sw, it = r.it, blend = it ? (sw.score*0.6 + it.score*0.4) : sw.score;
+    var mood = blend>=50 ? '2' : blend>=18 ? '1' : blend>-18 ? '0' : blend>-50 ? '-1' : '-2';
+    var trend = sw.tone==='up' ? 'up' : (sw.tone==='down' ? 'down' : 'side');
+    var vx = r.vix ? r.vix.ltp : null, vol = (vx!==null && vx>=20) || sw.flags.some(function(f){ return /Volatility elevated|panic/.test(f.x); }) ? 'wild' : ((vx!==null && vx<14) ? 'calm' : 'normal');
+    return {mood:mood, trend:trend, vol:vol};
+  }
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest('#trMsFill'); if(!b) return;
+    var lbl = bkEl('trMsFillSt'); if(lbl) lbl.textContent = 'Reading market…';
+    if(!msState.res) await msRefresh(false);
+    var s = msSuggest();
+    if(!s){ if(lbl) lbl.textContent = 'Market data unavailable — set it manually'; return; }
+    setPickerValue('trMktMood', s.mood); setPickerValue('trIdxTrend', s.trend); setPickerValue('trMktVol', s.vol);
+    if(lbl) lbl.textContent = 'Filled: '+msState.res.sw.regime+(msState.res.it ? ' · '+msState.res.it.type : '')+' — adjust if you disagree';
+  });
+
+
+  /* =====================================================================
+     MARKET BREADTH — whole-market advance/decline (live quotes for every stock in your
+     imported NSE list) + technical breadth (% above 20/50/200 DMA, 52-wk highs/lows) from a
+     throttled, cached candle scan. Universe = NSE EQUITY_L.csv / Nifty list you import once.
+     ===================================================================== */
+  var BD_UKEY = 'fv_universe_v1', BD_QKEY = 'fv_breadth_q_v1', BD_TKEY = 'fv_breadth_t_v1';
+  var bdState = {uni:null, q:null, t:null, scanning:false, tScan:false, tStop:false, prog:'', tProg:'', err:'', tErr:'', auto:false, sample:300, minPx:10, secOpen:false, autoTech:false};
+  function bdLoad(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function bdSave(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function bdSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  // Built-in universe: ~600 liquid NSE stocks (Nifty 500 constituents and their peers), grouped by sector.
+  // Compiled by hand — not NSE's official file; symbols that no longer trade simply return no price and are ignored.
+  var BD_BUILTIN_SRC = 'Financial Services:HDFCBANK ICICIBANK SBIN KOTAKBANK AXISBANK INDUSINDBK BANKBARODA PNB CANBK UNIONBANK IDFCFIRSTB FEDERALBNK AUBANK BANDHANBNK RBLBANK YESBANK INDIANB BANKINDIA MAHABANK IOB UCOBANK CENTRALBK PSB KARURVYSYA CUB SOUTHBANK J&KBANK DCBBANK TMB CSBBANK UJJIVANSFB EQUITASBFC BAJFINANCE BAJAJFINSV BAJAJHLDNG CHOLAFIN SHRIRAMFIN MUTHOOTFIN MANAPPURAM LICHSGFIN PFC RECLTD IRFC HUDCO M&MFIN SBICARD POONAWALLA ABCAPITAL AADHARHFC AAVAS HOMEFIRST CANFINHOME PNBHOUSING PEL IIFL JIOFIN SBILIFE HDFCLIFE ICICIPRULI ICICIGI LICI NIACL GICRE STARHEALTH MFSL HDFCAMC NAM-INDIA UTIAMC ANGELONE CDSL BSE MCX CAMS KFINTECH 360ONE NUVAMA MOTILALOFS CRISIL CREDITACC FIVESTAR SUNDARMFIN IREDA LTF PAYTM POLICYBZR JMFINANCIL ABSLAMC SBFC APTUS GODIGIT NIVABUPA BAJAJHFL ANANDRATHI CHOICEIN SAMMAANCAP IEX INDIAMART CHOLAHLDNG IIFLCAPS SPANDANA HDBFS|Information Technology:TCS INFY HCLTECH WIPRO TECHM LTIM PERSISTENT COFORGE MPHASIS OFSS KPITTECH TATAELXSI CYIENT SONATSOFTW BSOFT ZENSARTECH MASTEK INTELLECT NEWGEN TATATECH ECLERX HAPPSTMNDS LTTS FSL TANLA REDINGTON AFFLE MAPMYINDIA NETWEB ROUTE LATENTVIEW CYIENTDLM SAGILITY AURIONPRO INFOEDGE JUSTDIAL CARTRADE EASEMYTRIP IXIGO NAUKRI ETERNAL SWIGGY NYKAA FSN PBFINTECH NAZARA INFIBEAM|Healthcare:SUNPHARMA DRREDDY CIPLA DIVISLAB LUPIN AUROPHARMA TORNTPHARM ZYDUSLIFE ALKEM MANKIND BIOCON GLENMARK IPCALAB AJANTPHARM LAURUSLABS GRANULES NATCOPHARM ABBOTINDIA SANOFI PFIZER GLAXO JBCHEPHARM ERIS GLAND SYNGENE PPLPHARMA WOCKPHARMA STRIDES MARKSANS CAPLIPOINT FORTIS MAXHEALTH APOLLOHOSP NH MEDANTA KIMS RAINBOW ASTERDM METROPOLIS LALPATHLAB THYROCARE POLYMED BLISSGVS ZYDUSWELL CONCORDBIO EMCURE JUBLPHARMA GUFICBIO INDOCO FDC NEULANDLAB VIJAYA HCG SHILPAMED AARTIDRUGS SUVENPHAR ALIVUS ONESOURCE SEQUENT LAOPALA|Automobile:MARUTI M&M TMPV TMCV BAJAJ-AUTO HEROMOTOCO EICHERMOT TVSMOTOR ASHOKLEY BHARATFORG MOTHERSON BOSCHLTD BALKRISIND APOLLOTYRE CEATLTD MRF JKTYRE EXIDEIND ARE&M SONACOMS UNOMINDA ENDURANCE SCHAEFFLER SUNDRMFAST TIINDIA CRAFTSMAN GABRIEL SUPRAJIT CIEINDIA MINDACORP FORCEMOT ESCORTS HYUNDAI OLECTRA OLAELEC ATHERENERG SANSERA JBMA VARROC LUMAXTECH MSUMI ZFCVINDIA SJS UNIPARTS TATAMOTORS|FMCG & Consumer:HINDUNILVR ITC NESTLEIND BRITANNIA TATACONSUM DABUR GODREJCP MARICO COLPAL UBL MCDOWELL-N VBL PATANJALI EMAMILTD JYOTHYLAB BIKAJI GODFRYPHLP RADICO PGHH GILLETTE HONASA VADILALIND AWL DMART TRENT JUBLFOOD DEVYANI SAPPHIRE WESTLIFE BARBEQUE PAGEIND BATAINDIA RELAXO METROBRAND CAMPUS VMART SHOPERSTOP ABFRL ABLBL TITAN KALYANKJIL SENCO PCJEWELLER THANGAMAYL VOLTAS BLUESTARCO HAVELLS CROMPTON WHIRLPOOL ORIENTELEC BAJAJELEC DIXON AMBER SYMPHONY VGUARD TTKPRESTIG CELLO MANYAVAR VEDANT KPRMILL TRIDENT WELSPUNLIV RAYMOND RAYMONDLSL ARVIND GOKEX PGEL CCL AVANTIFEED HATSUN ZOMATO TASTYBITE|Capital Goods & Infra:LT SIEMENS ABB HAL BEL BHEL CUMMINSIND THERMAX BDL MAZDOCK COCHINSHIP GRSE BEML SOLARINDS DATAPATTNS ASTRAMICRO RVNL IRCON NBCC NCC KEC KALPATARU ENGINERSIN GMRAIRPORT ADANIPORTS JSWINFRA CONCOR IRCTC TITAGARH JWL TEXRAIL RAILTEL RITES HBLENGINE APARINDS SCHNEIDER GRINDWELL TIMKEN SKFINDIA AIAENG ELGIEQUIP KIRLOSENG CARBORUNIV ISGEC PRAJIND TRITURBINE GVT&D POWERINDIA SUZLON INOXWIND WAAREEENER WAAREERTL PREMIERENE KAYNES SYRMA CGPOWER VOLTAMP LLOYDSENGG HONAUT 3MINDIA ESABINDIA JYOTICNC INGERRAND GESHIP SCI MTARTECH ASHOKA HCC PNCINFRA IRB KNRCON POLYCAB KEI FINCABLES RRKABEL BHARATSE ZENTEC INOXINDIA CENTURYEXT DEEPINDS HGINFRA AZAD TRANSRAILL OBEROIRLTY SWANCORP|Energy & Power:RELIANCE ONGC IOC BPCL HINDPETRO GAIL OIL PETRONET IGL MGL GUJGASLTD ATGL GSPL CASTROLIND GULFOILLUB MRPL CHENNPETRO HINDOILEXP COALINDIA NTPC POWERGRID TATAPOWER ADANIPOWER ADANIGREEN ADANIENSOL NHPC SJVN JSWENERGY TORNTPOWER CESC NTPCGREEN RPOWER JPPOWER ADANIENT SWSOLAR SHAKTIPUMP KPIGREEN GENUSPOWER BORORENEW ORIENTGEN|Metals & Mining:TATASTEEL JSWSTEEL HINDALCO VEDL SAIL JINDALSTEL NMDC NATIONALUM HINDZINC APLAPOLLO JSL RATNAMANI WELCORP LLOYDSME MOIL GMDCLTD HINDCOPPER SHYAMMETL GRAVITA USHAMART KIOCL SARDAEN MAHSEAMLES SURYAROSNI GPIL HEG GRAPHITE JINDALSAW TATASTLLP VISAKAIND ELECTCAST MANORAMA|Chemicals & Fertilisers:PIDILITIND SRF UPL DEEPAKNTR AARTIIND NAVINFLUOR TATACHEM PIIND ATUL VINATIORGA SUMICHEM CLEAN FLUOROCHEM LXCHEM GALAXYSURF ALKYLAMINE BALAMINES FINEORG ANURAS NOCIL PCBL CHAMBLFERT COROMANDEL GNFC RCF FACT NFL DEEPAKFERT PARADEEP GSFC JUBLINGREA HSCL TATVA NEOGEN ROSSARI EPIGRAL SHARDACROP BAYERCROP DHANUKA RALLIS INSECTICID GHCL GUJALKALI IGPL AETHER PRIVISCL ARCHEAN CHEMPLASTS ASTRAL SUPREMEIND FINPIPE PRINCEPIPE GODREJIND AKZOINDIA ASIANPAINT BERGEPAINT KANSAINER INDIGOPNTS TCIEXP|Cement & Building Materials:ULTRACEMCO GRASIM AMBUJACEM ACC SHREECEM DALBHARAT JKCEMENT RAMCOCEM NUVOCO JKLAKSHMI BIRLACORPN HEIDELBERG STARCEMENT INDIACEM SAGCEM ORIENTCEM PRSMJOHNSN KAJARIACER CERA CENTURYPLY GREENPANEL GREENPLY SOMANYCERA JKPAPER WESTCOASTPAPER CENTURYTEX ABREL|Realty:DLF GODREJPROP LODHA PRESTIGE PHOENIXLTD BRIGADE SOBHA MAHLIFE SUNTECK ANANTRAJ IBREALEST KOLTEPATIL SIGNATURE PURVA KEYSTONE DBREALTY AHLUCONT ELDEHSG|Telecom, Media & Services:BHARTIARTL IDEA INDUSTOWER TATACOMM HFCL TEJASNET ITI ZEEL SUNTV PVRINOX NETWORK18 TV18BRDCST SAREGAMA TIPSMUSIC INDIGO SPICEJET DELHIVERY BLUEDART VRLLOG MAHLOG ALLCARGO GATEWAY TEAMLEASE QUESS LEMONTREE INDHOTEL CHALET EIHOTEL THOMASCOOK MHRIL TBOTEK ITCHOTELS SAMHI WONDERLA BLS DBCORP HATHWAY DEN';
+  function bdBuiltin(){
+    var syms = [], ind = {}, seen = {};
+    BD_BUILTIN_SRC.split('|').forEach(function(g){ var i = g.indexOf(':'), sec = g.slice(0,i); g.slice(i+1).split(' ').forEach(function(sym){ if(sym && !seen[sym]){ seen[sym] = 1; syms.push(sym); ind[sym] = sec; } }); });
+    return {syms:syms, ind:ind, hasInd:true, builtin:true, name:'Built-in · '+syms.length+' liquid NSE stocks (Nifty 500 & peers)', at:0};
+  }
+  function bdInit(){ bdState.uni = bdLoad(BD_UKEY) || bdBuiltin(); bdState.q = bdLoad(BD_QKEY); bdState.t = bdLoad(BD_TKEY) || {m:{}}; }
+  function bdCsvLine(line){
+    var out = [], cur = '', q = false;
+    for(var i=0;i<line.length;i++){ var ch = line[i];
+      if(q){ if(ch==='"'){ if(line[i+1]==='"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if(ch==='"') q = true; else if(ch===','){ out.push(cur.trim()); cur = ''; } else cur += ch; }
+    out.push(cur.trim()); return out;
+  }
+  // Accepts NSE EQUITY_L.csv, Nifty index list CSVs (Company Name, Industry, Symbol, Series, ISIN), or a plain list of symbols.
+  function bdParseUniverse(text){
+    var lines = String(text||'').replace(/\r/g,'').split('\n').filter(function(l){ return l.trim(); });
+    if(!lines.length) return null;
+    var head = bdCsvLine(lines[0]).map(function(x){ return x.toUpperCase(); });
+    var iSym = head.findIndex(function(h){ return h==='SYMBOL'; }), iSer = head.findIndex(function(h){ return /^SERIES$/.test(h); });
+    var iInd = head.findIndex(function(h){ return /INDUSTRY|SECTOR/.test(h); }), iName = head.findIndex(function(h){ return /COMPANY|NAME/.test(h); });
+    var hasHead = iSym>=0, start = hasHead ? 1 : 0, syms = [], seen = {}, ind = {}, skipped = 0;
+    for(var i=start;i<lines.length;i++){
+      var cells = hasHead ? bdCsvLine(lines[i]) : lines[i].split(/[,\s;|]+/);
+      var sym = String(hasHead ? cells[iSym] : cells[0] || '').toUpperCase().trim().replace(/^NSE:/,'');
+      if(!/^[A-Z0-9][A-Z0-9&\-]{0,19}$/.test(sym)){ if(sym) skipped++; continue; }
+      if(iSer>=0){ var ser = String(cells[iSer]||'').toUpperCase(); if(ser && ser!=='EQ' && ser!=='BE'){ skipped++; continue; } }
+      if(seen[sym]) continue; seen[sym] = 1; syms.push(sym);
+      if(iInd>=0 && cells[iInd]) ind[sym] = cells[iInd];
+    }
+    if(!syms.length) return null;
+    return {syms:syms, ind:ind, skipped:skipped, hasInd:Object.keys(ind).length>0, at:Date.now()};
+  }
+  function bdSetUniverse(u, name){
+    u.name = name || 'Imported list'; bdState.uni = u; bdSave(BD_UKEY, u);
+    bdState.q = null; try{ localStorage.removeItem(BD_QKEY); }catch(e){}
+    bdState.t = {m:{}}; try{ localStorage.removeItem(BD_TKEY); }catch(e){}
+    bdRender();
+  }
+  function bdHash(s){ var h = 2166136261; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h>>>0; }
+
+  // ---- live whole-market scan (advance / decline) ----
+  async function bdScanQuotes(){
+    var u = bdState.uni; if(bdState.scanning || !u || !u.syms.length) return;
+    if(!bkReady()){ bdState.err = 'Set up the broker connection first (Settings → Broker connection).'; bdRender(); return; }
+    bdState.scanning = true; bdState.err = ''; var rows = {}, keys = u.syms.map(function(s){ return 'NSE:'+s; }), partial = false, got = 0;
+    for(var i=0;i<keys.length;i+=100){
+      if(Date.now() < bkCooldownUntil){ partial = true; bdState.err = 'Rate limit — paused. Scanned '+got+' of '+keys.length+'; tap Refresh in a minute to continue.'; break; }
+      bdState.prog = 'Reading prices… '+Math.min(i+100, keys.length)+' / '+keys.length; bdRender();
+      try{
+        var r = await bkGet('/quotes', {symbols: keys.slice(i,i+100).join(','), broker: bkCfg().pref}, 30000), qs = (r && r.quotes) || {};
+        Object.keys(qs).forEach(function(k){
+          var q = qs[k], lt = parseFloat(q.ltp), pc = parseFloat(q.prevClose), p = parseFloat(q.dayChangePct);
+          if(isNaN(p) && lt>0 && pc>0) p = (lt/pc-1)*100;
+          if(lt>0 && !isNaN(p)){ rows[k.replace(/^NSE:/,'')] = [Math.round(lt*100)/100, Math.round(p*100)/100]; got++; }
+        });
+      }catch(e){
+        partial = true;
+        if(bkIsRateLimit(e)){ bkStartCooldown(); bdState.err = 'Rate limit hit — paused at '+got+' stocks. Try again in a minute.'; break; }
+        if(e.code==='kite_login'){ bdState.err = 'Data-provider token not approved yet — approve it, then refresh.'; break; }
+        if(e.code==='no_proxy'){ bdState.err = e.message; break; }
+        bdState.err = e.message || 'Price request failed';
+      }
+      await bdSleep(350);
+    }
+    bdState.scanning = false; bdState.prog = '';
+    if(got){
+      bdState.q = {at:Date.now(), date:todayKey(), rows:rows, total:keys.length, partial:partial}; bdSave(BD_QKEY, bdState.q);
+      if(!partial) bdRecordHistory();
+    }else if(!bdState.err) bdState.err = 'No prices came back — is today\'s data-provider token approved?';
+    bdRender(); try{ msCompute(); msRender(); }catch(e){}
+  }
+
+  // ---- technical breadth: throttled per-stock candle scan (cached) ----
+  function bdTechMetrics(bars){
+    var n = bars.length; if(n<60) return null;
+    var c = bars.map(function(b){ return b.c; }), last = c[n-1];
+    var s20 = MS.sma(c,20), s50 = MS.sma(c,50), s200 = n>=200 ? MS.sma(c,200) : null;
+    var w = bars.slice(-252), hi = Math.max.apply(null, w.map(function(b){ return b.h; })), lo = Math.min.apply(null, w.map(function(b){ return b.l; }));
+    var r20 = n>20 ? (last/c[n-21]-1)*100 : 0;
+    return [bars[n-1].date, Math.round(last*100)/100, last>s20?1:0, last>s50?1:0, s200===null?-1:(last>s200?1:0), Math.round((last/hi-1)*1000)/10, Math.round((last/lo-1)*1000)/10, Math.round(r20*10)/10];
+  }
+  async function bdScanTech(){
+    var u = bdState.uni; if(bdState.tScan || !u) return;
+    if(!bkReady()){ bdState.tErr = 'Set up the broker connection first.'; bdRender(); return; }
+    var order = u.syms.slice().sort(function(a,b){ return bdHash(a)-bdHash(b); }).slice(0, bdState.sample), expect = benchExpectedLast();
+    var todo = order.filter(function(s){ var m = bdState.t.m[s]; return !m || m[0] < expect; });
+    if(!todo.length){ bdState.tErr = ''; bdState.tProg = ''; bdRecordHistory(); bdRender(); return; }
+    bdState.tScan = true; bdState.tStop = false; bdState.tErr = ''; var done = 0, fail = 0;
+    var from = new Date(); from.setDate(from.getDate()-330);
+    for(var i=0;i<todo.length;i++){
+      if(bdState.tStop){ bdState.tErr = 'Paused — progress is saved.'; break; }
+      if(Date.now() < bkCooldownUntil){ bdState.tErr = 'Rate limit — paused. Progress is saved; tap Scan again shortly.'; break; }
+      bdState.tProg = 'Scanning '+(order.length-todo.length+i+1)+' / '+order.length+' · '+todo[i]; if(i%3===0) bdRender();
+      try{
+        var r = await bkGet('/candles', {symbol:'NSE:'+todo[i], interval:'day', from:todayKey(from), to:todayKey(), broker:bkCfg().pref}, 30000);
+        var m = bdTechMetrics(msToBars(r.candles)); if(m){ bdState.t.m[todo[i]] = m; done++; } else fail++;
+      }catch(e){
+        fail++;
+        if(bkIsRateLimit(e)){ bkStartCooldown(); bdState.tErr = 'Rate limit hit — paused. Progress is saved.'; break; }
+        if(e.code==='kite_login' || e.code==='no_proxy'){ bdState.tErr = e.message || 'Token not approved yet.'; break; }
+      }
+      if(done%10===0) bdSave(BD_TKEY, bdState.t);
+      await bdSleep(450);
+    }
+    bdSave(BD_TKEY, bdState.t); bdState.tScan = false; bdState.tProg = '';
+    bdRecordHistory(); bdRender(); try{ msCompute(); msRender(); }catch(e){}
+  }
+
+  // First visit this session: quietly build technical breadth in the background (resumable, throttled).
+  function bdAutoTech(){
+    if(bdState.autoTech || bdState.tScan || !bkReady() || !bdState.uni || Date.now()<bkCooldownUntil) return;
+    var order = Math.min(bdState.sample, bdState.uni.syms.length), have = 0, expect = benchExpectedLast();
+    bdState.uni.syms.forEach(function(s){ var m = bdState.t.m[s]; if(m && m[0]>=expect) have++; });
+    if(have >= order*0.9) return;
+    bdState.autoTech = true; bdScanTech();
+  }
+
+  // ---- aggregates ----
+  function bdAdv(){
+    var q = bdState.q; if(!q || !q.rows) return null;
+    var syms = Object.keys(q.rows), n = syms.length; if(!n) return null;
+    var adv = 0, dec = 0, unch = 0, up4 = 0, dn4 = 0, up10 = 0, dn10 = 0, sum = 0, arr = [];
+    var edges = [-Infinity,-5,-3,-2,-1,0,1,2,3,5,Infinity], hist = new Array(10).fill(0);
+    syms.forEach(function(s){
+      var p = q.rows[s][1]; arr.push(p); sum += p;
+      if(p>0.005) adv++; else if(p<-0.005) dec++; else unch++;
+      if(p>=4) up4++; if(p<=-4) dn4++; if(p>=10) up10++; if(p<=-10) dn10++;
+      for(var b=0;b<10;b++){ if(p>=edges[b] && p<edges[b+1]){ hist[b]++; break; } }
+    });
+    arr.sort(function(a,b){ return a-b; });
+    var med = arr.length%2 ? arr[(arr.length-1)/2] : (arr[arr.length/2-1]+arr[arr.length/2])/2;
+    var liquid = syms.filter(function(s){ return q.rows[s][0]>=bdState.minPx; }).sort(function(a,b){ return q.rows[b][1]-q.rows[a][1]; });
+    var u = bdState.uni || {ind:{}}, secs = {};
+    if(u.hasInd) syms.forEach(function(s){ var k = u.ind[s]; if(!k) return; var o = secs[k] || (secs[k] = {n:0, adv:0, sum:0}); o.n++; o.sum += q.rows[s][1]; if(q.rows[s][1]>0.005) o.adv++; });
+    var secList = Object.keys(secs).filter(function(k){ return secs[k].n>=4; }).map(function(k){ return {k:k, n:secs[k].n, adv:secs[k].adv/secs[k].n*100, avg:secs[k].sum/secs[k].n}; }).sort(function(a,b){ return b.avg-a.avg; });
+    return {n:n, total:q.total, adv:adv, dec:dec, unch:unch, advPct:adv/n*100, ratio:dec? adv/dec : adv, up4:up4, dn4:dn4, up10:up10, dn10:dn10, mean:sum/n, med:med, hist:hist,
+      gainers:liquid.slice(0,10).map(function(s){ return {s:s, px:q.rows[s][0], p:q.rows[s][1]}; }), losers:liquid.slice(-10).reverse().map(function(s){ return {s:s, px:q.rows[s][0], p:q.rows[s][1]}; }), secs:secList, at:q.at, date:q.date, partial:q.partial};
+  }
+  function bdTech(){
+    var m = bdState.t && bdState.t.m, keys = m ? Object.keys(m) : []; if(keys.length<20) return null;
+    var cut = todayKey(new Date(Date.now()-6*86400000)), n = 0, a20 = 0, a50 = 0, a200 = 0, n200 = 0, nh = 0, nl = 0, near = 0, r20 = 0;
+    keys.forEach(function(s){ var e = m[s]; if(e[0]<cut) return; n++; a20 += e[2]; a50 += e[3]; if(e[4]>=0){ n200++; a200 += e[4]; } if(e[5]>=-1) nh++; if(e[6]<=3) nl++; if(e[5]>=-5) near++; r20 += e[7]; });
+    if(n<20) return null;
+    return {n:n, p20:a20/n*100, p50:a50/n*100, p200:n200? a200/n200*100 : null, hi:nh, lo:nl, hiPct:nh/n*100, loPct:nl/n*100, nearPct:near/n*100, r20:r20/n, size:Object.keys(bdState.uni?bdState.uni.syms:[]).length};
+  }
+  function bdScore(a, t){
+    var parts = [], w = 0, s = 0;
+    if(a){ var v = Math.max(-1,Math.min(1,(a.advPct-50)/25)); parts.push(v); s += 0.35*v; w += 0.35; }
+    if(t){ var v50 = Math.max(-1,Math.min(1,(t.p50-50)/30)); s += 0.25*v50; w += 0.25;
+      if(t.p200!==null){ var v200 = Math.max(-1,Math.min(1,(t.p200-50)/30)); s += 0.25*v200; w += 0.25; }
+      var hl = (t.hi+t.lo)>0 ? (t.hi-t.lo)/(t.hi+t.lo) : 0; s += 0.15*hl; w += 0.15; }
+    if(!w) return null; return Math.round(s/w*100);
+  }
+  function bdLabel(sc, a, idxChg){
+    var l = sc>=55 ? 'Broad Strength' : sc>=20 ? 'Healthy Breadth' : sc>-20 ? 'Mixed / Selective' : sc>-55 ? 'Weak Breadth' : 'Broad Weakness';
+    var note = '';
+    if(a && idxChg!==null && idxChg!==undefined){
+      if(idxChg>=0.3 && a.advPct<45) note = 'Narrow leadership — the index is up but most stocks are down. Rallies like this are fragile.';
+      else if(idxChg<=-0.3 && a.advPct>55) note = 'Hidden strength — the index is down but most stocks are up. Dips are being absorbed.';
+    }
+    return {l:l, note:note};
+  }
+  function bdRecordHistory(){
+    try{
+      var a = bdAdv(), t = bdTech(); if(!a && !t) return;
+      db.breadthHist = db.breadthHist || {};
+      var key = (a && a.date) || todayKey(), prev = db.breadthHist[key] || {};
+      var rec = Object.assign({}, prev); if(a){ rec.a = Math.round(a.advPct*10)/10; rec.n = a.n; rec.ad = Math.round(a.ratio*100)/100; } if(t){ rec.p50 = Math.round(t.p50*10)/10; rec.p200 = t.p200===null?null:Math.round(t.p200*10)/10; rec.h = t.hi; rec.l = t.lo; }
+      db.breadthHist[key] = rec; saveDB();
+    }catch(e){}
+  }
+  // for the Market State card
+  function bdForMS(){
+    var a = bdAdv(), t = bdTech(); if(!a && !t) return null;
+    if(a && a.date && (Date.now()-new Date(a.date+'T00:00:00').getTime())>4*86400000) a = null;
+    if(!a && !t) return null;
+    return {adPct:a?a.advPct:null, p50:t?t.p50:null, p200:t?t.p200:null};
+  }
+
+  // ---- rendering ----
+  function bdN(n){ return Math.round(n).toLocaleString('en-IN'); }
+  function bdSpark(vals, color){
+    vals = vals.filter(function(v){ return v!==null && v!==undefined && !isNaN(v); }); if(vals.length<2) return '<div class="ms-hint">Builds up day by day as you scan.</div>';
+    var W = 260, H = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if(mx===mn){ mx += 1; mn -= 1; }
+    var pts = vals.map(function(v,i){ return (i/(vals.length-1)*W).toFixed(1)+','+(H-4-(v-mn)/(mx-mn)*(H-8)).toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 '+W+' '+H+'" class="bd-spark" preserveAspectRatio="none"><line x1="0" x2="'+W+'" y1="'+(H-4-(50-mn)/(mx-mn)*(H-8))+'" y2="'+(H-4-(50-mn)/(mx-mn)*(H-8))+'" stroke="var(--line)" stroke-dasharray="3 3"/><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function bdMover(r){ return '<div class="bd-mv" data-chart-ticker="'+escapeHtml(r.s)+'"><span class="bd-mv-s">'+escapeHtml(r.s)+'</span><span class="bd-mv-px">₹'+r.px.toLocaleString('en-IN',{maximumFractionDigits:2})+'</span><span class="bd-mv-p '+(r.p>=0?'pos':'neg')+'">'+(r.p>=0?'+':'')+r.p.toFixed(2)+'%</span></div>'; }
+  function bdBar(label, pct, sub){
+    var c = pct>=60 ? 'var(--teal)' : pct>=40 ? 'var(--accent)' : 'var(--rose)';
+    return '<div class="bd-bar"><div class="bd-bar-top"><span>'+label+'</span><b>'+pct.toFixed(0)+'%</b></div><div class="bd-bar-track"><i style="width:'+Math.max(0,Math.min(100,pct)).toFixed(1)+'%;background:'+c+'"></i><u></u></div><div class="bd-bar-sub">'+sub+'</div></div>';
+  }
+  function bdRender(){
+    var host = bkEl('bdRoot'); if(!host) return;
+    var u = bdState.uni;
+    var openDet = host.querySelector('#bdImport') && host.querySelector('#bdImport').open;
+    if(!u){
+      host.innerHTML = '<div class="td-card bd-onb"><div class="ms-title">Market Breadth</div><div class="ms-sub">How many stocks are actually participating?</div>'+
+        '<div class="bd-steps"><div><b>1</b><span>Download NSE\'s list of all listed stocks: <a href="https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv" target="_blank" rel="noopener">EQUITY_L.csv</a> (every NSE-listed equity). Or use a Nifty index list such as <a href="https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv" target="_blank" rel="noopener">Nifty 500</a> — it also gives you sector breadth.</span></div>'+
+        '<div><b>2</b><span>Pick the file here (or paste symbols). It is stored on this device only.</span></div><div><b>3</b><span>Tap Scan — the app reads live prices for every stock and builds the breadth picture.</span></div></div>'+
+        '<div class="bd-import-row"><label class="fv-mini-btn bd-file">Choose CSV file<input type="file" id="bdFile" accept=".csv,.txt,text/csv,text/plain" hidden></label><span class="ms-hint">or paste symbols below</span></div>'+
+        '<textarea id="bdPaste" class="bd-paste" placeholder="RELIANCE, TCS, HDFCBANK, INFY …"></textarea><button type="button" class="fv-mini-btn" id="bdPasteBtn">Use pasted symbols</button><div class="ms-warn" id="bdImpErr" style="display:none;margin-top:10px;"></div></div>';
+      return;
+    }
+    var a = bdAdv(), t = bdTech(), sc = bdScore(a, t), idxChg = null;
+    try{ var rr = msState.res; if(rr){ var pb = rr.bars[rr.bars.length-2]; idxChg = pb ? (rr.sw.last/pb.c-1)*100 : null; if(msState.nq && bkMarketOpen()){ var dd = parseFloat(msState.nq.dayChangePct); if(!isNaN(dd)) idxChg = dd; } } }catch(e){}
+    var lab = sc!==null ? bdLabel(sc, a, idxChg) : null;
+    var asof = a ? new Date(a.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+    var sub = (u.name?escapeHtml(u.name):bdN(u.syms.length)+' stocks')+(a ? ' · '+bdN(a.n)+' priced'+(u.syms.length-a.n>0 ? ' ('+bdN(u.syms.length-a.n)+' had no quote)' : '')+' · '+asof : '');
+    var h = '<div class="td-card bd-card"><div class="ms-head"><div><div class="ms-title">Market Breadth</div><div class="ms-sub">'+sub+'</div></div>'+
+      '<div class="bd-actions"><button type="button" class="fv-mini-btn bd-primary" id="bdScan"'+(bdState.scanning?' disabled':'')+'>'+(bdState.scanning?'Scanning…':'↻ Scan market')+'</button></div></div>';
+    if(bdState.scanning) h += '<div class="bd-prog"><i style="width:'+(function(){ var m = /(\d+) \/ (\d+)/.exec(bdState.prog); return m ? Math.round(m[1]/m[2]*100) : 5; })()+'%"></i></div><div class="ms-hint">'+escapeHtml(bdState.prog)+'</div>';
+    if(bdState.err) h += '<div class="ms-warn">'+escapeHtml(bdState.err)+'</div>';
+    if(!a){ h += '<div class="ms-empty">Tap <b>Scan market</b> to read live prices for all '+bdN(u.syms.length)+' stocks (about '+Math.ceil(u.syms.length/100)+' requests, ~'+Math.max(5,Math.round(u.syms.length/100*0.9))+' seconds).</div>'; }
+    else{
+      var tone = sc===null ? 'flat' : (sc>=20 ? 'up' : (sc<=-20 ? 'down' : 'flat'));
+      h += '<div class="bd-hero"><div class="bd-hero-g">'+(sc!==null?msGauge(sc):'')+'<div class="ms-reg '+tone+'">'+(lab?lab.l:'')+'</div><div class="ms-reg-sub">score '+(sc>=0?'+':'')+sc+(t?'':' · day breadth only')+'</div></div>'+
+        '<div class="bd-hero-s"><div class="bd-chips">'+
+          '<div class="bd-chip"><span>Advancing</span><b class="pos">'+bdN(a.adv)+'</b><small>'+a.advPct.toFixed(0)+'% of stocks</small></div>'+
+          '<div class="bd-chip"><span>Declining</span><b class="neg">'+bdN(a.dec)+'</b><small>'+(a.dec/a.n*100).toFixed(0)+'%</small></div>'+
+          '<div class="bd-chip"><span>A / D ratio</span><b>'+a.ratio.toFixed(2)+'</b><small>'+(a.ratio>=2?'thrust':a.ratio>=1?'positive':'negative')+'</small></div>'+
+          '<div class="bd-chip"><span>Median stock</span><b class="'+(a.med>=0?'pos':'neg')+'">'+(a.med>=0?'+':'')+a.med.toFixed(2)+'%</b><small>avg '+(a.mean>=0?'+':'')+a.mean.toFixed(2)+'%</small></div>'+
+          '<div class="bd-chip"><span>Up ≥ 4%</span><b class="pos">'+bdN(a.up4)+'</b><small>'+a.up10+' above 10%</small></div>'+
+          '<div class="bd-chip"><span>Down ≥ 4%</span><b class="neg">'+bdN(a.dn4)+'</b><small>'+a.dn10+' below −10%</small></div></div>'+
+        (lab && lab.note ? '<div class="ms-note">⚠️ '+escapeHtml(lab.note)+'</div>' : '<div class="ms-note">'+(sc>=20?'Most stocks are participating — trends are more trustworthy and breakouts have follow-through.':sc>-20?'Participation is split — be selective, favour relative-strength leaders.':'Few stocks are participating — rallies are likely to fail; protect capital.')+'</div>')+'</div></div>';
+      var tot = a.adv+a.dec+a.unch;
+      h += '<div class="bd-ad"><div class="bd-ad-bar"><i class="adv" style="width:'+(a.adv/tot*100).toFixed(2)+'%"></i><i class="unch" style="width:'+(a.unch/tot*100).toFixed(2)+'%"></i><i class="dec" style="width:'+(a.dec/tot*100).toFixed(2)+'%"></i></div>'+
+        '<div class="bd-ad-lbl"><span class="pos">▲ '+bdN(a.adv)+'</span><span>'+bdN(a.unch)+' unchanged</span><span class="neg">'+bdN(a.dec)+' ▼</span></div></div>';
+      var labs = ['≤−5','−5…−3','−3…−2','−2…−1','−1…0','0…1','1…2','2…3','3…5','≥5'], mx = Math.max.apply(null, a.hist) || 1;
+      h += '<div class="bd-grid2"><div class="bd-sub"><div class="ms-h">Today\'s move distribution <span class="ms-h-s">(% change, number of stocks)</span></div><div class="bd-hist">'+a.hist.map(function(v,i){ return '<div class="bd-hcol"><span class="bd-hv">'+v+'</span><i class="'+(i<5?'neg':'pos')+'" style="height:'+Math.max(2,v/mx*100).toFixed(1)+'%"></i><span class="bd-hl">'+labs[i]+'</span></div>'; }).join('')+'</div></div>';
+      var hist = db.breadthHist || {}, hk = Object.keys(hist).sort().slice(-40);
+      h += '<div class="bd-sub"><div class="ms-h">Advancing % — recent days</div>'+bdSpark(hk.map(function(k){ return hist[k].a; }), 'var(--accent)')+'<div class="ms-h" style="margin-top:12px;">% above 50 DMA — recent days</div>'+bdSpark(hk.map(function(k){ return hist[k].p50; }), 'var(--teal)')+'<div class="ms-hint">'+hk.length+' day'+(hk.length===1?'':'s')+' recorded (dashed line = 50%)</div></div></div>';
+    }
+    // technical breadth
+    var syms = u.syms.length, done = bdState.t && bdState.t.m ? Object.keys(bdState.t.m).length : 0;
+    h += '<div class="bd-sub bd-tech"><div class="bd-tech-head"><div><div class="ms-h" style="margin-bottom:2px;">Technical breadth <span class="ms-h-s">— trend health across stocks</span></div><div class="ms-hint">Reads each stock\'s daily history (one request per stock, throttled, cached). A random sample of <b>'+Math.min(bdState.sample, syms)+'</b> stocks is statistically reliable (about ±'+(98/Math.sqrt(Math.min(bdState.sample, syms))).toFixed(0)+'%).</div></div>'+
+      '<div class="bd-tech-ctl"><select id="bdSample" aria-label="Stocks to scan">'+[100,300,600,1000,syms].filter(function(v,i,arr){ return v<=syms && arr.indexOf(v)===i; }).map(function(v){ return '<option value="'+v+'"'+(v===bdState.sample?' selected':'')+'>'+(v===syms?'All '+bdN(v):bdN(v))+' stocks</option>'; }).join('')+'</select>'+
+      (bdState.tScan ? '<button type="button" class="fv-mini-btn" id="bdTStop">Pause</button>' : '<button type="button" class="fv-mini-btn bd-primary" id="bdTScan">'+(t?'Update':'Scan')+'</button>')+'</div></div>';
+    if(bdState.tScan){ var mm = /(\d+) \/ (\d+)/.exec(bdState.tProg); h += '<div class="bd-prog"><i style="width:'+(mm?Math.round(mm[1]/mm[2]*100):5)+'%"></i></div><div class="ms-hint">'+escapeHtml(bdState.tProg)+' · about '+(mm? Math.max(1,Math.round((mm[2]-mm[1])*0.55/60)) : '?')+' min left</div>'; }
+    if(bdState.tErr) h += '<div class="ms-warn" style="margin-top:8px;">'+escapeHtml(bdState.tErr)+'</div>';
+    if(t){
+      h += '<div class="bd-bars">'+bdBar('Above 20 DMA', t.p20, 'short-term trend')+bdBar('Above 50 DMA', t.p50, 'intermediate trend')+(t.p200!==null?bdBar('Above 200 DMA', t.p200, 'long-term trend'):'')+'</div>'+
+        '<div class="bd-chips" style="margin-top:12px;"><div class="bd-chip"><span>Near 52-wk high</span><b class="pos">'+t.hi+'</b><small>within 1% · '+t.hiPct.toFixed(0)+'% of sample</small></div><div class="bd-chip"><span>Near 52-wk low</span><b class="neg">'+t.lo+'</b><small>within 3% · '+t.loPct.toFixed(0)+'%</small></div><div class="bd-chip"><span>Within 5% of high</span><b>'+t.nearPct.toFixed(0)+'%</b><small>of sample</small></div><div class="bd-chip"><span>Avg 1-month move</span><b class="'+(t.r20>=0?'pos':'neg')+'">'+(t.r20>=0?'+':'')+t.r20.toFixed(1)+'%</b><small>'+t.n+' stocks</small></div></div>';
+    }else if(!bdState.tScan){ h += '<div class="ms-empty" style="padding:16px 6px;">Not scanned yet — tap <b>Scan</b>. '+(done?'('+done+' stocks cached so far)':'')+'</div>'; }
+    h += '</div>';
+    if(a){
+      h += '<div class="bd-grid2"><div class="bd-sub"><div class="ms-h">Top gainers <span class="ms-h-s">(₹'+bdState.minPx+'+)</span></div>'+a.gainers.map(bdMover).join('')+'</div><div class="bd-sub"><div class="ms-h">Top losers</div>'+a.losers.map(bdMover).join('')+'</div></div>';
+      if(a.secs.length){
+        var top = a.secs.slice(0,8), bot = a.secs.slice(-8).reverse();
+        var sr = function(x){ return '<tr><td>'+escapeHtml(x.k)+'</td><td>'+x.n+'</td><td>'+x.adv.toFixed(0)+'%</td><td class="'+(x.avg>=0?'pos':'neg')+'">'+(x.avg>=0?'+':'')+x.avg.toFixed(2)+'%</td></tr>'; };
+        h += '<div class="bd-grid2"><div class="bd-sub"><div class="ms-h">Strongest sectors today</div><table class="ms-edge"><thead><tr><th>Sector</th><th>Stocks</th><th>Adv %</th><th>Avg</th></tr></thead><tbody>'+top.map(sr).join('')+'</tbody></table></div><div class="bd-sub"><div class="ms-h">Weakest sectors today</div><table class="ms-edge"><thead><tr><th>Sector</th><th>Stocks</th><th>Adv %</th><th>Avg</th></tr></thead><tbody>'+bot.map(sr).join('')+'</tbody></table></div></div>';
+      }else h += '<div class="ms-hint" style="margin-top:12px;">Tip: import a Nifty 500 (or similar) CSV to also get sector-wise breadth.</div>';
+    }
+    h += '<details class="ms-why" id="bdImport"'+(openDet?' open':'')+'><summary>Stock list &amp; settings</summary><div class="bd-import-row" style="margin-top:10px;"><label class="fv-mini-btn bd-file">Use my own list (CSV)<input type="file" id="bdFile" accept=".csv,.txt,text/csv,text/plain" hidden></label>'+
+      '<label class="bd-auto"><input type="checkbox" id="bdAuto"'+(bdState.auto?' checked':'')+'> Auto-refresh every 5 min while open</label>'+
+      '<label class="bd-auto">Mover min price ₹<input type="number" id="bdMinPx" value="'+bdState.minPx+'" min="0" style="width:64px;"></label><button type="button" class="fv-mini-btn" id="bdClear">Reset to built-in list</button></div>'+
+      '<div class="ms-hint" style="margin-top:8px;">Want every NSE stock instead? Download <a href="https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv" target="_blank" rel="noopener">EQUITY_L.csv</a> from NSE and load it with the button above (stored on this device only). Day breadth needs one live-price request per 100 stocks; technical breadth is cached per stock and only re-reads stocks whose data is out of date. Not a buy/sell signal — it measures participation.</div><div class="ms-warn" id="bdImpErr" style="display:none;margin-top:10px;"></div></details></div>';
+    host.innerHTML = h;
+  }
+  function bdImportText(text, name){
+    var u = bdParseUniverse(text), err = bkEl('bdImpErr');
+    if(!u){ if(err){ err.style.display = 'block'; err.textContent = 'No valid NSE symbols found. Use NSE\'s EQUITY_L.csv, a Nifty index CSV, or a list like RELIANCE, TCS, INFY.'; } return; }
+    bdSetUniverse(u, name);
+    setTimeout(function(){ bdScanQuotes(); }, 50);
+  }
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(t && t.id==='bdFile' && t.files && t.files[0]){ var f = t.files[0], rd = new FileReader(); rd.onload = function(){ bdImportText(String(rd.result||''), f.name.replace(/\.[^.]+$/,'')); }; rd.readAsText(f); t.value = ''; }
+    else if(t && t.id==='bdSample'){ bdState.sample = parseInt(t.value,10)||300; bdRender(); }
+    else if(t && t.id==='bdAuto'){ bdState.auto = t.checked; }
+    else if(t && t.id==='bdMinPx'){ bdState.minPx = Math.max(0, parseFloat(t.value)||0); bdRender(); }
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.id==='bdScan') bdScanQuotes();
+    else if(b.id==='bdTScan') bdScanTech();
+    else if(b.id==='bdTStop') bdState.tStop = true;
+    else if(b.id==='bdPasteBtn'){ var ta = bkEl('bdPaste'); bdImportText(ta ? ta.value : '', 'Pasted list'); }
+    else if(b.id==='bdClear'){ if(confirm('Go back to the built-in stock list and clear cached breadth data on this device?')){ [BD_UKEY,BD_QKEY,BD_TKEY].forEach(function(k){ try{ localStorage.removeItem(k); }catch(x){} }); bdState.uni = bdBuiltin(); bdState.q = null; bdState.t = {m:{}}; bdRender(); setTimeout(bdScanQuotes, 50); } }
+    else if(b.hasAttribute('data-bdgo')) openTradeNav('breadth');
+  });
+  setInterval(function(){
+    if(!bdState.auto || bdState.scanning || document.hidden || !bkPanelActive('breadth') || !bkMarketOpen()) return;
+    if(!bdState.q || Date.now()-bdState.q.at > 300000) bdScanQuotes();
+  }, 20000);
+  bdInit();
+
+
   function onTradePanelActivated(name){
     if(name==='portfolio'){ renderPortfolio(); try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
     else if(name==='pnl'){ renderPnlPanel(); try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
     else if(name==='chart'){ tcInit(); tcRefreshTickerList(); tcChromeDirty = true; tcLoad(); bkMaybeRefresh(); }
-    else if(name==='overview'){ try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
+    else if(name==='overview'){ try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); try{ msRender(); msRefresh(false); }catch(e){} }
+    else if(name==='breadth'){ try{ bdRender(); if(!msState.res && bkReady()) msRefresh(false); if(bdState.uni && (!bdState.q || Date.now()-bdState.q.at>600000) && !bdState.scanning && bkReady()) bdScanQuotes().then(function(){ bdAutoTech(); }); else bdAutoTech(); }catch(e){ console.warn(e); } }
   }
 
   document.addEventListener('click', function(e){
@@ -11867,7 +12733,7 @@ body.sidebar-open{ overflow:hidden; }
 
     // ---------- top bar / page title / avatar ----------
     const TITLES = { home:'Home', trades:'Trade Log', notes:'Notes', settings:'Settings' };
-    const SUBNAV_LABEL = { overview:'Overview', portfolio:'Portfolio', pnl:'P&L', chart:'Chart', history:'Trade history', analytics:'Analysis', entry:'New trade' };
+    const SUBNAV_LABEL = { overview:'Overview', portfolio:'Portfolio', pnl:'P&L', chart:'Chart', history:'Trade history', analytics:'Analysis', entry:'New trade', breadth:'Market breadth' };
     function currentView(){
       const v = document.querySelector('.view.active'); return v ? v.id.replace('view-','') : 'home';
     }
@@ -12314,7 +13180,7 @@ body.sidebar-open{ overflow:hidden; }
 
     function renderFvHome(){
       if(!$('fvHomeKpis')) return;
-      renderHeroRight(); renderKpis(); renderEquity(); renderChecklist(); renderRecent(); renderHeat(); renderPulse(); renderInsights();
+      renderHeroRight(); renderKpis(); renderEquity(); renderChecklist(); renderRecent(); renderHeat(); renderPulse(); renderInsights(); try{ msHomeChip(); }catch(e){}
       updateSidebarCard(); updateAvatar();
       // milestone celebration (once per milestone, only while looking at Home)
       try{
