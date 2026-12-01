@@ -3279,9 +3279,8 @@ input,select,textarea,button{ font-family:var(--font); }
 .tab-btn[data-view="home"] .tab-icon-box{ background:#007aff !important; }
 .sb-cta{ background:var(--accent) !important; color:#fff !important; border-radius:12px !important; box-shadow:none !important; }
 /* cards: flat, hairline, large radius */
-.td-card,.fv-panel,.fv-kpi,.td-hero-card,.home-hero,.sb-card{ border:none !important; border-radius:var(--radius-lg) !important; box-shadow:var(--shadow-sm) !important; background:var(--surface) !important; }
+.td-card,.fv-panel,.fv-kpi,.sb-card{ border:none !important; border-radius:var(--radius-lg) !important; box-shadow:var(--shadow-sm) !important; background:var(--surface) !important; }
 .fv-kpi:hover,.fv-panel:hover{ box-shadow:var(--shadow-md) !important; }
-.home-hero{ background:linear-gradient(135deg,var(--accent-bg),var(--surface) 70%) !important; }
 #tpanel-portfolio .pf-summary{ background:linear-gradient(145deg,#0a84ff,#5e5ce6) !important; color:#fff !important; border:none !important; border-radius:var(--radius-xl) !important; }
 #tpanel-portfolio .pf-summary::after{ display:none !important; }
 /* segmented controls */
@@ -3340,6 +3339,54 @@ input:focus,select:focus,textarea:focus{ outline:none !important; border-color:v
 #tpanel-portfolio .pf-summary *{ --ink-faint:rgba(255,255,255,.75); --ink-dim:rgba(255,255,255,.85); }
 .trade-subnav-row .amount-visibility-toggle{ background:var(--surface) !important; box-shadow:var(--shadow-sm); }
 @media (max-width:767px){ .trade-subnav-row .trade-subnav{ max-width:calc(100% - 44px); } }
+
+/* ---- heroes: iOS gradients with guaranteed-legible white text ---- */
+.home-hero,.td-hero-card{
+  --ink:#fff; --ink-dim:rgba(255,255,255,.88); --ink-faint:rgba(255,255,255,.72); --surface:rgba(255,255,255,.16); --surface-raised:rgba(255,255,255,.2); --line:rgba(255,255,255,.22);
+  --teal:#c9f7d6; --teal-dim:#e2fbe9; --rose:#ffd6d2; --rose-dim:#ffe6e3;
+  color:#fff !important; border:none !important; border-radius:var(--radius-xl) !important; box-shadow:0 10px 30px -12px rgba(10,80,200,.45) !important; text-shadow:none;
+  background:linear-gradient(135deg,#0a84ff 0%,#5e5ce6 100%) !important;
+}
+.td-hero-card.pos{ background:linear-gradient(135deg,#30b455 0%,#0a9e8f 100%) !important; box-shadow:0 10px 30px -12px rgba(30,150,80,.5) !important; }
+.td-hero-card.neg{ background:linear-gradient(135deg,#ff5a4f 0%,#d6336c 100%) !important; box-shadow:0 10px 30px -12px rgba(220,60,70,.5) !important; }
+:root[data-theme="dark"] .home-hero,:root[data-theme="dark"] .td-hero-card{ box-shadow:0 10px 30px -12px rgba(0,0,0,.7) !important; background:linear-gradient(135deg,#0a5fd0 0%,#4a48c8 100%) !important; }
+:root[data-theme="dark"] .td-hero-card.pos{ background:linear-gradient(135deg,#1f8f43 0%,#0a7f74 100%) !important; }
+:root[data-theme="dark"] .td-hero-card.neg{ background:linear-gradient(135deg,#c93a32 0%,#a82458 100%) !important; }
+.home-hero{ padding:20px 26px !important; }
+.home-hero *,.td-hero-card .td-hero-lbl,.td-hero-card .td-hero-value{ text-shadow:none !important; }
+.home-greeting{ color:#fff !important; font-weight:700; }
+.home-date{ color:rgba(255,255,255,.78) !important; }
+.td-chip{ background:rgba(255,255,255,.18) !important; border:none !important; color:#fff !important; }
+.hh-chip{ background:rgba(255,255,255,.16) !important; border:none !important; }
+/* ---- New trade button ---- */
+.sb-cta{
+  position:relative; height:46px !important; margin:4px 0 10px !important; border:none !important; border-radius:13px !important;
+  background:linear-gradient(180deg,#2e93ff 0%,#0a7aff 100%) !important; color:#fff !important; font-size:15px !important; font-weight:600 !important; letter-spacing:-.01em;
+  box-shadow:0 1px 0 rgba(255,255,255,.28) inset, 0 8px 18px -8px rgba(0,122,255,.65) !important; gap:9px !important;
+}
+.sb-cta svg{ width:18px !important; height:18px !important; padding:3px; box-sizing:border-box; border-radius:50%; background:rgba(255,255,255,.22); stroke-width:3; }
+.sb-cta:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+.sb-cta:active{ filter:brightness(.94); transform:scale(.975); }
+:root[data-theme="dark"] .sb-cta{ background:linear-gradient(180deg,#2f95ff 0%,#0a84ff 100%) !important; }
+@media (min-width:768px) and (max-width:1099px){ .sb-cta{ width:44px !important; height:44px !important; border-radius:13px !important; } .sb-cta svg{ background:none; padding:0; width:20px !important; height:20px !important; } }
+
+:root{ --warn:#b25e00; --warn-bg:rgba(255,149,0,.15); --warn-line:rgba(255,149,0,.35); }
+:root[data-theme="dark"]{ --warn:#ffb340; --warn-bg:rgba(255,159,10,.18); --warn-line:rgba(255,159,10,.4); }
+.ms-flag{ border:none !important; }
+.ms-flag.warn{ background:var(--warn-bg) !important; color:var(--warn) !important; }
+.ms-flag.info{ background:var(--accent-bg) !important; color:var(--accent) !important; }
+.fv-ms-chip{ border:none !important; box-shadow:var(--shadow-sm); }
+.fv-ms-chip.amber{ background:var(--warn-bg) !important; } .fv-ms-chip.green{ background:var(--teal-bg) !important; } .fv-ms-chip.red{ background:var(--rose-bg) !important; }
+.fv-ms-chip.amber .ms-d{ background:#ff9500 !important; box-shadow:0 0 10px #ff9500 !important; }
+
+.trade-subnav-row{ margin-bottom:0 !important; min-height:0 !important; }
+@media (min-width:1100px){ .trade-subnav-row{ height:34px; margin-bottom:6px !important; } }
+.pl-comp{ border:none !important; border-radius:var(--radius-lg) !important; box-shadow:var(--shadow-sm) !important; background:var(--surface) !important; }
+.pl-comp::before{ display:none !important; }
+.pl-comp.total{ background:linear-gradient(135deg,#0a84ff,#5e5ce6) !important; color:#fff; --ink-faint:rgba(255,255,255,.75); }
+.pl-comp.total .val,.pl-comp.total .val.pos,.pl-comp.total .val.neg{ color:#fff !important; }
+.pl-comp.total .sub,.pl-comp.total .lbl{ color:rgba(255,255,255,.78) !important; }
+.pl-tag{ border:none !important; }
 </style>
 </head>
 <body class="on-home-view">
@@ -9241,7 +9288,7 @@ input:focus,select:focus,textarea:focus{ outline:none !important; border-color:v
       const avgDays = pairs.reduce((s,r)=>s+r.days,0)/pairs.length;
       subEl.textContent = `${pairs.length} closed trade${pairs.length===1?'':'s'} · avg ${avgRoc>=0?'+':''}${avgRoc.toFixed(2)}% over ${avgDays.toFixed(1)} day${avgDays===1?'':'s'} held`;
     }
-    const w=640, h=260, padL=40, padR=14, padT=14, padB=28;
+    const w=640, h=260, padL=48, padR=16, padT=16, padB=34;
     const maxDay = Math.max(1, ...pairs.map(p=>p.days));
     const minRoc = Math.min(0, ...pairs.map(p=>p.roc));
     const maxRoc = Math.max(0, ...pairs.map(p=>p.roc));
@@ -9253,16 +9300,16 @@ input:focus,select:focus,textarea:focus{ outline:none !important; border-color:v
     // readable scale, not just floating dots.
     const yTicks = [minRoc, minRoc+spanRoc*0.5, maxRoc].map(v=>({v, y:yFor(v).toFixed(1)}));
     const xTicks = [0, maxDay/2, maxDay].map(v=>({v, x:xFor(v).toFixed(1)}));
-    const gridSvg = yTicks.map(t=> `<line x1="${padL}" y1="${t.y}" x2="${w-padR}" y2="${t.y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/><text x="${padL-6}" y="${(parseFloat(t.y)+3).toFixed(1)}" font-size="9" fill="var(--ink-faint)" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif">${Math.round(t.v)}%</text>`).join('');
-    const xAxisSvg = xTicks.map(t=> `<text x="${t.x}" y="${h-padB+16}" font-size="9" fill="var(--ink-faint)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif">${Math.round(t.v)}d</text>`).join('');
+    const gridSvg = yTicks.map(t=> `<line x1="${padL}" y1="${t.y}" x2="${w-padR}" y2="${t.y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/><text x="${padL-6}" y="${(parseFloat(t.y)+3).toFixed(1)}" font-size="13" fill="var(--ink-faint)" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif">${Math.round(t.v)}%</text>`).join('');
+    const xAxisSvg = xTicks.map(t=> `<text x="${t.x}" y="${h-padB+22}" font-size="13" fill="var(--ink-faint)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif">${Math.round(t.v)}d</text>`).join('');
     const dots = pairs.map((p,i)=>{
       const cx = xFor(p.days).toFixed(1), cy = yFor(p.roc).toFixed(1);
       const fill = p.roc>=0 ? 'var(--teal)' : 'var(--rose)';
       return `<circle class="eq-dot-hit" data-i="${i}" cx="${cx}" cy="${cy}" r="10" fill="transparent"/>` +
-        `<circle class="eq-dot" data-i="${i}" cx="${cx}" cy="${cy}" r="3.4" fill="${fill}" opacity="0.8" pointer-events="none"/>`;
+        `<circle class="eq-dot" data-i="${i}" cx="${cx}" cy="${cy}" r="5" fill="${fill}" opacity="0.8" pointer-events="none"/>`;
     }).join('');
     el.innerHTML = `
-      <svg class="td-chart-svg eq-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      <svg class="td-chart-svg eq-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="height:auto;max-height:340px">
         <line x1="${padL}" y1="${zeroY}" x2="${w-padR}" y2="${zeroY}" stroke="var(--ink-faint)" stroke-width="1"/>
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h-padB}" stroke="var(--line)" stroke-width="1"/>
         ${gridSvg}
@@ -12174,7 +12221,7 @@ input:focus,select:focus,textarea:focus{ outline:none !important; border-color:v
     return 'M'+p(d0)+' A'+r+' '+r+' 0 0 1 '+p(d1);
   }
   function msGauge(score){
-    var segs = ['var(--rose)','#D98A56','var(--ink-faint)','#7FA86A','var(--teal)'], g = '';
+    var segs = ['#ff3b30','#ff9500','#aeaeb2','#8fd18a','#34c759'], g = '';
     segs.forEach(function(c,i){ g += '<path d="'+msArc(100,102,78,180+i*36+1.5,180+(i+1)*36-1.5)+'" stroke="'+c+'" stroke-width="13" fill="none" opacity=".92"/>'; });
     var ang = (180 + (Math.max(-100,Math.min(100,score))+100)/200*180)*Math.PI/180;
     var nx = 100+62*Math.cos(ang), ny = 102+62*Math.sin(ang);
