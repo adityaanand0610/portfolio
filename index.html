@@ -3584,6 +3584,40 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
 .btb-movers button:hover b{ color:var(--accent); }
 .btb-movers b{ font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .btb-movers em{ font-style:normal; font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* breadth basket: per-cap table + basket viewer */
+.btb-caps{ margin-top:18px; border-top:.5px solid var(--line); padding-top:6px; }
+.btb-cap{ display:grid; grid-template-columns:minmax(140px,1.4fr) repeat(5, minmax(64px,1fr)); gap:10px; align-items:center; padding:8px 0; font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.btb-cap + .btb-cap{ border-top:.5px solid var(--line); }
+.btb-cap > span:not(:first-child){ text-align:right; }
+.btb-cap b{ font-weight:600; } .btb-cap small{ display:block; font-size:11.5px; color:var(--ink-faint); }
+.btb-cap-h{ font-size:11.5px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.03em; }
+.btb-pill{ display:inline-block; min-width:46px; text-align:center; padding:2px 8px; border-radius:999px; font-weight:700; font-size:13px; }
+.btb-pill.g{ background:var(--teal-bg); color:var(--btb-pos); } .btb-pill.a{ background:var(--warn-bg,rgba(255,149,0,.15)); color:var(--warn,#b25e00); } .btb-pill.r{ background:var(--rose-bg); color:var(--btb-neg); }
+.btb-basket-bar{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:14px; }
+.btb-basket{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.btb-bk-col{ background:var(--btb-bg); border-radius:12px; padding:10px 12px; min-width:0; }
+.btb-bk-h{ font-size:13px; font-weight:700; color:var(--ink); margin-bottom:6px; } .btb-bk-h small{ font-weight:500; color:var(--ink-faint); margin-left:4px; }
+.btb-bk-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:8px; width:100%; border:none; background:none; padding:5px 0; text-align:left; cursor:pointer; font:inherit; color:var(--ink); }
+.btb-bk-row + .btb-bk-row{ border-top:.5px solid var(--line); }
+.btb-bk-row b{ font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.btb-bk-row small{ grid-column:1; font-size:11px; color:var(--ink-faint); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.btb-bk-row em{ grid-column:2; grid-row:1 / span 2; align-self:center; font-style:normal; font-weight:700; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.btb-bk-row:hover b{ color:var(--accent); }
+@media (max-width:1099px){ .btb-basket{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:767px){
+  .btb-cap{ grid-template-columns:minmax(0,1.3fr) 58px 52px 50px 50px; gap:6px; font-size:13px; }
+  .btb-cap > span:nth-child(4){ display:none; }
+  .btb-pill{ min-width:0; padding:2px 6px; font-size:12px; }
+  .btb-basket{ grid-template-columns:1fr; }
+}
+
+.btb-cap-h span{ white-space:nowrap; } .btb-cap-h i{ font-style:normal; } .btb-sm{ display:none; }
+@media (max-width:767px){
+  .btb-lg{ display:none; } .btb-sm{ display:inline; }
+  .btb-basket{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px; }
+  .btb-bk-col{ padding:8px 9px; } .btb-bk-row b{ font-size:12px; } .btb-bk-row small{ font-size:10px; } .btb-bk-row em{ font-size:11.5px; }
+}
 </style>
 </head>
 <body class="on-home-view">
@@ -12583,11 +12617,22 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   // advance/decline and sector strength every minute; a one-time daily-candle history (kept on this
   // device in IndexedDB and rolled forward with quotes each day) turns those live prices into live
   // %-above-DMA breadth and 52-week highs/lows. Nifty / VIX / intraday come from Market State.
-  var BTB_SECTORS = [["Financials", "HDFCBANK ICICIBANK SBIN KOTAKBANK AXISBANK INDUSINDBK BANKBARODA PNB CANBK UNIONBANK IDFCFIRSTB FEDERALBNK AUBANK BANDHANBNK RBLBANK YESBANK INDIANB BANKINDIA MAHABANK IOB UCOBANK CENTRALBK PSB KARURVYSYA CUB SOUTHBANK J&KBANK DCBBANK TMB CSBBANK UJJIVANSFB EQUITASBFC BAJFINANCE BAJAJFINSV BAJAJHLDNG CHOLAFIN SHRIRAMFIN MUTHOOTFIN MANAPPURAM LICHSGFIN PFC RECLTD IRFC HUDCO M&MFIN SBICARD POONAWALLA ABCAPITAL AADHARHFC AAVAS HOMEFIRST CANFINHOME PNBHOUSING PEL IIFL JIOFIN SBILIFE HDFCLIFE ICICIPRULI ICICIGI LICI NIACL GICRE STARHEALTH MFSL HDFCAMC NAM-INDIA UTIAMC ANGELONE CDSL BSE MCX CAMS KFINTECH 360ONE NUVAMA MOTILALOFS CRISIL CREDITACC FIVESTAR SUNDARMFIN IREDA LTF PAYTM POLICYBZR JMFINANCIL ABSLAMC SBFC APTUS GODIGIT NIVABUPA BAJAJHFL ANANDRATHI CHOICEIN SAMMAANCAP IEX INDIAMART MANAPPURAM CHOLAHLDNG IIFLCAPS SPANDANA HDBFS"], ["IT", "TCS INFY HCLTECH WIPRO TECHM LTIM PERSISTENT COFORGE MPHASIS OFSS KPITTECH TATAELXSI CYIENT SONATSOFTW BSOFT ZENSARTECH MASTEK INTELLECT NEWGEN TATATECH ECLERX HAPPSTMNDS LTTS FSL TANLA REDINGTON AFFLE MAPMYINDIA NETWEB ROUTE LATENTVIEW CYIENTDLM SAGILITY AURIONPRO INFOEDGE JUSTDIAL CARTRADE EASEMYTRIP IXIGO NAUKRI ETERNAL SWIGGY NYKAA FSN PBFINTECH NAZARA INFIBEAM"], ["Healthcare", "SUNPHARMA DRREDDY CIPLA DIVISLAB LUPIN AUROPHARMA TORNTPHARM ZYDUSLIFE ALKEM MANKIND BIOCON GLENMARK IPCALAB AJANTPHARM LAURUSLABS GRANULES NATCOPHARM ABBOTINDIA SANOFI PFIZER GLAXO JBCHEPHARM ERIS GLAND SYNGENE PPLPHARMA WOCKPHARMA STRIDES MARKSANS CAPLIPOINT FORTIS MAXHEALTH APOLLOHOSP NH MEDANTA KIMS RAINBOW ASTERDM METROPOLIS LALPATHLAB THYROCARE POLYMED BLISSGVS ZYDUSWELL CONCORDBIO EMCURE JUBLPHARMA GUFICBIO INDOCO FDC NEULANDLAB VIJAYA HCG SHILPAMED AARTIDRUGS SUVENPHAR ALIVUS ONESOURCE SEQUENT LAOPALA"], ["Auto", "MARUTI M&M TMPV TMCV BAJAJ-AUTO HEROMOTOCO EICHERMOT TVSMOTOR ASHOKLEY BHARATFORG MOTHERSON BOSCHLTD BALKRISIND APOLLOTYRE CEATLTD MRF JKTYRE EXIDEIND ARE&M SONACOMS UNOMINDA ENDURANCE SCHAEFFLER SUNDRMFAST TIINDIA CRAFTSMAN GABRIEL SUPRAJIT CIEINDIA MINDACORP FORCEMOT ESCORTS HYUNDAI OLECTRA OLAELEC ATHERENERG SANSERA JBMA VARROC LUMAXTECH MSUMI ZFCVINDIA SJS UNIPARTS TATAMOTORS"], ["FMCG & consumer", "HINDUNILVR ITC NESTLEIND BRITANNIA TATACONSUM DABUR GODREJCP MARICO COLPAL UBL MCDOWELL-N VBL PATANJALI EMAMILTD JYOTHYLAB BIKAJI GODFRYPHLP RADICO PGHH GILLETTE HONASA VADILALIND AWL DMART TRENT JUBLFOOD DEVYANI SAPPHIRE WESTLIFE BARBEQUE PAGEIND BATAINDIA RELAXO METROBRAND CAMPUS VMART SHOPERSTOP ABFRL ABLBL TITAN KALYANKJIL SENCO PCJEWELLER THANGAMAYL VOLTAS BLUESTARCO HAVELLS CROMPTON WHIRLPOOL ORIENTELEC BAJAJELEC DIXON AMBER SYMPHONY VGUARD TTKPRESTIG CELLO MANYAVAR VEDANT KPRMILL TRIDENT WELSPUNLIV RAYMOND RAYMONDLSL ARVIND GOKEX PGEL UBL CCL AVANTIFEED HATSUN ZOMATO TASTYBITE"], ["Capital goods & infra", "LT SIEMENS ABB HAL BEL BHEL CUMMINSIND THERMAX BDL MAZDOCK COCHINSHIP GRSE BEML SOLARINDS DATAPATTNS ASTRAMICRO RVNL IRCON NBCC NCC KEC KALPATARU ENGINERSIN GMRAIRPORT ADANIPORTS JSWINFRA CONCOR IRCTC TITAGARH JWL TEXRAIL RAILTEL RITES HBLENGINE APARINDS SCHNEIDER GRINDWELL TIMKEN SKFINDIA AIAENG ELGIEQUIP KIRLOSENG CARBORUNIV ISGEC PRAJIND TRITURBINE GVT&D POWERINDIA SUZLON INOXWIND WAAREEENER WAAREERTL PREMIERENE KAYNES SYRMA CGPOWER VOLTAMP LLOYDSENGG HONAUT 3MINDIA ESABINDIA JYOTICNC INGERRAND GESHIP SCI MTARTECH ASHOKA HCC PNCINFRA IRB KNRCON POLYCAB KEI FINCABLES RRKABEL BHARATSE ZENTEC BLUESTARCO INOXINDIA CENTURYEXT DEEPINDS HGINFRA AZAD TRANSRAILL OBEROIRLTY SWANCORP"], ["Energy & power", "RELIANCE ONGC IOC BPCL HINDPETRO GAIL OIL PETRONET IGL MGL GUJGASLTD ATGL GSPL CASTROLIND GULFOILLUB MRPL CHENNPETRO HINDOILEXP COALINDIA NTPC POWERGRID TATAPOWER ADANIPOWER ADANIGREEN ADANIENSOL NHPC SJVN JSWENERGY TORNTPOWER CESC NTPCGREEN RPOWER JPPOWER ADANIENT INOXWIND SWSOLAR SHAKTIPUMP KPIGREEN GENUSPOWER BORORENEW ORIENTGEN"], ["Metals & mining", "TATASTEEL JSWSTEEL HINDALCO VEDL SAIL JINDALSTEL NMDC NATIONALUM HINDZINC APLAPOLLO JSL RATNAMANI WELCORP LLOYDSME MOIL GMDCLTD HINDCOPPER SHYAMMETL GRAVITA USHAMART KIOCL SARDAEN MAHSEAMLES SURYAROSNI GPIL HEG GRAPHITE JINDALSAW TATASTLLP VISAKAIND ELECTCAST MANORAMA"], ["Chemicals", "PIDILITIND SRF UPL DEEPAKNTR AARTIIND NAVINFLUOR TATACHEM PIIND ATUL VINATIORGA SUMICHEM CLEAN FLUOROCHEM LXCHEM GALAXYSURF ALKYLAMINE BALAMINES FINEORG ANURAS NOCIL PCBL CHAMBLFERT COROMANDEL GNFC RCF FACT NFL DEEPAKFERT PARADEEP GSFC JUBLINGREA HSCL TATVA NEOGEN ROSSARI EPIGRAL SHARDACROP BAYERCROP DHANUKA RALLIS INSECTICID GHCL GUJALKALI IGPL AETHER PRIVISCL ARCHEAN CHEMPLASTS ASTRAL SUPREMEIND FINPIPE PRINCEPIPE GODREJIND AKZOINDIA ASIANPAINT BERGEPAINT KANSAINER INDIGOPNTS TCIEXP"], ["Cement & building", "ULTRACEMCO GRASIM AMBUJACEM ACC SHREECEM DALBHARAT JKCEMENT RAMCOCEM NUVOCO JKLAKSHMI BIRLACORPN HEIDELBERG STARCEMENT INDIACEM SAGCEM ORIENTCEM PRSMJOHNSN KAJARIACER CERA CENTURYPLY GREENPANEL GREENPLY SOMANYCERA JKPAPER WESTCOASTPAPER CENTURYTEX ABREL"], ["Realty", "DLF GODREJPROP OBEROIRLTY LODHA PRESTIGE PHOENIXLTD BRIGADE SOBHA MAHLIFE SUNTECK ANANTRAJ IBREALEST KOLTEPATIL SIGNATURE PURVA KEYSTONE DBREALTY AHLUCONT ELDEHSG"], ["Telecom, media & services", "BHARTIARTL IDEA INDUSTOWER TATACOMM HFCL TEJASNET ITI ZEEL SUNTV PVRINOX NETWORK18 TV18BRDCST SAREGAMA TIPSMUSIC INDIGO SPICEJET DELHIVERY BLUEDART VRLLOG MAHLOG ALLCARGO GATEWAY TEAMLEASE QUESS LEMONTREE INDHOTEL CHALET EIHOTEL THOMASCOOK MHRIL TBOTEK ITCHOTELS SAMHI WONDERLA BLS DBCORP HATHWAY DEN"]];
-  var BTB_SEC_OF = {}, BTB_UNI = [];
-  BTB_SECTORS.forEach(function(s, i){ s[1].split(' ').forEach(function(x){ if(x && !(x in BTB_SEC_OF)){ BTB_SEC_OF[x] = i; BTB_UNI.push(x); } }); });
+  // 80-stock breadth basket: 20 large + 20 mid + 20 small + 20 micro caps (AMFI market-cap ranks,
+  // list for H1 2026: large 1–100, mid 101–250, small 251–500, micro 501–750). Each bucket covers all
+  // 12 sectors with the identical mix (3 financials, 2 each of IT / healthcare / auto / consumer /
+  // capital goods / energy, 1 each of the rest), so no cap size or sector dominates the reading.
+  var BTB_SECTORS = ['Financials','IT','Healthcare','Auto','FMCG & consumer','Capital goods & infra','Energy & power','Metals & mining','Chemicals','Cement & building','Realty','Telecom, media & services'];
+  var BTB_CAPS = [['L','Large cap','rank 1–100'],['M','Mid cap','rank 101–250'],['S','Small cap','rank 251–500'],['U','Micro cap','rank 501–750']];
+  var BTB_BASKET = {
+    L:'HDFCBANK:0 ICICIBANK:0 SBIN:0 TCS:1 INFY:1 SUNPHARMA:2 DIVISLAB:2 MARUTI:3 M&M:3 HINDUNILVR:4 TITAN:4 LT:5 BEL:5 RELIANCE:6 NTPC:6 TATASTEEL:7 PIDILITIND:8 ULTRACEMCO:9 DLF:10 BHARTIARTL:11',
+    M:'FEDERALBNK:0 AUBANK:0 MFSL:0 COFORGE:1 MPHASIS:1 AUROPHARMA:2 ALKEM:2 ASHOKLEY:3 BHARATFORG:3 COLPAL:4 VOLTAS:4 THERMAX:5 KEI:5 PETRONET:6 TORNTPOWER:6 NMDC:7 UPL:8 JKCEMENT:9 GODREJPROP:10 TATACOMM:11',
+    S:'KARURVYSYA:0 MANAPPURAM:0 RBLBANK:0 ECLERX:1 ZENSARTECH:1 NATCOPHARM:2 GRANULES:2 CRAFTSMAN:3 CEATLTD:3 CROMPTON:4 BIKAJI:4 KEC:5 KIRLOSENG:5 CESC:6 GSPL:6 WELCORP:7 AARTIIND:8 RAMCOCEM:9 SOBHA:10 SUNTV:11',
+    U:'SOUTHBANK:0 DCBBANK:0 MASFIN:0 BSOFT:1 SONATSOFTW:1 MARKSANS:2 SHILPAMED:2 LUMAXTECH:3 VARROC:3 JYOTHYLAB:4 RELAXO:4 TITAGARH:5 ELECON:5 JPPOWER:6 KPIGREEN:6 MOIL:7 RCF:8 JKLAKSHMI:9 MAHLIFE:10 PVRINOX:11'
+  };
+  var BTB_SEC_OF = {}, BTB_CAP_OF = {}, BTB_UNI = [];
+  BTB_CAPS.forEach(function(c){ BTB_BASKET[c[0]].split(' ').forEach(function(t){ var p = t.split(':'); BTB_SEC_OF[p[0]] = +p[1]; BTB_CAP_OF[p[0]] = c[0]; BTB_UNI.push(p[0]); }); });
   var BTB_QKEY = 'tv_mkt_q_v1', BTB_HKEY = 'brHist_v1';
-  var btb = { q:null, scanning:false, err:'', hist:null, histLoading:false, building:false, bProg:'', bDone:0, bTotal:0, bErr:'', flash:{}, lastVal:{}, started:false, dirty:false };
+  var btb = { basketOpen:false, q:null, scanning:false, err:'', hist:null, histLoading:false, building:false, bProg:'', bDone:0, bTotal:0, bErr:'', flash:{}, lastVal:{}, started:false, dirty:false };
   function btbSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function btbCollapsed(){ try{ return localStorage.getItem('tv_btb_collapsed')==='1'; }catch(e){ return false; } }
   function btbLoadQ(){ if(btb.q) return; try{ var o = JSON.parse(localStorage.getItem(BTB_QKEY)||'null'); if(o && o.rows) btb.q = o; }catch(e){} }
@@ -12600,6 +12645,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   async function btbHistLoad(){
     if(btb.hist || btb.histLoading) return; btb.histLoading = true;
     var h = await btbIdbGet(BTB_HKEY); btb.hist = (h && h.v===1 && h.c) ? h : {v:1, c:{}};
+    var pruned = 0; Object.keys(btb.hist.c).forEach(function(k){ if(!(k in BTB_CAP_OF)){ delete btb.hist.c[k]; pruned++; } }); if(pruned) btbHistSave();
     btb.histLoading = false; btbRender(); setTimeout(btbLoop, 800);
   }
   var btbSaveT = 0;
@@ -12730,31 +12776,46 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   // ---- live breadth from quotes + stored history ----
   function btbBreadth(){
     var q = btb.q; if(!q || !q.rows) return null;
-    var H = (btb.hist && btb.hist.c) || {}, m = btbMap();
-    var mv = [], r = {n:0, nt:0, adv:0, dec:0, unch:0, a20:0, a40:0, a50:0, a200:0, n200:0, hi:0, lo:0}, sec = BTB_SECTORS.map(function(s){ return {name:s[0], n:0, sum:0, adv:0, a50:0, n50:0, best:null, worst:null}; });
+    var H = (btb.hist && btb.hist.c) || {}, m = btbMap(), mv = [];
+    var mk = function(){ return {n:0, nt:0, adv:0, dec:0, unch:0, sum:0, a20:0, a40:0, a50:0, a200:0, n200:0, hi:0, lo:0}; };
+    var cap = {}; BTB_CAPS.forEach(function(c){ cap[c[0]] = mk(); });
+    var sec = BTB_SECTORS.map(function(nm){ return {name:nm, n:0, sum:0, adv:0, a50:0, n50:0, best:null, worst:null}; });
     Object.keys(q.rows).forEach(function(s){
+      var cb = BTB_CAP_OF[s]; if(!cb) return;                       // only the 80-stock basket
       var row = q.rows[s], lt = row[0], p = row[1]; if(!(lt>0) || isNaN(p)) return;
-      r.n++; if(p>0) r.adv++; else if(p<0) r.dec++; else r.unch++;
-      if(lt>=20) mv.push([s, p]);
+      var c = cap[cb]; c.n++; c.sum += p; if(p>0) c.adv++; else if(p<0) c.dec++; else c.unch++;
+      if(lt>=20) mv.push([s, p, cb]);
       var sc = sec[BTB_SEC_OF[s]];
       if(sc){ sc.n++; sc.sum += p; if(p>0) sc.adv++; if(!sc.best || p>sc.best[1]) sc.best = [s,p]; if(!sc.worst || p<sc.worst[1]) sc.worst = [s,p]; }
       var h = H[s]; if(!h || !h.c || h.c.length<25) return;
       var ser = h.d===m.ltpDate ? h.c : (h.d===m.prevDate ? h.c.concat([lt]) : null); if(!ser) return;
-      var L = ser.length, last = ser[L-1]; r.nt++;
+      var L = ser.length, last = ser[L-1]; c.nt++;
       var sma = function(n){ if(L<n) return null; var x = 0; for(var i=L-n;i<L;i++) x += ser[i]; return x/n; };
       var s20 = sma(20), s40 = sma(40), s50 = sma(50), s200 = sma(200);
-      if(s20!==null && last>s20) r.a20++; if(s40!==null && last>s40) r.a40++; if(s50!==null && last>s50) r.a50++;
-      if(s200!==null){ r.n200++; if(last>s200) r.a200++; }
+      if(s20!==null && last>s20) c.a20++; if(s40!==null && last>s40) c.a40++; if(s50!==null && last>s50) c.a50++;
+      if(s200!==null){ c.n200++; if(last>s200) c.a200++; }
       if(sc && s50!==null){ sc.n50++; if(last>s50) sc.a50++; }
       var w = ser.slice(Math.max(0, L-253), L-1);
-      if(w.length>=120){ if(last>=Math.max.apply(null, w)) r.hi++; if(last<=Math.min.apply(null, w)) r.lo++; }
+      if(w.length>=120){ if(last>=Math.max.apply(null, w)) c.hi++; if(last<=Math.min.apply(null, w)) c.lo++; }
     });
     var pc = function(x, d){ return d ? Math.round(x/d*100) : null; };
-    r.p20 = pc(r.a20, r.nt); r.p40 = pc(r.a40, r.nt); r.p50 = pc(r.a50, r.nt); r.p200 = pc(r.a200, r.n200);
-    r.adp = (r.adv+r.dec) ? r.adv/(r.adv+r.dec)*100 : 50;
-    mv.sort(function(a,b){ return b[1]-a[1]; }); r.top = mv.slice(0,3); r.bot = mv.slice(-3).reverse().filter(function(x){ return x[1]<0; });
-    r.dmaReady = r.nt >= Math.max(60, r.n*0.5);
+    var avg = function(arr){ arr = arr.filter(function(v){ return v!==null && v!==undefined && !isNaN(v); }); return arr.length ? Math.round(arr.reduce(function(a,b){ return a+b; },0)/arr.length) : null; };
+    var r = {n:0, nt:0, adv:0, dec:0, unch:0, hi:0, lo:0, caps:[]};
+    BTB_CAPS.forEach(function(cd){
+      var c = cap[cd[0]]; r.n += c.n; r.nt += c.nt; r.adv += c.adv; r.dec += c.dec; r.unch += c.unch; r.hi += c.hi; r.lo += c.lo;
+      c.key = cd[0]; c.name = cd[1]; c.rank = cd[2]; c.avg = c.n ? c.sum/c.n : null;
+      c.p20 = pc(c.a20, c.nt); c.p40 = pc(c.a40, c.nt); c.p50 = pc(c.a50, c.nt); c.p200 = pc(c.a200, c.n200);
+      c.adp = (c.adv+c.dec) ? c.adv/(c.adv+c.dec)*100 : null;
+      r.caps.push(c);
+    });
+    // overall = each cap bucket counts 25%, whatever the number of stocks that priced in it
+    r.p20 = avg(r.caps.map(function(c){ return c.p20; })); r.p40 = avg(r.caps.map(function(c){ return c.p40; }));
+    r.p50 = avg(r.caps.map(function(c){ return c.p50; })); r.p200 = avg(r.caps.map(function(c){ return c.p200; }));
+    var ad = avg(r.caps.map(function(c){ return c.adp; })); r.adp = ad===null ? 50 : ad;
+    r.dmaReady = r.nt >= Math.max(30, r.n*0.6);
     r.score = !r.n ? null : r.dmaReady ? Math.round(0.2*r.p20 + 0.15*r.p40 + 0.2*r.p50 + 0.3*(r.p200===null ? r.p50 : r.p200) + 0.15*r.adp) : Math.round(r.adp);
+    var lc = cap.L, uc = cap.U; r.skew = (lc.n && uc.n) ? (lc.sum/lc.n) - (uc.sum/uc.n) : null;
+    mv.sort(function(a,b){ return b[1]-a[1]; }); r.top = mv.slice(0,3); r.bot = mv.slice(-3).reverse().filter(function(x){ return x[1]<0; });
     r.sec = sec.filter(function(x){ return x.n>=3; }).map(function(x){ x.avg = x.sum/x.n; x.advPct = Math.round(x.adv/x.n*100); x.p50 = x.n50 ? Math.round(x.a50/x.n50*100) : null; return x; }).sort(function(a,b){ return b.avg-a.avg; });
     return r;
   }
@@ -12798,8 +12859,20 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     if(x.vixPct!==null){ if(x.vixPct<=-3){ s++; why.push('VIX easing'); } else if(x.vixPct>=5){ s--; why.push('VIX rising'); } }
     if(x.vix!==null && x.vix>=20){ s--; why.push('VIX elevated'); }
     if(x.br!==null){ if(x.br>=60){ s++; why.push('trend breadth strong'); } else if(x.br<=40){ s--; why.push('trend breadth weak'); } }
+    if(x.skew!==null && x.skew!==undefined){ if(x.skew>=1) why.push('large caps leading'); else if(x.skew<=-1) why.push('small & micro caps leading'); }
     var l = s>=3 ? 'Bullish' : s===2 ? 'Mildly bullish' : s<=-3 ? 'Bearish' : s===-2 ? 'Mildly bearish' : 'Neutral';
     return {l:l, c:s>=2 ? 'pos' : s<=-2 ? 'neg' : 'neu', why:why};
+  }
+  function btbBasketHtml(){
+    var open = btb.basketOpen;
+    var html = '<div class="btb-basket-bar"><button type="button" class="btb-link" id="btbBasketBtn">'+(open?'Hide basket':'View the 80 stocks in the basket')+'</button><span class="btb-fine">Market-cap buckets from AMFI\'s H1 2026 ranking · every bucket spans all 12 sectors</span></div>';
+    if(!open) return html;
+    var q = btb.q && btb.q.rows || {};
+    return html + '<div class="btb-basket">'+BTB_CAPS.map(function(c){
+      return '<div class="btb-bk-col"><div class="btb-bk-h">'+c[1]+' <small>'+c[2]+'</small></div>'+
+        BTB_BASKET[c[0]].split(' ').map(function(t){ var p = t.split(':'), r = q[p[0]], pct = r ? r[1] : null;
+          return '<button type="button" class="btb-bk-row" data-chart-ticker="'+escapeHtml(p[0])+'"><b>'+escapeHtml(p[0])+'</b><small>'+escapeHtml(BTB_SECTORS[+p[1]])+'</small>'+(pct===null?'<em class="btb-dim">—</em>':'<em class="'+(pct>0?'btb-pos':pct<0?'btb-neg':'btb-dim')+'">'+(pct>0?'+':'')+pct.toFixed(2)+'%</em>')+'</button>'; }).join('')+'</div>';
+    }).join('')+'</div>';
   }
   var BTB_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>';
 
@@ -12840,7 +12913,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     if(vq){ var vl = parseFloat(vq.ltp), vp = parseFloat(vq.dayChangePct); if(vl>5 && vl<90){ vix = vl; if(!isNaN(vp)) vixPct = vp; } }
     if(vix===null && msState && msState.vix && msState.vix.length>1){ var vb = msState.vix; vix = vb[vb.length-1].c; vixPct = (vix/vb[vb.length-2].c-1)*100; }
     var secUp = br && br.sec.length ? br.sec.filter(function(x){ return x.avg>0; }).length/br.sec.length : null;
-    var sen = btbSentiment({nifty:nPct, adp: br && br.n ? br.adp : null, secUp:secUp, vix:vix, vixPct:vixPct, br: br && br.dmaReady ? br.score : null});
+    var sen = btbSentiment({nifty:nPct, adp: br && br.n ? br.adp : null, secUp:secUp, vix:vix, vixPct:vixPct, br: br && br.dmaReady ? br.score : null, skew: br ? br.skew : null});
     var anyData = nLast || (br && br.n);
     var vfl = btbFlashVal('vix', vix);
     var sentTile = '<div class="btb-lbl">Market sentiment</div><div class="btb-sent-v '+sen.c+'">'+(anyData?sen.l:'—')+'</div>'+(anyData && sen.why.length?'<div class="btb-fine">'+escapeHtml(sen.why.join(' · '))+'</div>':'')+
@@ -12856,11 +12929,19 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     var buildNote = btb.building ? '<div class="btb-build">Building 1-year price history for DMA breadth… <b id="btbProg">'+btb.bDone+' / '+btb.bTotal+'</b> <span>one-time download, saved on this device</span></div>' : (btb.bErr ? '<div class="btb-build warn">History download '+escapeHtml(btb.bErr)+' — it resumes automatically.</div>' : '');
     if(br && br.n){
       var tn = btbTone(br.score);
-      regimeTile = '<div class="btb-lbl-row"><div class="btb-lbl">Market breadth · NSE universe</div><span class="btb-fine">'+sub+'</span></div>'+buildNote+
+      regimeTile = '<div class="btb-lbl-row"><div class="btb-lbl">Market breadth · 80-stock basket</div><span class="btb-fine">'+sub+'</span></div>'+buildNote+
         '<div class="btb-regime"><div class="btb-gwrap">'+btbGauge(br.score, tn.c)+'<div class="btb-gnum">'+br.score+'</div><div class="btb-glbl" style="color:'+tn.c+'">'+tn.l+'</div>'+(br.dmaReady?'':'<div class="btb-fine">advances only — DMA data loading</div>')+'</div>'+
         '<div class="btb-bars">'+btbBar('&gt; 20-DMA', br.dmaReady?br.p20:null)+btbBar('&gt; 40-DMA', br.dmaReady?br.p40:null)+btbBar('&gt; 50-DMA', br.dmaReady?br.p50:null)+btbBar('&gt; 200-DMA', br.dmaReady?br.p200:null)+'</div>'+
-        '<div class="btb-ad"><div><span>Advances / Declines</span><b>'+br.adv+' / '+br.dec+'</b></div><div><span>52-week highs / lows</span><b>'+(br.dmaReady?br.hi+' / '+br.lo:'—')+'</b></div><div class="btb-fine">'+br.n+' stocks priced'+(br.nt?' · '+br.nt+' with history':'')+'</div></div></div>';
-    }else regimeTile = '<div class="btb-lbl">Market breadth · NSE universe</div>'+buildNote+'<div class="btb-empty">'+(btb.scanning ? 'Reading prices for '+BTB_UNI.length+' stocks…' : (btb.err ? escapeHtml(btb.err) : 'Loading prices…'))+'</div>';
+        '<div class="btb-ad"><div><span>Advances / Declines</span><b>'+br.adv+' / '+br.dec+'</b></div><div><span>52-week highs / lows</span><b>'+(br.dmaReady?br.hi+' / '+br.lo:'—')+'</b></div><div class="btb-fine">'+br.n+' of '+BTB_UNI.length+' priced'+(br.nt?' · '+br.nt+' with history':'')+'</div></div></div>'+
+        '<div class="btb-caps"><div class="btb-cap btb-cap-h"><span>Bucket<i class="btb-lg"> · each counts 25%</i></span><span><i class="btb-lg">Avg move</i><i class="btb-sm">Move</i></span><span><i class="btb-lg">Adv/Dec</i><i class="btb-sm">A/D</i></span><span>&gt; 20<i class="btb-lg">-DMA</i><i class="btb-sm">D</i></span><span>&gt; 50<i class="btb-lg">-DMA</i><i class="btb-sm">D</i></span><span>&gt; 200<i class="btb-lg">-DMA</i><i class="btb-sm">D</i></span></div>'+
+        br.caps.map(function(c){
+          var pv = function(v){ if(!br.dmaReady || v===null) return '<span class="btb-dim">—</span>'; return '<span class="btb-pill '+(v>=60?'g':v>=40?'a':'r')+'">'+v+'%</span>'; };
+          var ar = c.avg===null ? null : Math.round(c.avg*100)/100;
+          return '<div class="btb-cap"><span><b>'+c.name+'</b><small>'+c.rank+'</small></span>'+
+            '<span class="'+(ar===null||ar===0?'btb-dim':ar>0?'btb-pos':'btb-neg')+'">'+(ar===null?'—':(ar>0?'+':'')+ar.toFixed(2)+'%')+'</span>'+
+            '<span>'+c.adv+' / '+c.dec+'</span>'+'<span>'+pv(c.p20)+'</span><span>'+pv(c.p50)+'</span><span>'+pv(c.p200)+'</span></div>';
+        }).join('')+'</div>'+btbBasketHtml();
+    }else regimeTile = '<div class="btb-lbl">Market breadth · 80-stock basket</div>'+buildNote+'<div class="btb-empty">'+(btb.scanning ? 'Reading prices for '+BTB_UNI.length+' stocks…' : (btb.err ? escapeHtml(btb.err) : 'Loading prices…'))+'</div>';
 
     // --- sector strength
     var secTile;
@@ -12885,7 +12966,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
         '<section class="btb-tile s5">'+sentTile+'</section>'+
         '<section class="btb-tile s12">'+regimeTile+'</section>'+
         '<section class="btb-tile s12">'+secTile+'</section>'+
-      '</div><div class="btb-foot"><span>For education only, not investment advice.</span><span>Data: Groww via your broker connection · built-in list of '+BTB_UNI.length+' NSE stocks</span></div>';
+      '</div><div class="btb-foot"><span>For education only, not investment advice.</span><span>Data: Groww via your broker connection · basket of 20 large, 20 mid, 20 small &amp; 20 micro caps across 12 sectors</span></div>';
   }
   // every second: clock, countdown, "updated Xs ago" — without re-rendering the card
   function btbTick(){
@@ -12914,6 +12995,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   document.addEventListener('click', function(e){
     var t = e.target;
     if(t.closest('#btbRefresh')){ btbLoop(true); return; }
+    if(t.closest('#btbBasketBtn')){ btb.basketOpen = !btb.basketOpen; btbRender(); return; }
     if(t.closest('#btbCollapse')){ try{ localStorage.setItem('tv_btb_collapsed', btbCollapsed() ? '0' : '1'); }catch(x){} btbRender(); return; }
   });
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') setTimeout(btbLoop, 300); });
