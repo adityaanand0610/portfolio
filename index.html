@@ -12690,36 +12690,53 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     return {open:false, st:'closed', txt:'NSE closed', cd:''};
   }
 
-  // ---- live quotes for the whole universe (≈7 requests of 100) ----
+  // ---- live quotes for the 80-stock basket ----
+  // Small, paced batches: the proxy may fetch each symbol from Groww separately, so a single
+  // 80-symbol request can trip Groww's per-second limit. Batch size adapts (shrinks on a rate
+  // limit, grows slowly after clean scans) and is remembered on this device. A rate limit here
+  // only pauses this card — it does not pause portfolio prices.
+  function btbChunk(){ var c = btb.chunk; if(!c){ try{ c = +localStorage.getItem('tv_mkt_chunk') || 0; }catch(e){} } return Math.max(2, Math.min(25, c || 8)); }
+  function btbSetChunk(c){ btb.chunk = Math.max(2, Math.min(25, Math.round(c))); try{ localStorage.setItem('tv_mkt_chunk', String(btb.chunk)); }catch(e){} }
   async function btbScan(){
-    if(btb.scanning || !bkReady() || Date.now() < bkCooldownUntil) return;
-    btb.scanning = true; btbRender();
-    var keys = BTB_UNI.map(function(s){ return 'NSE:'+s; }), rows = {}, got = 0, err = '';
-    for(var i=0;i<keys.length;i+=100){
-      if(Date.now() < bkCooldownUntil){ err = 'rate limit — paused for a moment'; break; }
+    if(btb.scanning || !bkReady() || Date.now() < bkCooldownUntil || Date.now() < (btb.rlUntil||0)) return;
+    btb.scanning = true; btb.err = ''; btbRender();
+    var keys = BTB_UNI.map(function(s){ return 'NSE:'+s; }), rows = {}, got = 0, err = '', strikes = 0, hitRl = false, i = 0;
+    var old = btb.q && btb.q.rows, at0 = Date.now();
+    while(i < keys.length){
+      var size = btbChunk(), part = keys.slice(i, i+size);
       try{
-        var r = await bkGet('/quotes', {symbols: keys.slice(i,i+100).join(','), broker: bkCfg().pref}, 30000), qs = (r && r.quotes) || {};
+        var r = await bkGet('/quotes', {symbols: part.join(','), broker: bkCfg().pref}, 30000), qs = (r && r.quotes) || {};
         Object.keys(qs).forEach(function(k){
           var x = qs[k], lt = parseFloat(x.ltp), pc = parseFloat(x.prevClose), p = parseFloat(x.dayChangePct);
           if(isNaN(p) && lt>0 && pc>0) p = (lt/pc-1)*100;
           if(lt>0 && !isNaN(p)){ rows[k.replace(/^NSE:/,'')] = [lt, Math.round(p*100)/100, pc>0 ? pc : null]; got++; }
         });
+        i += part.length; strikes = 0;
+        // show prices as they arrive
+        btb.q = {at: at0, rows: old ? Object.assign({}, old, rows) : Object.assign({}, rows), n: got, partial: i < keys.length};
+        if(i < keys.length){ var ag = bkEl('btbAgo'); if(ag) ag.textContent = 'Loading prices… '+i+' / '+keys.length; }
       }catch(e){
-        if(bkIsRateLimit(e)){ bkStartCooldown(); err = 'rate limit — paused for a moment'; break; }
-        if(e.code==='kite_login'){ err = 'data-provider token not approved yet — approve it, then refresh'; break; }
-        if(e.code==='no_proxy'){ err = e.message; break; }
-        err = e.message || 'price request failed';
+        if(bkIsRateLimit(e)){
+          hitRl = true; strikes++; btbSetChunk(size/2);
+          if(strikes >= 3){ btb.rlStrikes = (btb.rlStrikes||0) + 1; btb.rlUntil = Date.now() + Math.min(10*60e3, 60e3*Math.pow(2, btb.rlStrikes-1)); err = 'Groww is rate-limiting price requests — retrying in '+btbDur(btb.rlUntil-Date.now()); break; }
+          var ae = bkEl('btbAgo'); if(ae) ae.textContent = 'Rate limited — slowing down…';
+          await btbSleep(8000*strikes); continue;
+        }
+        if(e.code==='kite_login'){ err = 'Data-provider token not approved yet — approve it, then refresh'; break; }
+        if(e.code==='no_proxy' || e.code==='network'){ err = e.message; break; }
+        i += part.length; err = e.message || 'Price request failed';          // skip a bad batch, keep going
       }
-      if(i+100<keys.length) await btbSleep(250);
+      if(i < keys.length) await btbSleep(1100);
     }
     if(got){
-      var old = btb.q && btb.q.rows;
-      btb.q = {at:Date.now(), rows: err && old ? Object.assign({}, old, rows) : rows, n:got};
+      btb.q = {at: Date.now(), rows: old && got < keys.length ? Object.assign({}, old, rows) : rows, n: got};
       btbSaveQ(); btbRoll();
+      if(!hitRl && got >= keys.length*0.9){ btb.rlStrikes = 0; btb.okScans = (btb.okScans||0) + 1; if(btb.okScans >= 3){ btb.okScans = 0; btbSetChunk(btbChunk()+2); } }
+      else btb.okScans = 0;
     }
-    btb.err = got ? (err ? 'Partial update — '+err : '') : (err || 'No prices came back');
+    btb.err = got ? (err ? 'Partial update ('+got+' of '+keys.length+') — '+err : '') : (err || 'No prices came back');
     btb.scanning = false; btbRender();
-    if(got && btb.hist && !btb.building && btbNeed().length) setTimeout(btbLoop, 500);
+    if(btb.hist && !btb.building && btbNeed().length) setTimeout(btbLoop, 500);
   }
   // carry each stock's stored daily closes forward using today's quotes (no candle calls needed)
   function btbRoll(){
@@ -12761,28 +12778,31 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
         if(bars.length>=25) btb.hist.c[s] = {d:bars[bars.length-1].date, c:bars.slice(-262).map(function(b){ return Math.round(b.c*100)/100; }), at:Date.now()};
         else btb.hist.c[s] = Object.assign(btb.hist.c[s]||{}, {fail:m.today});
       }catch(e){
-        if(bkIsRateLimit(e)){ bkStartCooldown(); if(++rl>=3){ btb.bErr = 'paused by the data provider\'s rate limit'; btb.bPauseUntil = Date.now()+15*60e3; break; } i--; continue; }
+        if(bkIsRateLimit(e)){ if(++rl>=3){ btb.bErr = 'paused by Groww\'s rate limit'; btb.bPauseUntil = Date.now()+10*60e3; break; } await btbSleep(10000*rl); i--; continue; }
         if(e.code==='kite_login' || e.code==='no_proxy'){ btb.bErr = e.message || 'data provider not ready'; break; }
         btb.hist.c[s] = Object.assign(btb.hist.c[s]||{}, {fail:m.today});
       }
       btb.bDone = i+1;
       if((i+1)%20===0){ btbHistSave(); btbRender(); }
       else { var pe = bkEl('btbProg'); if(pe) pe.textContent = btb.bDone+' / '+btb.bTotal; }
-      await btbSleep(350);
+      await btbSleep(600);
     }
     btb.hist.built = Date.now(); btbHistSave(); btbRoll();
     btb.building = false; btbRender();
   }
   // ---- live breadth from quotes + stored history ----
   function btbBreadth(){
-    var q = btb.q; if(!q || !q.rows) return null;
+    var q = btb.q, qr = (q && q.rows) || {};
     var H = (btb.hist && btb.hist.c) || {}, m = btbMap(), mv = [];
     var mk = function(){ return {n:0, nt:0, adv:0, dec:0, unch:0, sum:0, a20:0, a40:0, a50:0, a200:0, n200:0, hi:0, lo:0}; };
     var cap = {}; BTB_CAPS.forEach(function(c){ cap[c[0]] = mk(); });
     var sec = BTB_SECTORS.map(function(nm){ return {name:nm, n:0, sum:0, adv:0, a50:0, n50:0, best:null, worst:null}; });
-    Object.keys(q.rows).forEach(function(s){
-      var cb = BTB_CAP_OF[s]; if(!cb) return;                       // only the 80-stock basket
-      var row = q.rows[s], lt = row[0], p = row[1]; if(!(lt>0) || isNaN(p)) return;
+    var hist0 = 0;
+    BTB_UNI.forEach(function(s){
+      var cb = BTB_CAP_OF[s], row = qr[s], lt, p, h0 = H[s];
+      if(row && row[0]>0 && !isNaN(row[1])){ lt = row[0]; p = row[1]; }
+      else if(h0 && h0.c && h0.c.length>=2 && h0.d===m.ltpDate && !m.open){ var hc = h0.c; lt = hc[hc.length-1]; p = Math.round((lt/hc[hc.length-2]-1)*10000)/100; hist0++; }   // no live price yet: last close from saved history
+      else return;
       var c = cap[cb]; c.n++; c.sum += p; if(p>0) c.adv++; else if(p<0) c.dec++; else c.unch++;
       if(lt>=20) mv.push([s, p, cb]);
       var sc = sec[BTB_SEC_OF[s]];
@@ -12815,6 +12835,8 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     r.dmaReady = r.nt >= Math.max(30, r.n*0.6);
     r.score = !r.n ? null : r.dmaReady ? Math.round(0.2*r.p20 + 0.15*r.p40 + 0.2*r.p50 + 0.3*(r.p200===null ? r.p50 : r.p200) + 0.15*r.adp) : Math.round(r.adp);
     var lc = cap.L, uc = cap.U; r.skew = (lc.n && uc.n) ? (lc.sum/lc.n) - (uc.sum/uc.n) : null;
+    if(!r.n) return null;
+    r.fromHist = hist0;
     mv.sort(function(a,b){ return b[1]-a[1]; }); r.top = mv.slice(0,3); r.bot = mv.slice(-3).reverse().filter(function(x){ return x[1]<0; });
     r.sec = sec.filter(function(x){ return x.n>=3; }).map(function(x){ x.avg = x.sum/x.n; x.advPct = Math.round(x.adv/x.n*100); x.p50 = x.n50 ? Math.round(x.a50/x.n50*100) : null; return x; }).sort(function(a,b){ return b.avg-a.avg; });
     return r;
@@ -12870,7 +12892,8 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     var q = btb.q && btb.q.rows || {};
     return html + '<div class="btb-basket">'+BTB_CAPS.map(function(c){
       return '<div class="btb-bk-col"><div class="btb-bk-h">'+c[1]+' <small>'+c[2]+'</small></div>'+
-        BTB_BASKET[c[0]].split(' ').map(function(t){ var p = t.split(':'), r = q[p[0]], pct = r ? r[1] : null;
+        BTB_BASKET[c[0]].split(' ').map(function(t){ var p = t.split(':'), r = q[p[0]], pct = r ? r[1] : null, hh = btb.hist && btb.hist.c[p[0]];
+          if(pct===null && hh && hh.c && hh.c.length>1) pct = Math.round((hh.c[hh.c.length-1]/hh.c[hh.c.length-2]-1)*10000)/100;
           return '<button type="button" class="btb-bk-row" data-chart-ticker="'+escapeHtml(p[0])+'"><b>'+escapeHtml(p[0])+'</b><small>'+escapeHtml(BTB_SECTORS[+p[1]])+'</small>'+(pct===null?'<em class="btb-dim">—</em>':'<em class="'+(pct>0?'btb-pos':pct<0?'btb-neg':'btb-dim')+'">'+(pct>0?'+':'')+pct.toFixed(2)+'%</em>')+'</button>'; }).join('')+'</div>';
     }).join('')+'</div>';
   }
@@ -12882,7 +12905,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     var ses = btbSession(), m = btbMap(), collapsed = btbCollapsed(), busy = btb.scanning || (msState && msState.loading);
     var head = '<div class="btb-head"><div class="btb-brand"><div class="btb-ico">'+BTB_ICO+'</div><div><div class="btb-title">Markets</div>'+
         '<div class="btb-sub"><i class="btb-live '+ses.st+'"></i><span id="btbSes">'+escapeHtml(ses.txt)+'</span><span class="btb-cd" id="btbCd">'+escapeHtml(ses.cd||'')+'</span></div></div></div>'+
-      '<div class="btb-head-r"><div class="btb-date"><b id="btbClock">'+new Date(Date.now()+19800000).toISOString().slice(11,19)+' IST</b><span id="btbAgo">'+(btb.q ? (btb.scanning?'Updating… · ':'Updated ')+btbAgo(btb.q.at) : (busy ? 'Loading…' : 'Not loaded yet'))+'</span></div>'+
+      '<div class="btb-head-r"><div class="btb-date"><b id="btbClock">'+new Date(Date.now()+19800000).toISOString().slice(11,19)+' IST</b><span id="btbAgo">'+(btb.q ? (btb.scanning?'Updating… · ':'Updated ')+btbAgo(btb.q.at) : (busy ? 'Loading prices…' : (btb.rlUntil>Date.now() ? 'Prices paused · retry in '+btbDur(btb.rlUntil-Date.now()) : 'Waiting for prices')))+'</span></div>'+
       '<button type="button" class="btb-hbtn'+(busy?' spin':'')+'" id="btbRefresh" title="Refresh now" aria-label="Refresh now"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>'+
       '<button type="button" class="btb-hbtn btb-chev'+(collapsed?' up':'')+'" id="btbCollapse" title="'+(collapsed?'Expand':'Collapse')+'" aria-label="Collapse"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div>';
     if(collapsed){ host.className = 'btb collapsed'; host.innerHTML = head; return; }
@@ -12925,7 +12948,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
 
     // --- breadth / regime
     var regimeTile, liveB = ses.open && btb.q && btb.q.at > Date.parse(m.today+'T09:15:00+05:30');
-    var sub = br ? (liveB ? 'Live · '+btbIstHM(btb.q.at)+' IST' : 'As of '+btbIstHM(btb.q.at)+' · '+(m.ltpDate?btbDayLbl(m.ltpDate):'')) : '';
+    var sub = !br ? '' : (btb.q && br.fromHist < br.n) ? (liveB ? 'Live · '+btbIstHM(btb.q.at)+' IST' : 'As of '+btbIstHM(btb.q.at)+' · '+(m.ltpDate?btbDayLbl(m.ltpDate):'')) : 'Last close · '+(m.ltpDate?btbDayLbl(m.ltpDate):'')+' (saved history)';
     var buildNote = btb.building ? '<div class="btb-build">Building 1-year price history for DMA breadth… <b id="btbProg">'+btb.bDone+' / '+btb.bTotal+'</b> <span>one-time download, saved on this device</span></div>' : (btb.bErr ? '<div class="btb-build warn">History download '+escapeHtml(btb.bErr)+' — it resumes automatically.</div>' : '');
     if(br && br.n){
       var tn = btbTone(br.score);
@@ -12941,7 +12964,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
             '<span class="'+(ar===null||ar===0?'btb-dim':ar>0?'btb-pos':'btb-neg')+'">'+(ar===null?'—':(ar>0?'+':'')+ar.toFixed(2)+'%')+'</span>'+
             '<span>'+c.adv+' / '+c.dec+'</span>'+'<span>'+pv(c.p20)+'</span><span>'+pv(c.p50)+'</span><span>'+pv(c.p200)+'</span></div>';
         }).join('')+'</div>'+btbBasketHtml();
-    }else regimeTile = '<div class="btb-lbl">Market breadth · 80-stock basket</div>'+buildNote+'<div class="btb-empty">'+(btb.scanning ? 'Reading prices for '+BTB_UNI.length+' stocks…' : (btb.err ? escapeHtml(btb.err) : 'Loading prices…'))+'</div>';
+    }else regimeTile = '<div class="btb-lbl">Market breadth · 80-stock basket</div>'+buildNote+'<div class="btb-empty">'+(btb.scanning ? 'Reading prices for '+BTB_UNI.length+' stocks in small batches…' : (btb.err ? escapeHtml(btb.err)+'.' : 'Loading prices…'))+'</div>';
 
     // --- sector strength
     var secTile;
@@ -12957,7 +12980,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
             '<span class="btb-sec-s">'+x.advPct+'%</span><span class="btb-sec-s btb-sec-d">'+(br.dmaReady && x.p50!==null ? x.p50+'%' : '—')+'</span>'+
             '<span class="btb-sec-x">'+(x.best?'<span class="btb-pos">▲ '+escapeHtml(x.best[0])+'</span> ':'')+(x.worst && x.worst[1]<0?'<span class="btb-neg">▼ '+escapeHtml(x.worst[0])+'</span>':'')+'</span></div>';
         }).join('')+'</div>';
-    }else secTile = '<div class="btb-lbl">Sector strength</div><div class="btb-empty">'+(btb.scanning?'Loading…':'Waiting for prices.')+'</div>';
+    }else secTile = '<div class="btb-lbl">Sector strength</div><div class="btb-empty">'+(btb.scanning?'Loading prices…':(btb.rlUntil>Date.now()?'Prices paused by Groww\'s rate limit — retrying automatically.':'Waiting for prices.'))+'</div>';
 
     var errLine = btb.err && btb.q ? '<div class="btb-warn">'+escapeHtml(btb.err)+'. Retrying automatically.</div>' : '';
     host.innerHTML = head + errLine +
@@ -12976,7 +12999,8 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     if((el = bkEl('btbSes'))) el.textContent = ses.txt;
     if((el = bkEl('btbCd'))) el.textContent = ses.cd || '';
     var dot = host.querySelector('.btb-live'); if(dot) dot.className = 'btb-live '+ses.st;
-    if((el = bkEl('btbAgo')) && btb.q) el.textContent = (btb.scanning ? 'Updating… · ' : 'Updated ')+btbAgo(btb.q.at);
+    if((el = bkEl('btbAgo')) && btb.q && !btb.scanning) el.textContent = 'Updated '+btbAgo(btb.q.at);
+    else if(el && !btb.q && btb.rlUntil>Date.now()) el.textContent = 'Prices paused · retry in '+btbDur(btb.rlUntil-Date.now());
   }
   // every 15 s while Home is on screen: poll whatever is due
   var msHomeAt2 = 0, btbNQAt = 0;
@@ -12986,10 +13010,10 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     var now = Date.now(), ses = btbSession(), m = btbMap(), qa = btb.q ? btb.q.at : 0;
     var closeT = Date.parse(m.today+'T15:45:00+05:30');
     var due = force || !btb.q || (ses.open ? now-qa > 60e3 : (now-qa > (btbTradingDay(m.today) ? 15 : 60)*60e3 || (btbTradingDay(m.today) && now>=closeT && qa<closeT)));
-    if(due && now >= bkCooldownUntil) btbScan();
+    if(due && now >= bkCooldownUntil && now >= (btb.rlUntil||0) && !(msState && msState.loading) && now-(btb.loadedAt||0) > 2500) btbScan();
     if(ses.open && now-btbNQAt > 55e3 && now >= bkCooldownUntil){ btbNQAt = now; msFetchQuotes().then(function(){ btbRender(); }); }
     if(!msState.loading && (force || now-msHomeAt2 > (ses.open ? 180e3 : 30*60e3)) && now >= bkCooldownUntil){ msHomeAt2 = now; msRefresh(!!force).then(function(){ btbRoll(); btbRender(); }); }
-    if(btb.hist && !btb.building && !btb.scanning && btb.q && now >= bkCooldownUntil && now >= (btb.bPauseUntil||0) && btbNeed().length) btbBuild();
+    if(btb.hist && !btb.building && !btb.scanning && !(msState && msState.loading) && now >= bkCooldownUntil && now >= (btb.bPauseUntil||0) && btbNeed().length) btbBuild();
     btbRender();
   }
   document.addEventListener('click', function(e){
@@ -13004,6 +13028,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   function btbHome(){
     btbLoadQ(); btbRender();
     try{ msWarm(); msRender(); }catch(e){}
+    if(!btb.loadedAt) btb.loadedAt = Date.now();
     if(!btb.started){ btb.started = true; try{ localStorage.removeItem('tv_btb_v1'); localStorage.removeItem('tv_mkt_v1'); localStorage.removeItem('tv_pulse_url'); localStorage.removeItem('tv_n500_v1'); }catch(e){} setInterval(btbTick, 1000); setInterval(btbLoop, 15000); }
     setTimeout(btbLoop, 60);
   }
