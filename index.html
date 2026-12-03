@@ -7141,9 +7141,9 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   var liveState = {status:'off', msg:'', source:'', asOf:0};
   var liveInflight = null, liveTimer = null, bkLastPersist = 0, bkResolveTried = {};
   var bkCooldownUntil = 0, bkRateStrikes = 0, bkLastAttempt = 0;
-  try{ var _cd = JSON.parse(localStorage.getItem('fv_bk_cooldown')||'null'); if(_cd && _cd.until>Date.now()){ bkCooldownUntil = _cd.until; bkRateStrikes = _cd.strikes||1; } }catch(e){}
+  try{ var _cd = JSON.parse(localStorage.getItem('fv_bk_cooldown')||'null'); if(_cd && _cd.until>Date.now()){ bkCooldownUntil = Math.min(_cd.until, Date.now()+60000); bkRateStrikes = _cd.strikes||1; } }catch(e){}
   function bkIsRateLimit(e){ return !!e && (e.status===429 || /rate.?limit|too many requests|try again later/i.test(String(e.message||''))); }
-  function bkStartCooldown(){ bkRateStrikes++; var ms = Math.min(300000, 30000*Math.pow(2, bkRateStrikes-1)); bkCooldownUntil = Math.max(bkCooldownUntil, Date.now()+ms); try{ localStorage.setItem('fv_bk_cooldown', JSON.stringify({until:bkCooldownUntil, strikes:bkRateStrikes})); }catch(e){}
+  function bkStartCooldown(){ bkRateStrikes++; var ms = Math.min(120000, 15000*Math.pow(2, bkRateStrikes-1)); bkCooldownUntil = Math.max(bkCooldownUntil, Date.now()+ms); try{ localStorage.setItem('fv_bk_cooldown', JSON.stringify({until:bkCooldownUntil, strikes:bkRateStrikes})); }catch(e){}
     clearTimeout(bkResumeTimer); bkResumeTimer = setTimeout(function(){ if(!document.hidden && bkTradesVisible() && bkMarketOpen()) bkRefreshQuotes(); }, (bkCooldownUntil-Date.now())+1500);
     return ms; }
   var bkResumeTimer = 0;
@@ -7193,7 +7193,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   function bkTradesVisible(){ var v = bkEl('view-trades'); return !!(v && v.classList.contains('active')); }
   function bkPanelActive(name){ var p = bkEl('tpanel-'+name); return !!(p && p.classList.contains('active')) && bkTradesVisible(); }
 
-  async function bkGet(path, params, timeoutMs){
+  async function bkGetRaw(path, params, timeoutMs){
     var c = bkCfg();
     if(!c.url || !c.appKey){ var e0 = new Error('Broker proxy not set up — add it in Settings → Broker connection.'); e0.code = 'no_proxy'; throw e0; }
     var qs = new URLSearchParams();
@@ -7210,6 +7210,110 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
       if(err instanceof TypeError){ var e3 = new Error('Could not reach the broker proxy — check the URL, your connection and the proxy\'s ALLOWED_ORIGIN.'); e3.code = 'network'; throw e3; }
       throw err;
     }finally{ clearTimeout(timer); }
+  }
+
+  // ---- Request scheduler: every call to the broker proxy goes through here --------------
+  // The proxy may turn one request into several Groww calls, and Groww limits calls per second.
+  // Instead of firing everything at once and then freezing the whole app on a rate limit:
+  //  • requests are paced (adaptive speed: a little faster after clean runs, half speed after a limit)
+  //  • at most 2 run at once; on-screen work (prio 0) goes before normal (1) and background scans (2)
+  //  • a rate-limited request waits briefly and is retried automatically (up to 4 times)
+  //  • identical requests already on their way are shared instead of sent twice
+  // speed is counted in symbols per second (a 10-symbol quote request costs 10, a candle request 1)
+  var BK_Q_MAXC = 2, BK_Q_MINR = 2, BK_Q_MAXR = 40;
+  var bkQ = { jobs:[], active:0, nextAt:0, pauseUntil:0, rate:6, ok:0, timer:0, seq:0, inflight:{}, limited:0 };
+  try{ var _qr = parseFloat(localStorage.getItem('tv_bk_rate2')); if(_qr>0) bkQ.rate = Math.max(BK_Q_MINR, Math.min(BK_Q_MAXR, _qr)); }catch(e){}
+  function bkQSaveRate(){ try{ localStorage.setItem('tv_bk_rate2', String(Math.round(bkQ.rate*100)/100)); }catch(e){} }
+  function bkQBusy(){ return bkQ.pauseUntil > Date.now() ? Math.ceil((bkQ.pauseUntil-Date.now())/1000) : 0; }
+  function bkGet(path, params, timeoutMs, opts){
+    opts = opts || {};
+    var key = path+'?'+JSON.stringify(params||{});
+    if(path!=='/status' && bkQ.inflight[key]){ var shared = bkQ.inflight[key]; if(opts.prio < shared.job.prio) shared.job.prio = opts.prio; return shared.p; }
+    var cost = path==='/quotes' && params && params.symbols ? String(params.symbols).split(',').length : 1;
+    var job = {path:path, params:params, timeout:timeoutMs, prio:(opts.prio===undefined ? 1 : opts.prio), tries:0, maxTries:(opts.retries===undefined ? 4 : opts.retries), seq:++bkQ.seq, cost:cost};
+    var pr = new Promise(function(resolve, reject){ job.resolve = resolve; job.reject = reject; });
+    bkQ.inflight[key] = {p:pr, job:job};
+    var done = function(){ if(bkQ.inflight[key] && bkQ.inflight[key].p===pr) delete bkQ.inflight[key]; };
+    pr.then(done, done);
+    bkQ.jobs.push(job); bkQPump();
+    return pr;
+  }
+  function bkQPump(){
+    clearTimeout(bkQ.timer);
+    while(bkQ.jobs.length && bkQ.active < BK_Q_MAXC){
+      var now = Date.now(), wait = Math.max(bkQ.pauseUntil-now, bkQ.nextAt-now);
+      if(wait > 0){ bkQ.timer = setTimeout(bkQPump, wait+5); return; }
+      bkQ.jobs.sort(function(a,b){ return a.prio-b.prio || a.seq-b.seq; });
+      bkQRun(bkQ.jobs.shift());
+    }
+  }
+  function bkQRun(job){
+    bkQ.active++; bkQ.nextAt = Date.now() + Math.min(8000, job.cost*1000/bkQ.rate);
+    bkGetRaw(job.path, job.params, job.timeout).then(function(r){
+      bkQ.active--;
+      // speed up gently while things are clean (not within 30 s of a limit); remember the speed on this device
+      if(bkQ.rate < BK_Q_MAXR && Date.now()-bkQ.limited > 30000){ bkQ.rate = Math.min(BK_Q_MAXR, bkQ.rate*1.08); if(++bkQ.ok >= 10){ bkQ.ok = 0; bkQSaveRate(); } }
+      if(bkRateStrikes && Date.now() > bkCooldownUntil) bkRateStrikes = 0;
+      job.resolve(r); bkQPump();
+    }, function(e){
+      bkQ.active--;
+      if(bkIsRateLimit(e)){ bkQ.ok = 0; bkQ.limited = Date.now(); bkQ.rate = Math.max(BK_Q_MINR, bkQ.rate*0.6); bkQSaveRate(); }
+      if(bkIsRateLimit(e) && job.tries < job.maxTries){
+        job.tries++;
+        bkQ.pauseUntil = Math.max(bkQ.pauseUntil, Date.now() + Math.min(20000, 1500*Math.pow(2, job.tries-1)) + Math.random()*400);
+        bkQ.jobs.push(job); bkQPump(); return;                   // keeps its place: same priority & sequence number
+      }
+      job.reject(e); bkQPump();
+    });
+  }
+
+  // ---- Quotes for any number of symbols, in adaptive batches -------------------------------
+  // Batch size is learned on this device: it shrinks on a rate limit and grows after clean runs,
+  // never back up to a size that hit a limit in the last 6 hours. A batch that fails for another
+  // reason (usually one symbol the data provider doesn't know) is retried symbol by symbol.
+  var bkChunkN = 0, bkChunkRl = {size:0, at:0};
+  try{ var _cr = JSON.parse(localStorage.getItem('tv_bk_chunk_rl')||'null'); if(_cr && _cr.size) bkChunkRl = _cr; }catch(e){}
+  function bkChunkGet(){ if(!bkChunkN){ try{ bkChunkN = +localStorage.getItem('tv_bk_chunk') || +localStorage.getItem('tv_mkt_chunk') || 0; }catch(e){} } return Math.max(2, Math.min(50, bkChunkN || 10)); }
+  function bkChunkSet(n){ bkChunkN = Math.max(2, Math.min(50, Math.round(n))); try{ localStorage.setItem('tv_bk_chunk', String(bkChunkN)); }catch(e){} }
+  async function bkQuotes(keys, opts){
+    opts = opts || {};
+    keys = Array.from(new Set((keys||[]).filter(Boolean)));
+    var res = {quotes:{}, missing:[], raw:[], rateLimited:false, error:''}, i = 0, strikes = 0, hitRl = false, lastErr = null;
+    while(i < keys.length){
+      var part = keys.slice(i, i + bkChunkGet());
+      try{
+        var r = await bkGet('/quotes', {symbols:part.join(','), broker:bkCfg().pref}, opts.timeout||30000, {prio:opts.prio, retries:(part.length>2 ? 0 : 4)});
+        res.raw.push(r||{}); Object.assign(res.quotes, (r && r.quotes) || {}); res.missing = res.missing.concat((r && r.missing) || []);
+        i += part.length; strikes = 0;
+        if(opts.onProgress) try{ opts.onProgress(i, keys.length, res.quotes); }catch(x){}
+      }catch(e){
+        lastErr = e;
+        if(bkIsRateLimit(e)){                                    // the scheduler already backed off and retried
+          hitRl = true; bkChunkRl = {size:part.length, at:Date.now()}; try{ localStorage.setItem('tv_bk_chunk_rl', JSON.stringify(bkChunkRl)); }catch(x){}
+          bkChunkSet(part.length/2);
+          if(part.length>2){ await new Promise(function(rs){ setTimeout(rs, 1200); }); continue; }   // split and retry
+          if(++strikes >= 2){ res.rateLimited = true; res.error = e.message; break; }
+          continue;
+        }
+        if(e.code==='kite_login' || e.code==='no_proxy' || e.code==='network' || e.status===401 || e.status===403){ res.error = e.message; break; }
+        if(part.length > 1){
+          for(var j=0;j<part.length;j++){
+            try{ var r1 = await bkGet('/quotes', {symbols:part[j], broker:bkCfg().pref}, 20000, {prio:opts.prio}), q1 = (r1 && r1.quotes) || {};
+              if(q1[part[j]]){ res.quotes[part[j]] = q1[part[j]]; res.raw.push(r1); } else res.missing.push(part[j]);
+            }catch(e1){ if(bkIsRateLimit(e1)){ hitRl = true; break; } res.missing.push(part[j]); }
+          }
+        }else res.missing.push(part[0]);
+        i += part.length;
+        if(opts.onProgress) try{ opts.onProgress(i, keys.length, res.quotes); }catch(x){}
+      }
+    }
+    if(!hitRl && i >= keys.length && keys.length > bkChunkGet()){
+      var nc = Math.ceil(bkChunkGet()*1.25);
+      if(bkChunkRl.size && Date.now()-bkChunkRl.at < 6*3600e3) nc = Math.min(nc, bkChunkRl.size-1);
+      bkChunkSet(nc);
+    }
+    if(opts.throwIfEmpty && !Object.keys(res.quotes).length && lastErr) throw lastErr;
+    return res;
   }
 
   // ---- ticker → exchange symbol -----------------------------------------
@@ -7311,10 +7415,9 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     bkSetLive('loading');
     liveInflight = (async function(){
       try{
-        var out = [];
-        for(var i=0;i<keys.length;i+=100) out.push(await bkGet('/quotes', {symbols: keys.slice(i,i+100).join(','), broker: bkCfg().pref}));
-        var got = {}, missing = [], src = new Set(), asOf = Date.now();
-        out.forEach(function(r){ Object.assign(got, r.quotes||{}); missing = missing.concat(r.missing||[]); if(r.source) String(r.source).split('+').forEach(function(x){ src.add(x); }); });
+        var qres = await bkQuotes(keys, {prio:0, throwIfEmpty:true}), out = qres.raw.length ? qres.raw : [{}];
+        var got = qres.quotes, missing = qres.missing.slice(), src = new Set(), asOf = Date.now();
+        out.forEach(function(r){ if(r.source) String(r.source).split('+').forEach(function(x){ src.add(x); }); });
         Object.keys(got).forEach(function(k){ var q = got[k], old = liveQuotes[k]; q.prevLtp = old ? old.ltp : null; liveQuotes[k] = q; });
         liveMissing = missing; bkRateStrikes = 0;
         if(!Object.keys(got).length){
@@ -9123,8 +9226,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     cmpIdxLiveAt = Date.now();
     var syms = CMP_KEYS.map(function(k){ return BENCHMARK_TICKERS[k].symbols[0]; });
     try{
-      var r = await bkGet('/quotes', {symbols: syms.join(','), broker: bkCfg().pref});
-      var qs = (r && r.quotes) || {}, o = {};
+      var qs = (await bkQuotes(syms, {prio:1})).quotes, o = {};
       CMP_KEYS.forEach(function(k,i){ var q = qs[syms[i]], v = q ? parseFloat(q.dayChangePct) : NaN; if(!isNaN(v)) o[k] = cmpR2(v); });
       cmpIdxLive = { date: cmpIstKey(), v: o };
     }catch(e){ if(bkIsRateLimit(e)) bkStartCooldown(); }
@@ -11747,7 +11849,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
     if(Date.now() < bkCooldownUntil){ useStaleOrWait(Math.ceil((bkCooldownUntil-Date.now())/1000)); return; }
     s.loading = true; tcPaint();
     try{
-      var r = await bkGet('/candles', {symbol:key, interval:s.interval, from:rg.from, to:rg.to, broker:bkCfg().pref}, 45000);
+      var r = await bkGet('/candles', {symbol:key, interval:s.interval, from:rg.from, to:rg.to, broker:bkCfg().pref}, 45000, {prio:0});
       if(tok!==s.loadToken) return;
       if(!(r.candles||[]).length) throw new Error('The broker returned no candles for '+key+'.');
       var cleaned = tcClean(r.candles);
@@ -12697,56 +12799,30 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
   // only pauses this card — it does not pause portfolio prices.
   function btbBad(){ if(!btb.bad){ btb.bad = {}; try{ var o = JSON.parse(localStorage.getItem('tv_mkt_bad')||'null'); if(o && o.day===btbIstDay(Date.now())) o.list.forEach(function(x){ btb.bad[x] = 1; }); }catch(e){} } return btb.bad; }
   function btbSaveBad(){ try{ localStorage.setItem('tv_mkt_bad', JSON.stringify({day:btbIstDay(Date.now()), list:Object.keys(btb.bad||{})})); }catch(e){} }
-  function btbChunk(){ var c = btb.chunk; if(!c){ try{ c = +localStorage.getItem('tv_mkt_chunk') || 0; }catch(e){} } return Math.max(2, Math.min(40, c || 8)); }
-  function btbSetChunk(c){ btb.chunk = Math.max(2, Math.min(40, Math.round(c))); try{ localStorage.setItem('tv_mkt_chunk', String(btb.chunk)); }catch(e){} }
   async function btbScan(){
     if(btb.scanning || !bkReady() || Date.now() < bkCooldownUntil || Date.now() < (btb.rlUntil||0)) return;
     btb.scanning = true; btb.err = ''; btbRender();
-    var bad = btbBad(), keys = BTB_UNI.filter(function(s){ return !bad[s]; }).map(function(s){ return 'NSE:'+s; }), rows = {}, got = 0, err = '', strikes = 0, hitRl = false, i = 0;
+    var bad = btbBad(), keys = BTB_UNI.filter(function(s){ return !bad[s]; }).map(function(s){ return 'NSE:'+s; }), rows = {}, got = 0, err = '';
     var old = btb.q && btb.q.rows, at0 = Date.now();
-    while(i < keys.length){
-      var size = btbChunk(), part = keys.slice(i, i+size);
-      try{
-        var r = await bkGet('/quotes', {symbols: part.join(','), broker: bkCfg().pref}, 30000), qs = (r && r.quotes) || {};
-        ((r && r.missing) || []).forEach(function(k){ bad[String(k).replace(/^NSE:/,'')] = 1; });
-        Object.keys(qs).forEach(function(k){
-          var x = qs[k], lt = parseFloat(x.ltp), pc = parseFloat(x.prevClose), p = parseFloat(x.dayChangePct);
-          if(isNaN(p) && lt>0 && pc>0) p = (lt/pc-1)*100;
-          if(lt>0 && !isNaN(p)){ rows[k.replace(/^NSE:/,'')] = [lt, Math.round(p*100)/100, pc>0 ? pc : null]; got++; }
-        });
-        i += part.length; strikes = 0;
-        // show prices as they arrive
-        btb.q = {at: at0, rows: old ? Object.assign({}, old, rows) : Object.assign({}, rows), n: got, partial: i < keys.length};
-        if(i < keys.length){ var ag = bkEl('btbAgo'); if(ag) ag.textContent = 'Loading prices… '+i+' / '+keys.length; }
-      }catch(e){
-        if(bkIsRateLimit(e)){
-          hitRl = true; strikes++; btb.rlSize = size; btb.rlAt = Date.now(); btbSetChunk(size/2);
-          if(strikes >= 3){ btb.rlStrikes = (btb.rlStrikes||0) + 1; btb.rlUntil = Date.now() + Math.min(10*60e3, 60e3*Math.pow(2, btb.rlStrikes-1)); err = 'Groww is rate-limiting price requests — retrying in '+btbDur(btb.rlUntil-Date.now()); break; }
-          var ae = bkEl('btbAgo'); if(ae) ae.textContent = 'Rate limited — slowing down…';
-          await btbSleep(8000*strikes); continue;
-        }
-        if(e.code==='kite_login'){ err = 'Data-provider token not approved yet — approve it, then refresh'; break; }
-        if(e.code==='no_proxy' || e.code==='network'){ err = e.message; break; }
-        // a batch failed for another reason (often one symbol Groww doesn't know): retry its symbols one by one
-        if(part.length>1){
-          for(var j=0;j<part.length;j++){
-            try{ var r1 = await bkGet('/quotes', {symbols: part[j], broker: bkCfg().pref}, 20000), q1 = (r1 && r1.quotes) || {}, x1 = q1[part[j]];
-              var l1 = x1 ? parseFloat(x1.ltp) : NaN, c1 = x1 ? parseFloat(x1.prevClose) : NaN, p1 = x1 ? parseFloat(x1.dayChangePct) : NaN;
-              if(isNaN(p1) && l1>0 && c1>0) p1 = (l1/c1-1)*100;
-              if(l1>0 && !isNaN(p1)){ rows[part[j].replace(/^NSE:/,'')] = [l1, Math.round(p1*100)/100, c1>0 ? c1 : null]; got++; } else bad[part[j].replace(/^NSE:/,'')] = 1;
-            }catch(e1){ if(bkIsRateLimit(e1)) break; bad[part[j].replace(/^NSE:/,'')] = 1; }
-            await btbSleep(300);
-          }
-        }else{ bad[part[0].replace(/^NSE:/,'')] = 1; }
-        i += part.length;
-      }
-      if(i < keys.length) await btbSleep(1100);
-    }
+    var toRows = function(qs){ Object.keys(qs).forEach(function(k){
+      var x = qs[k], lt = parseFloat(x.ltp), pc = parseFloat(x.prevClose), p = parseFloat(x.dayChangePct);
+      if(isNaN(p) && lt>0 && pc>0) p = (lt/pc-1)*100;
+      var sym = k.replace(/^NSE:/,''); if(lt>0 && !isNaN(p) && !rows[sym]){ rows[sym] = [lt, Math.round(p*100)/100, pc>0 ? pc : null]; got++; }
+    }); };
+    try{
+      var res = await bkQuotes(keys, {prio:2, onProgress:function(done, total, qs){
+        toRows(qs);
+        btb.q = {at:at0, rows: old ? Object.assign({}, old, rows) : Object.assign({}, rows), n:got, partial: done < total};
+        var ag = bkEl('btbAgo'); if(ag && done < total) ag.textContent = 'Loading prices… '+done+' / '+total;
+      }});
+      toRows(res.quotes);
+      res.missing.forEach(function(k){ bad[String(k).replace(/^NSE:/,'')] = 1; });
+      if(res.rateLimited){ btb.rlStrikes = (btb.rlStrikes||0) + 1; btb.rlUntil = Date.now() + Math.min(10*60e3, 60e3*Math.pow(2, btb.rlStrikes-1)); err = 'Groww is rate-limiting price requests — retrying in '+btbDur(btb.rlUntil-Date.now()); }
+      else { btb.rlStrikes = 0; if(res.error) err = res.error; }
+    }catch(e){ err = e.message || 'Price request failed'; }
     if(got){
       btb.q = {at: Date.now(), rows: old && got < keys.length ? Object.assign({}, old, rows) : rows, n: got};
       btbSaveQ(); btbRoll();
-      // grow the batch after a clean scan, but stay below a size that was rate-limited in the last 6 h
-      if(!hitRl && got >= keys.length*0.9){ btb.rlStrikes = 0; var nc = Math.ceil(btbChunk()*1.25); if(btb.rlSize && Date.now()-(btb.rlAt||0) < 6*3600e3) nc = Math.min(nc, btb.rlSize-1); btbSetChunk(nc); }
     }
     btbSaveBad();
     btb.err = got ? (err ? 'Partial update ('+got+' of '+keys.length+') — '+err : '') : (err || 'No prices came back');
@@ -12787,7 +12863,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
       if(Date.now() < bkCooldownUntil){ var waitMs = bkCooldownUntil-Date.now()+500; if(waitMs > 6*60e3){ btb.bErr = 'paused by the data provider\'s rate limit'; break; } await btbSleep(waitMs); }
       var s = need[i];
       try{
-        var r = await bkGet('/candles', {symbol:'NSE:'+s, interval:'day', from:todayKey(from), to:todayKey(), broker:bkCfg().pref}, 30000);
+        var r = await bkGet('/candles', {symbol:'NSE:'+s, interval:'day', from:todayKey(from), to:todayKey(), broker:bkCfg().pref}, 30000, {prio:2});
         var bars = msToBars(r.candles).filter(function(b){ return b.date <= m.lastDone; });
         rl = 0;
         if(bars.length>=25) btb.hist.c[s] = {d:bars[bars.length-1].date, c:bars.slice(-262).map(function(b){ return Math.round(b.c*100)/100; }), at:Date.now()};
@@ -12800,7 +12876,7 @@ html:root body.compact-sidebar .sb-cta .sb-cta-lbl, html:root body.compact-sideb
       btb.bDone = i+1;
       if((i+1)%20===0){ btbHistSave(); btbRender(); }
       else { var pe = bkEl('btbProg'); if(pe) pe.textContent = btb.bDone+' / '+btb.bTotal; }
-      await btbSleep(450);
+      await btbSleep(150);
     }
     btb.hist.built = Date.now(); btbHistSave(); btbRoll();
     btb.building = false; btbRender();
