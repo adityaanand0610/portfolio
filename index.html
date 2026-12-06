@@ -3843,6 +3843,166 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 .pl-off{ font-style:normal; font-weight:700; color:var(--accent); margin-left:4px; }
 
 @media (min-width:768px) and (max-width:1099px){ .pl-wf-card{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:24px; align-items:start; } .pl-wf-card > .td-card-head{ grid-column:1 / -1; } .pl-wf-card .pl-mini{ grid-template-columns:1fr; margin-top:0; } }
+
+/* ===== Edge toolkit (sizing, rules, plans, review, analytics) ===== */
+.fx-dim{ color:var(--ink-faint); font-size:11.5px; line-height:1.45; }
+.fx-cap{ font-size:12px; color:var(--ink-dim); margin:10px 0 4px; line-height:1.45; }
+.fx-link{ background:none; border:none; padding:0; margin-left:6px; color:var(--accent); font:600 11.5px var(--font); cursor:pointer; text-transform:none; letter-spacing:0; }
+.fx-link:hover{ text-decoration:underline; }
+.fx-mini{ display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 10px; border-radius:var(--radius-sm,6px); border:1px solid var(--line-strong); background:var(--surface-raised); color:var(--ink); font:600 11.5px var(--font); cursor:pointer; white-space:nowrap; }
+.fx-mini:hover{ background:var(--surface-hover); }
+.fx-mini.pri{ background:var(--accent); border-color:var(--accent); color:#111; }
+.fx-mini:disabled{ opacity:.4; cursor:default; }
+.fx-pill{ display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:999px; font:600 10.5px var(--font); letter-spacing:.02em; background:var(--surface-raised); color:var(--ink-dim); border:1px solid var(--line); white-space:nowrap; }
+.fx-pill.on{ background:color-mix(in srgb, var(--teal) 16%, transparent); color:var(--teal); border-color:color-mix(in srgb, var(--teal) 40%, transparent); }
+.fx-pill.bad{ background:color-mix(in srgb, var(--rose) 14%, transparent); color:var(--rose); border-color:color-mix(in srgb, var(--rose) 40%, transparent); }
+.fx-pill.warn{ background:color-mix(in srgb, var(--warn, #e0a030) 16%, transparent); color:var(--warn, #c98a12); border-color:color-mix(in srgb, var(--warn, #e0a030) 40%, transparent); }
+.fx-table .pos, .fx-cmp .pos, .fx-mt .pos, .fx-mist-sum .pos, .fx-rv-list .pos, .fx-dim.pos, .fx-size .pos{ color:var(--teal); }
+.fx-table .neg, .fx-cmp .neg, .fx-mt .neg, .fx-mist-sum .neg, .fx-rv-list .neg, .fx-dim.neg, .fx-size .neg{ color:var(--rose); }
+
+#tpanel-pnl .pl-toolbar{ flex-wrap:wrap; row-gap:8px; }
+#fxNetNote:empty{ display:none; }
+
+/* trade form: size it, rules, checklist, plan banner, shots */
+.fx-size{ margin:4px 0 12px; border:1px solid var(--line); border-radius:var(--radius-md,10px); background:var(--surface-raised); padding:10px 12px; font-size:12.5px; color:var(--ink-dim); }
+.fx-size-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+.fx-size-h b{ font:700 11px var(--font); letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+.fx-size-h label{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-dim); margin:0; }
+.fx-size-h input{ width:64px; height:28px; padding:0 8px; font:600 12.5px var(--mono); }
+#fxSizeBody b{ color:var(--ink); font-family:var(--mono); }
+#fxSizeBody .fx-q{ color:var(--accent); font-size:13.5px; }
+.fx-size a{ color:var(--accent); }
+#fxSizeBody .fx-mini{ margin-left:6px; }
+#fxRuleWarn .tr-risk-indicator{ display:block; margin-bottom:6px; }
+.fx-planbanner{ margin:0 0 14px; padding:9px 12px; border-radius:var(--radius-md,10px); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); background:var(--accent-bg); font-size:12.5px; color:var(--ink); }
+.fx-planbanner b{ font-family:var(--mono); }
+.fx-check-field > label{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.fx-check-prog b{ font:700 12px var(--mono); } .fx-check-prog b.pos{ color:var(--teal); } .fx-check-prog b.neg{ color:var(--ink-faint); }
+.fx-checklist{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:6px; }
+.fx-ck{ display:flex !important; align-items:flex-start; gap:8px; padding:8px 10px; border:1px solid var(--line); border-radius:var(--radius-sm,8px); background:var(--surface); cursor:pointer; font-size:12.5px !important; font-weight:500 !important; color:var(--ink-dim) !important; text-transform:none !important; letter-spacing:0 !important; margin:0 !important; line-height:1.35; }
+.fx-ck input{ width:15px; height:15px; margin:1px 0 0; accent-color:var(--teal); flex:none; }
+.fx-ck.on{ border-color:color-mix(in srgb, var(--teal) 45%, transparent); background:color-mix(in srgb, var(--teal) 8%, var(--surface)); color:var(--ink) !important; }
+.fx-prev{ max-width:100%; border-radius:6px; border:1px solid var(--line); }
+.fx-shots{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+.fx-shots:empty{ display:none; }
+.fx-shot{ margin:0; } .fx-shot img{ width:100%; border-radius:6px; border:1px solid var(--line); display:block; } .fx-shot figcaption{ font-size:11px; color:var(--ink-faint); margin-top:3px; }
+
+/* modal: checklist editor */
+#fxClModal textarea{ min-height:180px; font-size:13px; line-height:1.5; }
+
+/* tables */
+.fx-tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -2px; }
+.fx-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.fx-table th{ text-align:left; font:600 10px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.fx-table th div{ font-weight:500; text-transform:none; letter-spacing:0; font-size:10px; }
+.fx-table td{ padding:8px; border-bottom:1px solid var(--line); vertical-align:top; white-space:nowrap; }
+.fx-table .num{ text-align:right; font-family:var(--mono); }
+.fx-table td.num .fx-dim{ font-family:var(--mono); font-size:10.5px; }
+.fx-table tr.trig td{ background:color-mix(in srgb, var(--teal) 7%, transparent); }
+.fx-table tr.near td{ background:color-mix(in srgb, var(--accent) 7%, transparent); }
+.fx-table tr.fx-note td{ white-space:normal; color:var(--ink-faint); font-size:11.5px; padding-top:0; border-top:none; }
+.fx-table tr:has(+ tr.fx-note) td{ border-bottom:none; }
+.fx-tk{ cursor:pointer; } .fx-tk:hover{ color:var(--accent); }
+.fx-acts{ text-align:right; } .fx-acts .fx-mini{ margin-left:4px; }
+.fx-cmp{ width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; }
+.fx-cmp th{ font:600 10px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); text-align:right; padding:5px 8px; border-bottom:1px solid var(--line); }
+.fx-cmp th:first-child, .fx-cmp td:first-child{ text-align:left; }
+.fx-cmp td{ padding:7px 8px; text-align:right; font-family:var(--mono); border-bottom:1px solid var(--line); }
+.fx-cmp td:first-child{ font-family:var(--font); font-weight:600; }
+
+/* plan tab */
+.fx-plan-form{ display:grid; grid-template-columns:1.3fr 1fr .9fr .9fr .9fr 1fr; gap:10px; align-items:start; }
+#tpanel-plan .modal-actions, #tpanel-review .modal-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+#tpanel-plan .modal-actions .btn{ width:auto; flex:none; padding-left:20px; padding-right:20px; }
+.fx-plan-form .modal-field{ margin:0; min-width:0; }
+.fx-plan-form .fx-wide{ grid-column:1 / -1; }
+.fx-plan-form .picker-row .picker-btn{ width:auto; padding:0 12px; }
+.fx-plan-calc{ margin:10px 0 4px; font-size:12.5px; color:var(--ink-dim); min-height:18px; }
+.fx-plan-calc b{ color:var(--ink); font-family:var(--mono); }
+.fx-alert-ctl{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#tpanel-plan.active, #tpanel-review.active{ display:flex; flex-direction:column; gap:12px; }
+#tpanel-plan .td-card, #tpanel-review .td-card{ margin:0; }
+.pl-stats.fx-4{ grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:10px; }
+
+/* P&L extras */
+.fx-post{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.fx-post-h, .fx-post-r{ display:grid; grid-template-columns:70px 1fr 1fr; gap:12px; align-items:center; }
+.fx-post-h span{ font:600 10px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
+.fx-post-r > span{ font:600 12px var(--mono); color:var(--ink-dim); }
+.fx-pb{ display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; align-items:center; }
+.fx-pb .tr{ position:relative; height:14px; background:var(--surface-raised); border-radius:3px; overflow:hidden; }
+.fx-pb .tr::after{ content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line-strong); }
+.fx-pb i{ position:absolute; top:2px; bottom:2px; border-radius:2px; background:var(--teal); opacity:.85; }
+.fx-pb i.n{ background:var(--rose); }
+.fx-pb span{ text-align:right; font:600 11.5px var(--mono); color:var(--ink); white-space:nowrap; } .fx-pb span.pos{ color:var(--teal); } .fx-pb span.neg{ color:var(--rose); }
+.fx-pb span em{ font-style:normal; color:var(--ink-faint); font-weight:500; }
+.fx-mist-sum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-md,10px); overflow:hidden; margin-bottom:10px; }
+.fx-mist-sum > div{ background:var(--surface); padding:9px 11px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.fx-mist-sum span{ font:600 10px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fx-mist-sum b{ font:700 16px var(--mono); }
+.fx-mist-sum small{ font-size:11px; color:var(--ink-faint); }
+.fx-mt{ margin-bottom:10px; }
+.fx-mt-h{ font:700 11px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-dim); margin:6px 0 4px; }
+.fx-mt-r{ display:grid; grid-template-columns:minmax(0,1.6fr) 50px 44px 70px 82px; gap:8px; padding:5px 0; border-top:1px solid var(--line); font-size:12px; align-items:center; }
+.fx-mt-r > span:not(.k){ text-align:right; font-family:var(--mono); }
+.fx-mt-r.hd{ border-top:none; font:600 9.5px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
+.fx-mt-r.hd > span{ font-family:var(--font) !important; }
+.fx-mt-r .k{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fx-chbars{ display:flex; flex-direction:column; gap:6px; margin:12px 0 8px; }
+.fx-chb{ display:grid; grid-template-columns:110px 1fr 90px; gap:10px; align-items:center; font-size:12px; }
+.fx-chb > div{ height:8px; background:var(--surface-raised); border-radius:3px; overflow:hidden; }
+.fx-chb i{ display:block; height:100%; background:var(--rose); opacity:.75; }
+.fx-chb b{ text-align:right; font:600 12px var(--mono); }
+.fx-ch-form{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.fx-chf{ display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--ink-dim); margin:0; min-width:0; }
+.fx-chf span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fx-chf input{ height:32px; font:600 12.5px var(--mono); width:100%; min-width:0; box-sizing:border-box; }
+.fx-tax td div{ font-size:10.5px; }
+.fx-taxnote{ margin-top:10px; }
+
+/* portfolio: open risk */
+.fx-risk-top{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:2px 0 10px; }
+.fx-risk-top b{ font:700 22px var(--mono); letter-spacing:-.02em; }
+.fx-risk-top b.neg{ color:var(--rose); }
+.fx-risk-top span{ font-size:12.5px; color:var(--ink-dim); }
+.fx-rbar{ flex-basis:100%; height:8px; background:var(--surface-raised); border-radius:4px; overflow:hidden; }
+.fx-rbar i{ display:block; height:100%; background:var(--teal); } .fx-rbar i.warn{ background:var(--warn, #e0a030); } .fx-rbar i.over{ background:var(--rose); }
+.fx-rflags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+
+/* weekly review */
+.fx-rv-nav{ display:flex; align-items:center; gap:8px; }
+.fx-rv-nav b{ font:600 13px var(--font); min-width:0; }
+.fx-rv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+.fx-rv-list{ display:flex; flex-direction:column; }
+.fx-rv-list > div{ display:grid; grid-template-columns:62px minmax(0,1fr) minmax(0,1fr) 80px; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:12.5px; align-items:center; }
+.fx-rv-list > div > span:first-child{ color:var(--ink-faint); font-size:11.5px; }
+.fx-rv-list em{ font-style:normal; color:var(--ink-faint); font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fx-rv-list > div > span:last-child{ text-align:right; font:600 12.5px var(--mono); }
+.fx-rv-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.fx-rv-breaks{ margin:0 0 8px; padding-left:18px; font-size:12.5px; color:var(--rose); }
+.fx-rv-form{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.fx-rv-form .modal-field{ margin:0; }
+.fx-rv-form textarea{ min-height:96px; }
+.fx-rv-past{ display:flex; flex-wrap:wrap; gap:6px; }
+.fx-rv-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+#fxRvGrade .picker-btn{ width:36px; }
+
+@media (max-width:1099px){
+  .fx-plan-form{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .fx-ch-form{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:767px){
+  .fx-plan-form{ grid-template-columns:1fr 1fr; }
+  .fx-plan-form .modal-field:first-child{ grid-column:1 / -1; }
+  .pl-stats.fx-4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fx-mist-sum{ grid-template-columns:1fr; }
+  .fx-mt-r{ grid-template-columns:minmax(0,1.3fr) 40px 38px 62px 70px; gap:6px; }
+  .fx-ch-form{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fx-rv-grid, .fx-rv-form{ grid-template-columns:1fr; }
+  .fx-chb{ grid-template-columns:90px 1fr 76px; }
+  .fx-post-h, .fx-post-r{ grid-template-columns:56px 1fr 1fr; gap:8px; }
+  .fx-size-h{ flex-wrap:wrap; }
+}
 </style>
 </head>
 <body class="on-home-view">
@@ -3970,6 +4130,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   <button class="tab-btn tab-compat" data-view="trades" id="tradesTabBtn" tabindex="-1" aria-hidden="true"><span class="tab-label">Trade Log</span></button>
   <div class="sidebar-section-label sec">Trading</div>
   <button class="tab-btn tab-sub" type="button" data-tnav="overview"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="tab-label">Overview</span></button>
+  <button class="tab-btn tab-sub" type="button" data-tnav="plan"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="tab-label">Plan</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="portfolio"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="tab-label">Portfolio</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="pnl"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M9 4c5 0 5 7 0 7H6l8 9"/></svg></span><span class="tab-label">P&amp;L</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="chart"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="7" rx="1"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg></span><span class="tab-label">Chart</span></button>
@@ -3977,6 +4138,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   <button class="tab-btn tab-sub" type="button" data-tnav="calendar"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="tab-label">Calendar</span></button>
   <button class="tab-btn tab-sub" type="button" data-tnav="analytics"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span class="tab-label">Analysis</span></button>
   <div class="sidebar-section-label sec">Journal</div>
+  <button class="tab-btn tab-sub" type="button" data-tnav="review"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="tab-label">Review</span></button>
   <button class="tab-btn" data-view="notes">
     <span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
     <span class="tab-label">Notes</span>
@@ -4129,11 +4291,13 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     <div class="trade-subnav-row">
       <div class="trade-subnav" id="tradeSubnav">
         <button class="trade-subnav-btn active" data-tpanel="overview">Overview</button>
+        <button class="trade-subnav-btn" data-tpanel="plan">Plan</button>
         <button class="trade-subnav-btn" data-tpanel="portfolio">Portfolio</button>
         <button class="trade-subnav-btn" data-tpanel="pnl">P&amp;L</button>
         <button class="trade-subnav-btn" data-tpanel="chart">Chart</button>
         <button class="trade-subnav-btn" data-tpanel="history">Trades</button>
         <button class="trade-subnav-btn" data-tpanel="analytics">Analysis</button>
+        <button class="trade-subnav-btn" data-tpanel="review">Review</button>
         <button class="trade-subnav-btn entry-btn" data-tpanel="entry">+ New Trade</button>
       </div>
       <button class="amount-visibility-toggle" id="tradeAmountToggleBtn" title="Showing ₹ amounts — tap to hide" aria-label="Toggle amount visibility"></button>
@@ -4267,6 +4431,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 
 <div class="trade-panel" id="tpanel-portfolio">
       <div class="pf-summary" id="pfSummary"></div>
+      <div class="td-card fx-risk" id="fxRiskCard" style="display:none;"></div>
       <div class="td-card pv-card" id="pvCard">
         <div class="td-card-head" style="flex-wrap:wrap; gap:8px;">
           <span>Portfolio value vs Invested</span>
@@ -4313,6 +4478,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           <button class="eq-range-btn" data-pl="3m">3M</button>
           <button class="eq-range-btn" data-pl="1m">1M</button>
         </div>
+        <div class="eq-range-toggle" id="fxNetToggle" title="Deduct estimated brokerage, STT, stamp duty, exchange fees, DP and GST"><button class="eq-range-btn on" data-net="0">Gross</button><button class="eq-range-btn" data-net="1">Net of charges</button></div>
+        <span class="fx-dim" id="fxNetNote"></span>
       </div>
       <div id="plBanner"></div>
       <div class="pl-comp-grid" id="plComponents"></div>
@@ -4321,7 +4488,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       <div class="pl-grid">
         <div class="td-card pl-span8">
           <div class="td-card-head pl-head"><span>Performance curve</span>
-            <div class="tr-seg"><button class="tr-seg-btn on" data-g="gpc" data-p="1">Equity</button><button class="tr-seg-btn" data-g="gpc" data-p="3">Monthly</button><button class="tr-seg-btn" data-g="gpc" data-p="2">Unrealised</button></div>
+            <div class="tr-seg"><button class="tr-seg-btn on" data-g="gpc" data-p="1">Equity</button><button class="tr-seg-btn" data-g="gpc" data-p="3">Monthly</button><button class="tr-seg-btn" data-g="gpc" data-p="2">Unrealised</button><button class="tr-seg-btn" data-g="gpc" data-p="4">vs Nifty</button></div>
           </div>
           <div class="tr-pane on" data-g="gpc" data-p="1">
             <div class="td-card-sub" id="plCumSub" style="display:block; margin-bottom:6px;"></div>
@@ -4330,6 +4497,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
             <div class="pl-dd-lbl"><span>Drawdown from peak</span><span id="plDDSub"></span></div>
             <div id="plDD"></div>
           </div>
+          <div class="tr-pane" data-g="gpc" data-p="4"><div class="td-card-sub" id="fxBenchSub" style="margin-bottom:6px;"></div><div class="pl-legend" id="fxBenchLegend"></div><div id="fxBench"></div></div>
           <div class="tr-pane" data-g="gpc" data-p="3">
             <div class="td-card-sub" id="plMonthlySub" style="display:block; margin-bottom:6px;"></div>
             <div id="plMonthly"></div>
@@ -4362,6 +4530,10 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           <div class="pl-legend"><span><i style="background:var(--teal)"></i>Realised</span><span><i style="background:var(--teal); opacity:.55"></i>Unrealised (open)</span><span style="margin-left:auto;">tap a stock to open its chart</span></div>
           <div class="pl-stock-bars" id="plStockBars"></div>
         </div>
+        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Trade management · MAE / MFE</span><span class="td-card-sub" id="fxMaeSub"></span></div><div id="fxMae"></div></div>
+        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>After the exit</span><span class="td-card-sub" id="fxPostSub"></span></div><div id="fxPost"></div></div>
+        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Mistakes &amp; emotions · what they cost</span></div><div id="fxMist"></div></div>
+        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Monte Carlo · next trades</span><div class="eq-range-toggle" id="fxMcSeg"><button class="eq-range-btn" data-fxmc="50">50</button><button class="eq-range-btn on" data-fxmc="100">100</button><button class="eq-range-btn" data-fxmc="250">250</button></div></div><div class="td-card-sub" id="fxMcSub" style="margin-bottom:6px;"></div><div id="fxMc"></div></div>
         <div class="td-card pl-span12">
           <div class="td-card-head"><span>Insights</span><span class="td-card-sub">generated from your trades in this period</span></div>
           <ul class="pl-insights" id="plInsights"></ul>
@@ -4492,6 +4664,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 <button class="trade-subnav-btn" data-apanel="periods">Periods</button>
 <button class="trade-subnav-btn" data-apanel="lessons">Lessons</button>
 <button class="trade-subnav-btn" data-apanel="afterexit">After Exit</button>
+<button class="trade-subnav-btn" data-apanel="tax">Tax &amp; Charges</button>
 </div>
 <div class="analytics-subpanel active" id="apanel-strategy">
 <div class="tr-group"><div class="tr-seg"><button class="tr-seg-btn on" data-g="g5" data-p="0">Ticker</button><button class="tr-seg-btn" data-g="g5" data-p="1">Setup</button><button class="tr-seg-btn" data-g="g5" data-p="2">Timeframe</button><button class="tr-seg-btn" data-g="g5" data-p="3">Position size</button></div><div class="tr-pane on" data-g="g5" data-p="0">
@@ -4617,11 +4790,67 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       </div>
       <div id="pxBody"></div>
 </div>
+<div class="analytics-subpanel" id="apanel-tax">
+  <div class="td-card"><div class="td-card-head pl-head"><span>Tax summary by financial year</span><span class="td-card-sub">estimate · not tax advice</span></div><div id="fxTax"></div></div>
+  <div class="td-card"><div class="td-card-head pl-head"><span>Estimated charges · all closed trades</span></div><div id="fxCharges"></div></div>
+  <div class="td-card"><div class="td-card-head pl-head"><span>Charge rates</span><span class="td-card-sub">defaults: Groww equity pricing — edit to match your broker</span></div><div class="fx-ch-form" id="fxChForm"></div></div>
+</div>
+</div>
+
+<div class="trade-panel" id="tpanel-plan">
+  <div class="td-card">
+    <div class="td-card-head pl-head"><span>Plan a trade</span><div class="fx-alert-ctl" id="fxAlertCtl"></div></div>
+    <div class="fx-plan-form">
+      <div class="modal-field"><label>Ticker</label><input type="text" id="fxPTicker" placeholder="e.g. TATAMOTORS" autocomplete="off"></div>
+      <div class="modal-field"><label>Side</label><div class="picker-row" id="fxPDir"><div class="picker-btn on" data-val="long">Long</div><div class="picker-btn" data-val="short">Short</div></div></div>
+      <div class="modal-field"><label>Trigger</label><input type="number" id="fxPTrig" step="0.05" placeholder="entry"></div>
+      <div class="modal-field"><label>Stop</label><input type="number" id="fxPSl" step="0.05"></div>
+      <div class="modal-field"><label>Target</label><input type="number" id="fxPTgt" step="0.05"></div>
+      <div class="modal-field"><label>Setup</label><select id="fxPSetup"></select></div>
+      <div class="modal-field fx-wide"><label>Note <span style="font-weight:400; color:var(--ink-faint);">why, what has to happen</span></label><input type="text" id="fxPNote" placeholder="e.g. VCP, needs volume on breakout above 1,042"></div>
+    </div>
+    <div class="fx-plan-calc" id="fxPCalc"></div>
+    <div class="modal-actions" style="margin-top:6px;"><button class="btn primary" type="button" id="fxPAdd">Add to watchlist</button><button class="btn ghost" type="button" id="fxPCancelEdit" style="display:none;">Cancel edit</button></div>
+  </div>
+  <div class="td-card">
+    <div class="td-card-head pl-head"><span>Watching</span><span class="td-card-sub" id="fxPStatus"></span></div>
+    <div id="fxPList"></div>
+  </div>
+  <div class="pl-grid">
+    <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Plan vs execution</span></div><div id="fxPStats"></div></div>
+    <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Plan history</span></div><div id="fxPHist"></div></div>
+  </div>
+</div>
+
+<div class="trade-panel" id="tpanel-review">
+  <div class="td-card">
+    <div class="td-card-head pl-head"><span>Weekly review</span>
+      <div class="fx-rv-nav"><button class="fx-mini" type="button" id="fxRvPrev" aria-label="Previous week">‹</button><b id="fxRvLbl"></b><button class="fx-mini" type="button" id="fxRvNext" aria-label="Next week">›</button></div>
+    </div>
+    <div id="fxRvBody"></div>
+  </div>
+  <div class="td-card">
+    <div class="td-card-head pl-head"><span>Your review</span><span class="td-card-sub" id="fxRvSaved"></span></div>
+    <div class="fx-rv-form">
+      <div class="modal-field"><label>What worked</label><textarea id="fxRv_worked" placeholder="Setups, decisions or habits to keep"></textarea></div>
+      <div class="modal-field"><label>What didn't</label><textarea id="fxRv_didnt" placeholder="Mistakes, missed trades, rule breaks"></textarea></div>
+      <div class="modal-field"><label>One change for next week</label><textarea id="fxRv_change" placeholder="One concrete rule or action"></textarea></div>
+    </div>
+    <div class="fx-rv-actions">
+      <span style="font-size:12px; color:var(--ink-dim);">Grade the week</span>
+      <div class="picker-row" id="fxRvGrade"><div class="picker-btn" data-val="A">A</div><div class="picker-btn" data-val="B">B</div><div class="picker-btn" data-val="C">C</div><div class="picker-btn" data-val="D">D</div><div class="picker-btn" data-val="F">F</div></div>
+      <span style="flex:1"></span>
+      <button class="btn ghost" type="button" id="fxRvSave">Save</button>
+      <button class="btn primary" type="button" id="fxRvNote">Save to Notes</button>
+    </div>
+  </div>
+  <div class="td-card"><div class="td-card-head pl-head"><span>Past reviews</span></div><div class="fx-rv-past" id="fxRvPast"></div></div>
 </div>
 
 <div class="trade-panel" id="tpanel-entry">
     <div class="card tr-simple">
       <div class="card-title" id="tradeFormTitle">New Trade Entry</div>
+      <div class="fx-planbanner" id="fxPlanBanner" style="display:none;"></div>
       <div class="tr-step">1 · The trade</div>
 <div class="modal-row">            <div class="modal-field"><label>Ticker</label><input type="text" id="trTicker" placeholder="e.g. RELIANCE"></div>            <div class="modal-field"><label>Date</label><input type="date" id="trDate"></div></div>
             <div class="modal-field">
@@ -4638,6 +4867,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           <div class="tr-risk-indicator" id="trAllocIndicator" style="display:none;"></div>
           <div class="tr-risk-indicator" id="trSlDistIndicator" style="display:none;"></div>
           <div class="tr-risk-indicator" id="trRiskIndicator" style="display:none;"></div>
+          <div class="fx-size" id="fxSize"><div class="fx-size-h"><b>Size it</b><label>Risk <input type="number" id="fxSizeRisk" step="0.1" min="0.05" placeholder="1">% of capital</label></div><div id="fxSizeBody"></div></div>
+          <div id="fxRuleWarn"></div>
           <div class="modal-field">
             <label>Setup type</label>
             <div class="picker-row" id="trSetupType">
@@ -4651,6 +4882,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
               <div class="picker-btn" data-val="Other" style="width:auto; padding:0 12px;">Other</div>
             </div>
           </div>
+          <div class="modal-field fx-check-field" id="fxCheckField"><label>Pre-trade checklist <span class="fx-check-prog" id="fxCheckProg"></span><button type="button" class="fx-link" id="fxCheckEdit">Edit lists</button></label><div class="fx-checklist" id="fxChecklist"></div></div>
           <div class="modal-field"><label>Why this trade?</label><textarea id="trThesisWhy"></textarea></div>
       <details class="form-section" id="trSentSec" open><summary>Market sentiment <span class="tr-opt">10 seconds · shows up in your Analysis</span></summary><div class="form-section-body">
           <div class="modal-field"><label>Market mood right now <span style="font-weight:400; color:var(--ink-faint);">tap again to clear</span></label><div class="picker-row mood-row" id="trMktMood"><div class="picker-btn" data-val="-2"><span class="e">😨</span><small>Very bearish</small></div><div class="picker-btn" data-val="-1"><span class="e">😟</span><small>Bearish</small></div><div class="picker-btn" data-val="0"><span class="e">😐</span><small>Neutral</small></div><div class="picker-btn" data-val="1"><span class="e">🙂</span><small>Bullish</small></div><div class="picker-btn" data-val="2"><span class="e">🚀</span><small>Very bullish</small></div></div></div>
@@ -4676,6 +4908,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
               <div class="chip rose" data-tag="panic-exit">panic-exit</div>
             </div>
           </div>
+          <div class="modal-field"><label>Exit chart <span style="font-weight:400; color:var(--ink-faint);">stored on this device only</span></label><input type="file" id="fxExitShot" accept="image/*"><div id="fxExitShotPreview" style="margin-top:8px;"></div></div>
           <div class="modal-field" id="trPartialExitWrap" style="display:none; margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);">
             <label>Partial exit <span style="font-weight:400; color:var(--ink-faint);">book part of this position and keep the rest open</span></label>
             <div id="trPartialExitHint" style="font-size:12.5px; color:var(--ink-faint); margin:2px 0 10px;"></div>
@@ -4712,6 +4945,10 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
               <div class="chip rose" data-tag="fomo">fomo</div><div class="chip rose" data-tag="revenge">revenge</div>
               <div class="chip rose" data-tag="boredom">boredom</div><div class="chip rose" data-tag="overconfident">overconfident</div>
             </div>
+          </div>
+          <div class="modal-field">
+            <label>Mistakes <span style="font-weight:400; color:var(--ink-faint);">the P&amp;L tab totals what each one cost</span></label>
+            <div class="chip-group" id="fxMistakeChips"><div class="chip rose" data-tag="moved-stop">moved-stop</div><div class="chip rose" data-tag="no-stop">no-stop</div><div class="chip rose" data-tag="oversized">oversized</div><div class="chip rose" data-tag="chased-entry">chased-entry</div><div class="chip rose" data-tag="averaged-down">averaged-down</div><div class="chip rose" data-tag="held-loser">held-loser</div><div class="chip rose" data-tag="sold-winner-early">sold-winner-early</div><div class="chip rose" data-tag="ignored-plan">ignored-plan</div><div class="chip rose" data-tag="overtrading">overtrading</div><div class="chip rose" data-tag="against-market">against-market</div></div>
           </div>
           <div class="modal-field">
             <label>Following my system?</label>
@@ -4755,7 +4992,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
             </div>
           </div>
           <div class="modal-field">
-            <label>Chart screenshot (stored on this device only — not synced to cloud)</label>
+            <label>Entry chart <span style="font-weight:400; color:var(--ink-faint);">stored on this device only — compressed</span></label>
             <input type="file" id="trScreenshot" accept="image/*">
             <div id="trScreenshotPreview" style="margin-top:8px;"></div>
           </div>
@@ -4795,7 +5032,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     <div class="dashboard-grid" id="tradingRiskSection">
       <div class="card">
         <div class="card-title">📊 Capital &amp; Risk Limits</div>
-        <p style="font-size:12.5px; color:var(--ink-dim); margin-bottom:14px;">Used to flag oversized position risk, oversized capital allocation, and a stop-loss set wider than your rule while you're logging a trade — plus warn you when you hit your daily loss limit.</p>
+        <p style="font-size:12.5px; color:var(--ink-dim); margin-bottom:14px;">Used to flag oversized position risk, oversized capital allocation, and a stop-loss set wider than your rule while you're logging a trade — plus warn you (status bar, trade form, Portfolio) when you hit a daily or weekly loss limit, your open-risk cap or your daily trade count.</p>
         <div class="modal-row">
           <div class="modal-field"><label>Account capital (₹)</label><input type="number" id="settAccountCapital" step="1" placeholder="e.g. 500000"></div>
           <div class="modal-field"><label>Max risk per trade (%)</label><input type="number" id="settMaxRiskPct" step="0.1" placeholder="e.g. 1"></div>
@@ -4806,7 +5043,13 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
         </div>
         <div class="modal-row">
           <div class="modal-field"><label>Daily loss limit (₹)</label><input type="number" id="settDailyLossLimit" step="1" placeholder="e.g. 5000"></div>
+          <div class="modal-field"><label>Weekly loss limit (₹)</label><input type="number" id="settWeeklyLossLimit" step="1" placeholder="e.g. 12000"></div>
         </div>
+        <div class="modal-row">
+          <div class="modal-field"><label>Max open risk (% of capital)</label><input type="number" id="settMaxOpenRiskPct" step="0.1" placeholder="e.g. 6"></div>
+          <div class="modal-field"><label>Max new trades per day</label><input type="number" id="settMaxTradesDay" step="1" placeholder="e.g. 3"></div>
+        </div>
+        <button class="btn ghost" type="button" id="fxClOpen" style="width:100%; margin-top:4px;">Edit pre-trade checklists</button>
         <div class="toggle-row" style="padding-top:14px;">
           <div>
             <div class="toggle-label">🙈 Hide ₹ amounts</div>
@@ -4986,6 +5229,16 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     </div>
   </div>
 
+  <div class="modal-backdrop" id="fxClModal">
+    <div class="modal-sheet" style="max-width:520px;">
+      <button class="modal-close" type="button" onclick="document.getElementById('fxClModal').classList.remove('open')">✕</button>
+      <div class="modal-title">Pre-trade checklists</div>
+      <div class="modal-field"><label>Checklist for</label><select id="fxClSetup"></select></div>
+      <div class="modal-field"><label>Items <span style="font-weight:400; color:var(--ink-faint);">one per line · “Every trade” items show for all setups</span></label><textarea id="fxClText"></textarea></div>
+      <div class="modal-actions"><button class="btn primary" type="button" id="fxClSave">Save</button><button class="btn ghost" type="button" id="fxClReset">Reset this list to default</button></div>
+    </div>
+  </div>
+
   <!-- ---------- Keyboard shortcuts ---------- -->
   <div class="kb-backdrop" id="fvKbBackdrop">
     <div class="kb-panel" role="dialog" aria-label="Keyboard shortcuts">
@@ -5020,6 +5273,906 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 <script>
 (function(){
   const DB_KEY = 'study_register_v1';
+
+  // =====================================================================
+  // EDGE TOOLKIT — sizing, open risk & rules, checklists, mistakes, chart
+  // shots, plans + alerts, regime/RS/MAE-MFE/post-exit analytics, Monte
+  // Carlo, Nifty comparison, charges & tax, weekly review.
+  // =====================================================================
+  function fxEl(id){ return document.getElementById(id); }
+  function fxNum(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fxD(s){ return String(s||'').slice(0,10); }
+  function fxEntryDate(t){ var d = fxD(t.entryDT); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : (t.date||''); }
+  function fxExitDate(t){ return fxD(t.exitDT); }
+  function fxIsOpen(t){ return !t.exitDT && fxNum(t.qty)>0; }
+  function fxCapital(){ var c = fxNum(appSettings.accountCapital); if(c>0) return c; try{ var b = capitalBaseForPct(); return b>0 ? b : null; }catch(e){ return null; } }
+  function fxPct(n, dp){ return (n===null || n===undefined || isNaN(n)) ? '—' : (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(dp===undefined?1:dp)+'%'; }
+  function fxR(n){ return (n===null || n===undefined || isNaN(n)) ? '—' : (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+'R'; }
+  function fxAddDays(d, n){ var x = new Date(d+'T00:00:00'); x.setDate(x.getDate()+n); return todayKey(x); }
+  function fxWeekStart(d){ var x = new Date((d||todayKey())+'T00:00:00'), wd = (x.getDay()+6)%7; x.setDate(x.getDate()-wd); return todayKey(x); }
+  function fxNowLocal(){ var d = new Date(); return todayKey(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function fxDateLbl(d, yr){ return new Date(d+'T00:00:00').toLocaleDateString('en-IN', yr ? {day:'numeric', month:'short', year:'2-digit'} : {day:'numeric', month:'short'}); }
+  function fxSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  // ---------- charges (editable; defaults = Groww equity pricing) ----------
+  var FX_CH_DEF = {brokPct:0.1, brokMax:20, brokMin:5, sttDel:0.1, sttIntra:0.025, exch:0.00297, sebi:0.0001, ipft:0.0001, stampDel:0.015, stampIntra:0.003, dp:20, gst:18};
+  var FX_CH_LBL = [['brokPct','Brokerage % per order'],['brokMax','Brokerage cap ₹/order'],['brokMin','Brokerage minimum ₹'],['sttDel','STT delivery % (buy & sell)'],['sttIntra','STT intraday % (sell)'],['exch','Exchange txn %'],['sebi','SEBI fee %'],['ipft','IPFT %'],['stampDel','Stamp duty delivery % (buy)'],['stampIntra','Stamp duty intraday % (buy)'],['dp','DP charge ₹ per sell'],['gst','GST %']];
+  function fxChCfg(){ var c = appSettings.fxCharges || {}, o = {}; Object.keys(FX_CH_DEF).forEach(function(k){ var v = parseFloat(c[k]); o[k] = isNaN(v) ? FX_CH_DEF[k] : v; }); return o; }
+  function fxTradeCharges(t){
+    var q = fxNum(t.qty), ep = fxNum(t.entryPrice), xp = fxNum(t.exitPrice);
+    if(!(q>0) || !(ep>0) || !(xp>0) || !t.exitDT) return null;
+    var c = fxChCfg(), intra = fxEntryDate(t)===fxExitDate(t), sh = t.direction==='short';
+    var buyV = (sh ? xp : ep)*q, sellV = (sh ? ep : xp)*q, turn = buyV+sellV;
+    var brk = function(v){ return Math.max(Math.min(c.brokMax, v*c.brokPct/100), Math.min(c.brokMin, v*0.025)); };
+    var o = {brokerage:brk(buyV)+brk(sellV), stt: intra ? sellV*c.sttIntra/100 : turn*c.sttDel/100, exchange:turn*c.exch/100, sebi:turn*c.sebi/100, ipft:turn*c.ipft/100,
+      stamp: buyV*(intra ? c.stampIntra : c.stampDel)/100, dp: (!intra && sellV>=100) ? c.dp : 0};
+    o.gst = (o.brokerage+o.exchange+o.sebi+o.ipft+o.dp)*c.gst/100;
+    o.total = o.brokerage+o.stt+o.exchange+o.sebi+o.ipft+o.stamp+o.dp+o.gst; o.deductible = o.total-o.stt; o.intra = intra; o.turnover = turn;
+    return o;
+  }
+  var fxNetMode = false;
+
+  // ---------- market regime + breadth at a date ----------
+  var fxRegCache = {key:''};
+  function fxNiftyBars(){
+    var b = msState && msState.bars;
+    if((!b || b.length<80) && typeof msLoadC==='function'){ try{ var c = msLoadC('fv_ms_daily_v1'); if(c && c.bars) b = c.bars; }catch(e){} }
+    return b && b.length ? b : null;
+  }
+  function fxRegimeMaps(){
+    var bars = fxNiftyBars(); if(!bars || bars.length<70) return null;
+    var H = (btb.hist && btb.hist.c) || {}, hk = Object.keys(H).length;
+    var key = bars.length+'|'+bars[bars.length-1].date+'|'+hk;
+    if(fxRegCache.key===key) return fxRegCache;
+    var ms = {};
+    try{ var list = (msState.hist && msState.hist.list && msState.hist.list.length) ? msState.hist.list : MS.history(bars, 400); list.forEach(function(h){ ms[h.date] = {regime:h.regime, tone:h.tone}; }); }catch(e){}
+    var dates = bars.map(function(b){ return b.date; }), idx = {}; dates.forEach(function(d, i){ idx[d] = i; });
+    var above = new Array(dates.length).fill(0), tot = new Array(dates.length).fill(0);
+    Object.keys(H).forEach(function(s){
+      var h = H[s]; if(!h || !h.c || h.c.length<51) return; var end = idx[h.d]; if(end===undefined) return;
+      var c = h.c, L = c.length, sum = 0;
+      for(var k=0;k<L;k++){ sum += c[k]; if(k>=50) sum -= c[k-50]; if(k>=49){ var j = end-(L-1-k); if(j<0) continue; tot[j]++; if(c[k]>sum/50) above[j]++; } }
+    });
+    var br = {}; dates.forEach(function(d, j){ if(tot[j]>=80) br[d] = Math.round(above[j]/tot[j]*100); });
+    fxRegCache = {key:key, ms:ms, br:br, dates:dates, msKeys:Object.keys(ms).sort(), brKeys:Object.keys(br).sort()};
+    return fxRegCache;
+  }
+  function fxBefore(keys, d){ var lo = 0, hi = keys.length-1, ans = -1; while(lo<=hi){ var m = (lo+hi)>>1; if(keys[m]<d){ ans = m; lo = m+1; } else hi = m-1; } return ans<0 ? null : keys[ans]; }
+  var FX_TONE = {up:'Uptrend', flat:'Range', down:'Downtrend'};
+  function fxRegimeAt(d){
+    if(!d) return null;
+    var M = fxRegimeMaps(); if(!M) return null;
+    var o = {}, k1 = fxBefore(M.msKeys, d), k2 = fxBefore(M.brKeys, d);
+    if(k1 && (Date.parse(d)-Date.parse(k1))/864e5 <= 6){ o.ms = FX_TONE[M.ms[k1].tone] || null; o.regime = M.ms[k1].regime; }
+    if(k2 && (Date.parse(d)-Date.parse(k2))/864e5 <= 6) o.br = M.br[k2];
+    return (o.ms || o.br!==undefined) ? o : null;
+  }
+  function fxRegimeSnapshot(d){
+    if(d===todayKey()){
+      var o = {src:'live'}, sw = msState && msState.res && msState.res.sw, br = btb.lastBr;
+      if(sw){ o.ms = FX_TONE[sw.tone] || null; o.regime = sw.regime; }
+      if(br && br.dmaReady && br.p50!==null) o.br = br.p50;
+      if(o.ms || o.br!==undefined) return o;
+    }
+    var h = fxRegimeAt(d); if(h) h.src = 'hist'; return h;
+  }
+  function fxTradeRegime(t){ return t.regime || fxRegimeAt(fxEntryDate(t)); }
+  function fxBreadthBucket(b){ return (b===null || b===undefined) ? 'Unknown' : b>=60 ? 'Strong (≥60%)' : b>=40 ? 'Mixed (40–60%)' : 'Weak (<40%)'; }
+
+  // ---------- open risk & rules ----------
+  function fxOpenRisk(){
+    var cap = fxCapital(), rows = [], tot = 0, noSl = 0;
+    (db.trades||[]).forEach(function(t){
+      if(!fxIsOpen(t)) return;
+      var ep = fxNum(t.entryPrice), q = fxNum(t.qty), sl = fxNum(t.slPrice); if(!(ep>0)) return;
+      var lg = t.direction!=='short', risk = null, locked = false;
+      if(sl!==null && sl>0){ var per = lg ? ep-sl : sl-ep; risk = Math.max(0, per)*q; locked = per<=0; } else noSl++;
+      rows.push({t:t, risk:risk, locked:locked, pct: (cap && risk!==null) ? risk/cap*100 : null});
+      if(risk) tot += risk;
+    });
+    rows.sort(function(a,b){ return (b.risk||0)-(a.risk||0); });
+    return {rows:rows, total:tot, pct: cap ? tot/cap*100 : null, noSl:noSl, cap:cap, limit: fxNum(appSettings.maxOpenRiskPct)};
+  }
+  function fxRealisedBetween(from, to){
+    var s = 0, n = 0;
+    (db.trades||[]).forEach(function(t){ var d = fxExitDate(t), p = fxNum(t.pnl); if(!d || p===null || d<from || d>to) return; s += p; n++; });
+    return {pnl:s, n:n};
+  }
+  function fxTradesOn(d){ return (db.trades||[]).filter(function(t){ return !t.partialExit && fxEntryDate(t)===d; }).length; }
+  function fxRules(extraRisk){
+    var s = appSettings, today = todayKey(), out = {breach:[], warn:[]};
+    var dl = fxNum(s.dailyLossLimit), wl = fxNum(s.weeklyLossLimit), mt = fxNum(s.maxTradesDay);
+    var dayP = fxRealisedBetween(today, today).pnl, wkP = fxRealisedBetween(fxWeekStart(today), today).pnl;
+    if(dl>0 && dayP < -dl) out.breach.push('Daily loss limit hit ('+fmtMoney(dayP)+' today)');
+    if(wl>0 && wkP < -wl) out.breach.push('Weekly loss limit hit ('+fmtMoney(wkP)+' this week)');
+    if(mt>0){ var n = fxTradesOn(today); if(n>mt) out.breach.push(n+' trades today — limit '+mt); else if(n===mt) out.warn.push('Trade limit reached ('+n+'/'+mt+' today)'); }
+    var R = fxOpenRisk(), lim = R.limit, cap = R.cap;
+    var tot = R.total + (extraRisk||0), pct = cap ? tot/cap*100 : null;
+    if(lim>0 && pct!==null){ if(pct>lim) out.breach.push('Open risk '+pct.toFixed(1)+'% — limit '+lim+'%'); else if(pct>lim*0.8) out.warn.push('Open risk '+pct.toFixed(1)+'% of '+lim+'% limit'); }
+    if(R.noSl) out.warn.push(R.noSl+' open position'+(R.noSl>1?'s':'')+' without a stop');
+    out.risk = R; out.dayP = dayP; out.wkP = wkP; out.openPct = pct;
+    return out;
+  }
+  function fxRiskChip(){
+    var R = fxRules(), r = R.risk, cls, txt;
+    if(R.breach.length){ cls = 'err'; txt = '⛔ '+R.breach[0]; }
+    else if(R.warn.length){ cls = 'warn'; txt = R.warn[0]; }
+    else if(r.rows.length){ cls = 'ok'; txt = 'Open risk '+(r.pct!==null ? r.pct.toFixed(1)+'%' : fmtMoney(r.total))+(r.limit>0 ? ' / '+r.limit+'%' : ''); }
+    else return '';
+    return '<span class="tv-st click" data-tvgo="risk" title="Open risk & trading rules"><span class="d '+cls+'"></span>'+escapeHtml(txt)+'</span>';
+  }
+
+  // ---------- chart screenshots: compressed, kept in IndexedDB on this device ----------
+  var fxIdbP = null;
+  function fxIdb(){
+    if(fxIdbP) return fxIdbP;
+    fxIdbP = new Promise(function(res, rej){
+      try{ var r = indexedDB.open('tradeverge-shots', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('s'); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); }; }catch(e){ rej(e); }
+    });
+    return fxIdbP;
+  }
+  function fxShotOp(mode, k, v){
+    return fxIdb().then(function(idb){ return new Promise(function(res, rej){
+      var tx = idb.transaction('s', mode==='get' ? 'readonly' : 'readwrite'), st = tx.objectStore('s'), rq;
+      rq = mode==='get' ? st.get(k) : mode==='put' ? st.put(v, k) : st.delete(k);
+      tx.oncomplete = function(){ res(mode==='get' ? rq.result : true); }; tx.onerror = function(){ rej(tx.error); };
+    }); });
+  }
+  function fxCompress(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        var s = Math.min(1, 1600/Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width*s)); c.height = Math.max(1, Math.round(img.height*s));
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('Could not read that image')); };
+      img.src = url;
+    });
+  }
+  function fxShotImg(src, lbl){ return '<figure class="fx-shot"><img src="'+src+'" alt="'+escapeHtml(lbl)+'"><figcaption>'+escapeHtml(lbl)+'</figcaption></figure>'; }
+  function fxFillShots(root){
+    (root||document).querySelectorAll('[data-fx-shots]:not([data-fx-done])').forEach(function(el){
+      el.setAttribute('data-fx-done', '1');
+      var id = el.getAttribute('data-fx-shots'), t = (db.trades||[]).find(function(x){ return x.id===id; }); if(!t) return;
+      var base = (t.partialExit && t.parentTradeId) ? t.parentTradeId : id;
+      Promise.all([fxShotOp('get', base+':entry').catch(function(){}), fxShotOp('get', base+':exit').catch(function(){})]).then(function(r){
+        el.innerHTML = (r[0] ? fxShotImg(r[0], 'Entry chart') : '') + (r[1] ? fxShotImg(r[1], 'Exit chart') : '');
+      });
+    });
+  }
+
+  // ---------- pre-trade checklists ----------
+  var FX_CL_DEF = {
+    '*': ['Market State supports this trade', 'Stop-loss decided before entry', 'Size is within my risk rule', 'Not chasing — entry near my planned price'],
+    'Breakout': ['Tight base / volatility contraction', 'Breakout volume ≥ 1.5× average', 'Stock above a rising 50 DMA'],
+    'Pullback': ['Pullback to a rising 10/20 EMA or 50 DMA', 'Volume dries up on the pullback', 'Higher low / reversal candle formed'],
+    'Reversal': ['At clear support or after climax volume', 'Confirmation candle has closed', 'Stop below the reversal low'],
+    'Range': ['Entry near the range edge', 'Opposite edge gives at least 2R'],
+    'Momentum': ['Strong relative strength vs Nifty', 'Sector is among the leaders'],
+    'Earnings/Event': ['Event date and gap risk known', 'Size reduced for event risk'],
+    'Chart Pattern': ['Pattern complete, not anticipated', 'Volume confirms the pattern'],
+    'Other': []
+  };
+  var FX_SETUPS = ['Breakout','Pullback','Reversal','Range','Momentum','Earnings/Event','Chart Pattern','Other'];
+  function fxClLists(){ var L = appSettings.fxChecklists; return (L && typeof L==='object') ? L : FX_CL_DEF; }
+  function fxCheckItems(setup){ var L = fxClLists(); return (L['*']||[]).concat(setup && L[setup] ? L[setup] : []); }
+  function fxChecklistStatus(t){ var c = t.checklist; if(!c || !c.total) return 'Not used'; var d = (c.done||[]).length; return d>=c.total ? 'Complete' : d>0 ? 'Partial' : 'Not used'; }
+
+  // ---------- trade-form integration ----------
+  var fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}};
+  var FX_MISTAKES = ['moved-stop','no-stop','oversized','chased-entry','averaged-down','held-loser','sold-winner-early','ignored-plan','overtrading','against-market'];
+  function fxSizeRender(){
+    var el = fxEl('fxSizeBody'), wn = fxEl('fxRuleWarn'); if(!el) return;
+    var cap = fxNum(appSettings.accountCapital), riskPct = fxNum((fxEl('fxSizeRisk')||{}).value) || fxNum(appSettings.maxRiskPct) || 1;
+    var ep = fxNum(fxEl('trEntryPrice').value), sl = fxNum(fxEl('trSLPrice').value), qty = fxNum(fxEl('trQty').value), dir = getPickerValue('trDirection') || 'long';
+    var per = (ep>0 && sl>0) ? (dir==='short' ? sl-ep : ep-sl) : null, html = '';
+    var ri = fxEl('fxSizeRisk'); if(ri && !ri.value && fxNum(appSettings.maxRiskPct)) ri.placeholder = appSettings.maxRiskPct;
+    var head = '';
+    if(!cap){ html = '<div>Set your <a href="#" data-goto-settings>account capital</a> in Settings to get a suggested quantity.</div>'; }
+    else if(per===null){ html = '<div>Enter entry and stop-loss to size the position. Risk budget: <b>'+fmtMoney(cap*riskPct/100)+'</b>.</div>'; }
+    else if(per<=0){ html = '<div class="neg">Stop-loss is on the wrong side of the entry for a '+dir+'.</div>'; }
+    else {
+      var budget = cap*riskPct/100, q = Math.floor(budget/per), maxA = fxNum(appSettings.maxAllocationPct), capped = false;
+      if(maxA>0 && q*ep > cap*maxA/100){ q = Math.floor(cap*maxA/100/ep); capped = true; }
+      html = '<div><span>Budget <b>'+fmtMoney(budget)+'</b> ÷ '+bkPx(per)+' risk/share</span> → <b class="fx-q">'+q.toLocaleString('en-IN')+' shares</b> <span class="fx-dim">('+fmtMoney(q*ep)+' · '+(q*ep/cap*100).toFixed(1)+'% of capital'+(capped ? ', capped by your '+maxA+'% allocation limit' : '')+')</span>'+
+        (q>0 && q!==qty ? ' <button type="button" class="fx-mini" id="fxUseQty" data-q="'+q+'">Use '+q+'</button>' : '')+'</div>';
+    }
+    el.innerHTML = html;
+    if(wn){
+      var extra = (per>0 && qty>0 && !editingTradeId) ? per*qty : 0, R = fxRules(extra), lines = [];
+      if(!editingTradeId){ var mt = fxNum(appSettings.maxTradesDay), d = fxEl('trDate').value || todayKey(); if(mt>0 && d===todayKey()){ var n = fxTradesOn(d); if(n>=mt) lines.push(['over', 'This would be trade #'+(n+1)+' today — your limit is '+mt+'.']); } }
+      R.breach.forEach(function(b){ if(!/trades today/.test(b) && !(extra && /^Open risk/.test(b))) lines.push(['over', '⛔ '+b]); });
+      if(extra && R.openPct!==null) lines.push([R.risk.limit>0 && R.openPct>R.risk.limit ? 'over' : 'ok', 'Open risk after this trade: <b>'+R.openPct.toFixed(1)+'%</b> of capital'+(R.risk.limit>0 ? ' (limit '+R.risk.limit+'%)' : '')+'.']);
+      wn.innerHTML = lines.map(function(l){ return '<div class="tr-risk-indicator '+l[0]+'">'+l[1]+'</div>'; }).join('');
+    }
+  }
+  function fxCheckRender(){
+    var el = fxEl('fxChecklist'), pg = fxEl('fxCheckProg'); if(!el) return;
+    var items = fxCheckItems(getPickerValue('trSetupType'));
+    el.innerHTML = items.length ? items.map(function(it){ var on = !!fxForm.checkDone[it]; return '<label class="fx-ck'+(on?' on':'')+'"><input type="checkbox" data-fxck="'+escapeHtml(it)+'"'+(on?' checked':'')+'><span>'+escapeHtml(it)+'</span></label>'; }).join('')
+      : '<div class="fx-dim">No checklist items yet — add some with “Edit lists”.</div>';
+    var d = items.filter(function(i){ return fxForm.checkDone[i]; }).length;
+    if(pg) pg.innerHTML = items.length ? '<b class="'+(d===items.length?'pos':d?'':'neg')+'">'+d+'/'+items.length+'</b>' : '';
+  }
+  function fxPlanBanner(){
+    var el = fxEl('fxPlanBanner'); if(!el) return;
+    var p = fxForm.planId ? (db.plans||[]).find(function(x){ return x.id===fxForm.planId; }) : null;
+    if(!p){ el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    el.innerHTML = '🎯 From your plan: <b>'+escapeHtml(p.ticker)+'</b> '+(p.dir==='short'?'short':'long')+' · trigger '+bkPx(p.trigger)+(p.sl ? ' · stop '+bkPx(p.sl) : '')+(p.target ? ' · target '+bkPx(p.target) : '')+' <button type="button" class="fx-link" id="fxPlanUnlink">unlink</button>';
+  }
+  function fxReadForm(){
+    var o = {}, setup = getPickerValue('trSetupType'), items = fxCheckItems(setup);
+    if(items.length) o.checklist = {total:items.length, done:items.filter(function(i){ return fxForm.checkDone[i]; })};
+    o.mistakeTags = getSelectedChips('fxMistakeChips');
+    var ex = editingTradeId ? (db.trades||[]).find(function(x){ return x.id===editingTradeId; }) : null;
+    if(fxForm.planId){ var p = (db.plans||[]).find(function(x){ return x.id===fxForm.planId; }); o.planId = fxForm.planId; if(p){ if(p.sl) o.plannedSL = p.sl; if(p.target) o.plannedTarget = p.target; } }
+    else if(ex && ex.planId) o.planId = '';
+    var ed = fxD(fxEl('trEntryDT').value) || fxEl('trDate').value;
+    if(!(ex && ex.regime) && ed){ var rg = fxRegimeSnapshot(ed); if(rg) o.regime = rg; }
+    return o;
+  }
+  function fxResetForm(){
+    fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}};
+    try{ setChips('fxMistakeChips', []); }catch(e){}
+    var ri = fxEl('fxSizeRisk'); if(ri) ri.value = '';
+    var ep = fxEl('fxExitShotPreview'); if(ep) ep.innerHTML = ''; var ei = fxEl('fxExitShot'); if(ei) ei.value = '';
+    fxCheckRender(); fxSizeRender(); fxPlanBanner();
+  }
+  function fxFillForm(t){
+    fxForm = {planId:t.planId||null, checkDone:{}, shots:{}, dropShots:{}};
+    ((t.checklist && t.checklist.done) || []).forEach(function(i){ fxForm.checkDone[i] = true; });
+    try{ setChips('fxMistakeChips', t.mistakeTags||[]); }catch(e){}
+    fxCheckRender(); fxSizeRender(); fxPlanBanner();
+    var pv = fxEl('trScreenshotPreview'), xv = fxEl('fxExitShotPreview'); if(xv) xv.innerHTML = '';
+    var base = (t.partialExit && t.parentTradeId) ? t.parentTradeId : t.id;
+    if(t.shots && t.shots.entry && pv && !t.screenshot) fxShotOp('get', base+':entry').then(function(s){ if(s && editingTradeId===t.id) pv.innerHTML = '<img src="'+s+'" class="fx-prev">'; }).catch(function(){});
+    if(t.shots && t.shots.exit && xv) fxShotOp('get', base+':exit').then(function(s){ if(s && editingTradeId===t.id) xv.innerHTML = '<img src="'+s+'" class="fx-prev">'; }).catch(function(){});
+  }
+  function fxAfterSave(id, isNew){
+    var t = (db.trades||[]).find(function(x){ return x.id===id; }); if(!t) return;
+    var jobs = [];
+    ['entry','exit'].forEach(function(k){ if(fxForm.shots[k]){ jobs.push(fxShotOp('put', id+':'+k, fxForm.shots[k])); t.shots = Object.assign({}, t.shots||{}); t.shots[k] = 1; if(k==='entry') delete t.screenshot; } });
+    if(t.planId){
+      var p = (db.plans||[]).find(function(x){ return x.id===t.planId; });
+      if(p && isNew){ p.status = 'taken'; p.tradeId = id; p.takenAt = Date.now(); }
+    }
+    if(jobs.length) Promise.all(jobs).catch(function(e){ showToast('Could not store the chart image on this device: '+(e && e.message || e), 'error'); });
+  }
+  function fxInitForm(){
+    try{ setupChipGroup('fxMistakeChips'); }catch(e){}
+    ['trEntryPrice','trSLPrice','trQty','trDate','trEntryDT'].forEach(function(id){ var el = fxEl(id); if(el) el.addEventListener('input', function(){ fxSizeRender(); }); });
+    var dirEl = fxEl('trDirection'); if(dirEl) dirEl.addEventListener('click', function(){ setTimeout(fxSizeRender, 0); });
+    var stEl = fxEl('trSetupType'); if(stEl) stEl.addEventListener('click', function(){ setTimeout(fxCheckRender, 0); });
+    var sz = fxEl('fxSize');
+    if(sz){
+      sz.addEventListener('input', function(e){ if(e.target.id==='fxSizeRisk') fxSizeRender(); });
+      sz.addEventListener('click', function(e){ var b = e.target.closest('#fxUseQty'); if(!b) return; var q = fxEl('trQty'); q.value = b.getAttribute('data-q'); q.dispatchEvent(new Event('input', {bubbles:true})); });
+    }
+    var cl = fxEl('fxChecklist'); if(cl) cl.addEventListener('change', function(e){ var i = e.target.closest('[data-fxck]'); if(!i) return; fxForm.checkDone[i.getAttribute('data-fxck')] = i.checked; i.closest('.fx-ck').classList.toggle('on', i.checked); fxCheckRender(); });
+    var xs = fxEl('fxExitShot'); if(xs) xs.addEventListener('change', function(e){ var f = e.target.files[0]; if(!f) return; fxCompress(f).then(function(d){ fxForm.shots.exit = d; fxEl('fxExitShotPreview').innerHTML = '<img src="'+d+'" class="fx-prev">'; }).catch(function(err){ showToast(err.message, 'error'); }); });
+    document.addEventListener('click', function(e){
+      if(e.target.closest('#fxPlanUnlink')){ fxForm.planId = null; fxPlanBanner(); }
+      if(e.target.closest('#fxCheckEdit') || e.target.closest('#fxClOpen')){ e.preventDefault(); fxClEditor(); }
+    });
+  }
+
+  // ---------- checklist editor (modal) ----------
+  function fxClEditor(){
+    var bd = fxEl('fxClModal'); if(!bd) return;
+    var L = JSON.parse(JSON.stringify(fxClLists())), sel = fxEl('fxClSetup'), ta = fxEl('fxClText');
+    var cur = getPickerValue('trSetupType') || '*';
+    sel.innerHTML = '<option value="*">Every trade</option>'+FX_SETUPS.map(function(s){ return '<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>'; }).join('');
+    sel.value = cur; ta.value = (L[cur]||[]).join('\n');
+    sel.onchange = function(){ L[sel.dataset.prev||'*'] = ta.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); sel.dataset.prev = sel.value; ta.value = (L[sel.value]||[]).join('\n'); };
+    sel.dataset.prev = sel.value;
+    fxEl('fxClSave').onclick = function(){ L[sel.value] = ta.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); appSettings.fxChecklists = L; saveAppSettings(); bd.classList.remove('open'); fxCheckRender(); showToast('Checklists saved.', 'success'); };
+    fxEl('fxClReset').onclick = function(){ L = JSON.parse(JSON.stringify(FX_CL_DEF)); ta.value = (L[sel.value]||[]).join('\n'); };
+    bd.classList.add('open');
+  }
+
+  // ---------- price-path enrichment: MAE/MFE, after-exit moves, RS vs Nifty ----------
+  var FX_EN_LS = 'tv_fx_enrich_v1', FX_NF_LS = 'tv_fx_nifty_v1';
+  var fxEn = null, fxEnBusy = false, fxEnProg = {done:0, total:0, err:'', at:0}, fxEnErr = {}, fxEnLastKick = 0;
+  function fxEnDisk(){ if(fxEn) return fxEn; try{ fxEn = JSON.parse(localStorage.getItem(FX_EN_LS)||'{}') || {}; }catch(e){ fxEn = {}; } return fxEn; }
+  function fxEnSave(){ try{ localStorage.setItem(FX_EN_LS, JSON.stringify(fxEnDisk())); }catch(e){} }
+  function fxSig(t){ return [t.ticker, fxEntryDate(t), fxExitDate(t), t.entryPrice, t.exitPrice, t.slPrice, t.direction||'long'].join('|'); }
+  function fxEnGet(t){ var e = fxEnDisk()[t.id]; return (e && e.sig===fxSig(t)) ? e : null; }
+  function fxEnEligible(t){ return t.exitDT && t.ticker && /^\d{4}-\d{2}-\d{2}$/.test(fxEntryDate(t)) && /^\d{4}-\d{2}-\d{2}$/.test(fxExitDate(t)) && fxNum(t.entryPrice)>0 && fxNum(t.exitPrice)>0; }
+  function fxEnNeeds(t){ if(!fxEnEligible(t)) return false; var e = fxEnGet(t); return !e || (!e.final && Date.now()-e.at > 12*3600e3); }
+  function fxIdxOnOrBefore(arr, d){ var lo = 0, hi = arr.length-1, ans = -1; while(lo<=hi){ var m = (lo+hi)>>1; if(arr[m].date<=d){ ans = m; lo = m+1; } else hi = m-1; } return ans; }
+  function fxNiftyClose(nb, d){ var i = fxIdxOnOrBefore(nb, d); return i<0 ? null : nb[i].c; }
+  function fxComputeTrade(t, bars, nb){
+    var ed = fxEntryDate(t), xd = fxExitDate(t), ep = fxNum(t.entryPrice), xp = fxNum(t.exitPrice), sl = fxNum(t.slPrice), lg = t.direction!=='short';
+    var o = {sig:fxSig(t), at:Date.now()};
+    var i1 = fxIdxOnOrBefore(bars, xd), i0 = i1; while(i0>0 && bars[i0-1].date>=ed) i0--;
+    if(i1<0 || bars[i1].date<ed){ o.err = 'no candles in the holding window'; o.final = true; return o; }
+    var hi = -Infinity, lo = Infinity; for(var i=i0;i<=i1;i++){ hi = Math.max(hi, bars[i].h); lo = Math.min(lo, bars[i].l); }
+    var mfe = Math.max(0, lg ? hi-ep : ep-lo), mae = Math.max(0, lg ? ep-lo : hi-ep), risk = (sl!==null && sl>0) ? Math.abs(ep-sl) : null; if(!risk) risk = null;
+    var move = lg ? xp-ep : ep-xp;
+    o.intra = ed===xd; o.mfeP = mfe/ep*100; o.maeP = mae/ep*100; o.resP = move/ep*100;
+    if(risk){ o.mfeR = mfe/risk; o.maeR = mae/risk; o.resR = move/risk; }
+    o.cap = mfe>0 ? Math.max(-200, Math.min(100, move/mfe*100)) : null;
+    [5,10,20].forEach(function(n){ if(i1+n < bars.length){ var pct = (bars[i1+n].c-xp)/xp*100; o['p'+n] = lg ? pct : -pct; } });
+    o.final = i1+20 < bars.length;
+    var ib = i0-1;
+    if(ib>=63){ var sr = bars[ib].c/bars[ib-63].c-1; o.sr = sr*100; if(nb){ var a = fxNiftyClose(nb, bars[ib].date), b = fxNiftyClose(nb, bars[ib-63].date); if(a && b && Math.abs(Date.parse(bars[ib-63].date)-Date.parse(nb[fxIdxOnOrBefore(nb, bars[ib-63].date)].date)) < 7*864e5) o.rs = (sr-(a/b-1))*100; } }
+    return o;
+  }
+  async function fxFetchBars(key, from, to){
+    var out = [], seen = {}, s = from;
+    while(s<=to){
+      var e = fxAddDays(s, 380); if(e>to) e = to;
+      var r = await bkGet('/candles', {symbol:key, interval:'day', from:s, to:e, broker:bkCfg().pref}, 45000, {prio:2});
+      msToBars(r.candles).forEach(function(b){ if(!seen[b.date]){ seen[b.date] = 1; out.push(b); } });
+      s = fxAddDays(e, 1);
+      if(s<=to) await fxSleep(250);
+    }
+    return out.sort(function(a,b){ return a.date<b.date ? -1 : 1; });
+  }
+  async function fxNiftyFor(from){
+    var nb = fxNiftyBars();
+    if(nb && nb[0].date<=from) return nb;
+    try{ var c = JSON.parse(localStorage.getItem(FX_NF_LS)||'null'); if(c && c.from<=from && Date.now()-c.at < 24*3600e3) return c.bars.map(function(x){ return {date:x[0], c:x[1]}; }); }catch(e){}
+    var bars = null;
+    for(var i=0;i<MS_SYMS.length && !bars;i++){ try{ bars = await fxFetchBars(MS_SYMS[i], from, todayKey()); if(!bars.length) bars = null; }catch(e){ if(bkIsRateLimit(e)) throw e; } }
+    if(bars){ try{ localStorage.setItem(FX_NF_LS, JSON.stringify({at:Date.now(), from:from, bars:bars.map(function(b){ return [b.date, b.c]; })})); }catch(e){} return bars; }
+    return nb;
+  }
+  async function fxEnRun(force){
+    if(fxEnBusy || !bkReady()) return;
+    if(!force && Date.now()-fxEnLastKick < 60e3) return;
+    fxEnLastKick = Date.now();
+    var by = {};
+    (db.trades||[]).forEach(function(t){ if(!fxEnNeeds(t)) return; var k = bkSymbolKey(t.ticker); if(!k){ fxEnErr[t.ticker] = 'no symbol'; return; } (by[t.ticker] = by[t.ticker] || {key:k, list:[]}).list.push(t); });
+    var tks = Object.keys(by); if(!tks.length) return;
+    fxEnBusy = true; fxEnProg = {done:0, total:tks.length, err:'', at:Date.now()};
+    var minFrom = null; tks.forEach(function(tk){ by[tk].list.forEach(function(t){ var f = fxAddDays(fxEntryDate(t), -110); if(!minFrom || f<minFrom) minFrom = f; }); });
+    var nb = null; try{ nb = await fxNiftyFor(minFrom); }catch(e){ if(bkIsRateLimit(e)){ bkStartCooldown(); } }
+    try{
+      for(var i=0;i<tks.length;i++){
+        if(Date.now() < bkCooldownUntil){ fxEnProg.err = 'Rate limited — resumes automatically'; break; }
+        var g = by[tks[i]], from = null, to = null;
+        g.list.forEach(function(t){ var f = fxAddDays(fxEntryDate(t), -110), x = fxAddDays(fxExitDate(t), 40); if(!from || f<from) from = f; if(!to || x>to) to = x; });
+        if(to>todayKey()) to = todayKey();
+        try{
+          var bars = await fxFetchBars(g.key, from, to);
+          if(!bars.length) throw new Error('no price history');
+          var E = fxEnDisk(); g.list.forEach(function(t){ E[t.id] = fxComputeTrade(t, bars, nb); }); fxEnSave(); delete fxEnErr[tks[i]];
+        }catch(e){
+          if(bkIsRateLimit(e)){ bkStartCooldown(); fxEnProg.err = 'Rate limited — resumes automatically'; break; }
+          fxEnErr[tks[i]] = e.message || 'failed';
+          var E2 = fxEnDisk(); g.list.forEach(function(t){ E2[t.id] = {sig:fxSig(t), at:Date.now(), err:fxEnErr[tks[i]], final:false}; }); fxEnSave();
+        }
+        fxEnProg.done = i+1;
+        fxEnRepaint();
+        await fxSleep(300);
+      }
+    } finally { fxEnBusy = false; fxEnRepaint(true); }
+  }
+  var fxEnRpT = 0;
+  function fxEnRepaint(now){
+    var pn = fxEl('tpanel-pnl'); if(!pn || !pn.classList.contains('active')) return;
+    if(!now && Date.now()-fxEnRpT < 1500) return; fxEnRpT = Date.now();
+    try{ renderPnlPanel(); }catch(e){}
+  }
+  function fxEnStatus(){
+    if(!bkReady()) return 'Connect the data provider in Settings to analyse price paths.';
+    if(fxEnBusy) return 'Analysing price paths… '+fxEnProg.done+'/'+fxEnProg.total+' stocks';
+    if(fxEnProg.err) return fxEnProg.err;
+    return '';
+  }
+
+  // ---------- plans (watchlist) + price alerts ----------
+  var fxPLtp = {}, fxPLast = 0, fxPEditId = null, fxPBusy = false;
+  function fxPlans(){ db.plans = db.plans || []; return db.plans; }
+  function fxPlanLtp(p){ var k = bkSymbolKey(p.ticker), q = k ? (fxPLtp[k] || null) : null, lq = k ? liveQuotes[k] : null; if(lq && lq.ltp>0 && (!q || (lq.ts||0) > q.at)) return {ltp:+lq.ltp, chg:+lq.dayChangePct}; return q; }
+  function fxPlanActive(p){ return p.status==='watching' || p.status==='triggered'; }
+  function fxPlanSize(trig, sl, dir){
+    var cap = fxNum(appSettings.accountCapital), rp = fxNum(appSettings.maxRiskPct) || 1; if(!cap || !(trig>0) || !(sl>0)) return null;
+    var per = dir==='short' ? sl-trig : trig-sl; if(!(per>0)) return null;
+    var q = Math.floor(cap*rp/100/per), ma = fxNum(appSettings.maxAllocationPct); if(ma>0 && q*trig > cap*ma/100) q = Math.floor(cap*ma/100/trig);
+    return q;
+  }
+  function fxNotify(title, body){
+    showToast(title+' — '+body, 'success');
+    if(appSettings.fxAlerts && 'Notification' in window && Notification.permission==='granted'){ try{ new Notification(title, {body:body, tag:'tv-'+title}); }catch(e){} }
+    try{ var A = window.AudioContext || window.webkitAudioContext; if(A && appSettings.fxAlerts){ var ac = new A(), o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = 0.06; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.18); } }catch(e){}
+  }
+  function fxPlanCheck(){
+    var changed = false;
+    fxPlans().forEach(function(p){
+      if(!fxPlanActive(p)) return; var q = fxPlanLtp(p); if(!q || !(q.ltp>0)) return;
+      var lg = p.dir!=='short', l = q.ltp; p.alerted = p.alerted || {};
+      if(p.status==='watching' && (lg ? l>=p.trigger : l<=p.trigger)){ p.status = 'triggered'; p.triggeredAt = Date.now(); p.triggeredPx = l; changed = true; fxNotify(p.ticker+' hit your trigger', bkPx(p.trigger)+' → now '+bkPx(l)+(p.sl ? ' · stop '+bkPx(p.sl) : '')); }
+      if(p.sl && !p.alerted.sl && (lg ? l<=p.sl : l>=p.sl)){ p.alerted.sl = Date.now(); changed = true; fxNotify(p.ticker+' crossed your planned stop', 'now '+bkPx(l)+' vs stop '+bkPx(p.sl)+(p.status==='triggered' ? '' : ' — setup may be invalid')); }
+      if(p.target && !p.alerted.tgt && p.status==='triggered' && (lg ? l>=p.target : l<=p.target)){ p.alerted.tgt = Date.now(); changed = true; fxNotify(p.ticker+' reached your target', bkPx(p.target)); }
+    });
+    if(changed) saveDB();
+    return changed;
+  }
+  async function fxPlanTick(force){
+    var act = fxPlans().filter(fxPlanActive); if(!act.length || !bkReady() || fxPBusy) return;
+    var pn = fxEl('tpanel-plan'), vis = pn && pn.classList.contains('active') && document.visibilityState==='visible', open = bkMarketOpen();
+    var gap = open ? (vis ? 15e3 : 30e3) : 30*60e3;
+    if(!force && Date.now()-fxPLast < gap) return;
+    if(Date.now() < bkCooldownUntil) return;
+    var keys = Array.from(new Set(act.map(function(p){ return bkSymbolKey(p.ticker); }).filter(Boolean))); if(!keys.length) return;
+    fxPBusy = true; fxPLast = Date.now();
+    try{
+      var r = await bkQuotes(keys, {prio: vis ? 0 : 1});
+      Object.keys(r.quotes||{}).forEach(function(k){ var q = r.quotes[k]; if(q && parseFloat(q.ltp)>0) fxPLtp[k] = {ltp:parseFloat(q.ltp), chg:parseFloat(q.dayChangePct), at:Date.now()}; });
+      if(open) fxPlanCheck();
+    }catch(e){ if(bkIsRateLimit(e)) bkStartCooldown(); }
+    finally { fxPBusy = false; if(vis) fxRenderPlanList(); }
+  }
+  function fxPlanFormRead(){
+    return {ticker:(fxEl('fxPTicker').value||'').trim().toUpperCase(), dir:getPickerValue('fxPDir')||'long', trigger:fxNum(fxEl('fxPTrig').value), sl:fxNum(fxEl('fxPSl').value), target:fxNum(fxEl('fxPTgt').value), setup:fxEl('fxPSetup').value, note:fxEl('fxPNote').value.trim()};
+  }
+  function fxPlanCalc(){
+    var el = fxEl('fxPCalc'); if(!el) return; var f = fxPlanFormRead(), bits = [];
+    if(f.trigger>0 && f.sl>0){
+      var per = f.dir==='short' ? f.sl-f.trigger : f.trigger-f.sl;
+      if(per<=0) bits.push('<span class="neg">Stop is on the wrong side of the trigger for a '+f.dir+'.</span>');
+      else {
+        bits.push('Risk '+bkPx(per)+'/share ('+(per/f.trigger*100).toFixed(1)+'%)');
+        if(f.target>0){ var rw = f.dir==='short' ? f.trigger-f.target : f.target-f.trigger; if(rw>0) bits.push('Reward:risk <b>'+(rw/per).toFixed(1)+'R</b>'); }
+        var q = fxPlanSize(f.trigger, f.sl, f.dir); if(q!==null) bits.push('Size <b>'+q.toLocaleString('en-IN')+'</b> shares ('+fmtMoney(q*f.trigger)+')');
+      }
+    }
+    el.innerHTML = bits.join(' · ');
+  }
+  function fxPlanFormFill(p){
+    fxEl('fxPTicker').value = p ? p.ticker : ''; setPickerValue('fxPDir', p ? p.dir : 'long');
+    fxEl('fxPTrig').value = p && p.trigger ? p.trigger : ''; fxEl('fxPSl').value = p && p.sl ? p.sl : ''; fxEl('fxPTgt').value = p && p.target ? p.target : '';
+    fxEl('fxPSetup').value = p ? (p.setup||'') : ''; fxEl('fxPNote').value = p ? (p.note||'') : '';
+    fxEl('fxPAdd').textContent = p ? 'Update plan' : 'Add to watchlist'; fxEl('fxPCancelEdit').style.display = p ? '' : 'none';
+    fxPlanCalc();
+  }
+  function fxPlanSave(){
+    var f = fxPlanFormRead();
+    if(!f.ticker){ showToast('Enter a ticker.', 'error'); return; }
+    if(!(f.trigger>0)){ showToast('Enter a trigger price.', 'error'); return; }
+    if(f.sl>0 && (f.dir==='short' ? f.sl<=f.trigger : f.sl>=f.trigger)){ showToast('The stop must be below the trigger for a long (above for a short).', 'error'); return; }
+    if(fxPEditId){ var p = fxPlans().find(function(x){ return x.id===fxPEditId; }); if(p){ Object.assign(p, f); if(p.status==='triggered' && (p.dir==='short' ? (p.triggeredPx||0) > p.trigger : (p.triggeredPx||0) < p.trigger)){ p.status = 'watching'; delete p.triggeredAt; } } }
+    else fxPlans().unshift(Object.assign({id:'plan_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), status:'watching', createdAt:Date.now(), alerted:{}}, f));
+    fxPEditId = null; saveDB(); fxPlanFormFill(null); fxRenderPlan(); fxPlanTick(true);
+    if(!bkSymbolKey(f.ticker)) showToast('Saved. Map "'+f.ticker+'" to an NSE symbol (P&L tab) so prices and alerts work.', 'error');
+  }
+  function fxTakePlan(id){
+    var p = fxPlans().find(function(x){ return x.id===id; }); if(!p) return;
+    var q = fxPlanLtp(p), price = (q && q.ltp>0 && bkMarketOpen()) ? q.ltp : p.trigger;
+    switchToView('trades'); resetTradeForm(); activateTradePanel('entry');
+    fxEl('trTicker').value = p.ticker; fxEl('trDate').value = todayKey(); fxEl('trEntryDT').value = fxNowLocal();
+    setPickerValue('trDirection', p.dir==='short' ? 'short' : 'long');
+    fxEl('trEntryPrice').value = price; if(p.sl) fxEl('trSLPrice').value = p.sl; fxEl('trPlannedEntry').value = p.trigger;
+    if(p.setup) setPickerValue('trSetupType', p.setup); if(p.note && !fxEl('trThesisWhy').value) fxEl('trThesisWhy').value = p.note;
+    fxForm.planId = p.id; fxPlanBanner(); fxCheckRender();
+    var qs = fxPlanSize(price, p.sl, p.dir); if(qs) fxEl('trQty').value = qs;
+    try{ autoCalcTradeFields(); }catch(e){} fxSizeRender();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function fxRenderPlanList(){
+    var el = fxEl('fxPList'), st = fxEl('fxPStatus'); if(!el) return;
+    var act = fxPlans().filter(fxPlanActive), open = bkMarketOpen();
+    if(st) st.textContent = !bkReady() ? 'connect the data provider for live prices' : (open ? 'live · checks every 15–30s'+(appSettings.fxAlerts ? ' · alerts on' : '') : 'market closed · last prices');
+    if(!act.length){ el.innerHTML = '<div class="td-empty-note" style="text-align:left;">No active plans. Add a stock above with its trigger, stop and target — you\'ll get an alert when price reaches the trigger.</div>'; return; }
+    act.sort(function(a,b){ if(a.status!==b.status) return a.status==='triggered' ? -1 : 1; var qa = fxPlanLtp(a), qb = fxPlanLtp(b); var da = qa ? Math.abs(qa.ltp/a.trigger-1) : 9, dbb = qb ? Math.abs(qb.ltp/b.trigger-1) : 9; return da-dbb; });
+    var rows = act.map(function(p){
+      var q = fxPlanLtp(p), lg = p.dir!=='short', dist = q ? (p.trigger/q.ltp-1)*100*(lg?1:-1) : null;
+      var per = p.sl ? (lg ? p.trigger-p.sl : p.sl-p.trigger) : null, rr = (per>0 && p.target) ? ((lg ? p.target-p.trigger : p.trigger-p.target)/per) : null, sz = fxPlanSize(p.trigger, p.sl, p.dir);
+      var pill = p.status==='triggered' ? '<span class="fx-pill on">Triggered'+(p.triggeredAt ? ' '+new Date(p.triggeredAt).toLocaleTimeString('en-IN',{hour:'2-digit', minute:'2-digit'}) : '')+'</span>' : (p.alerted && p.alerted.sl ? '<span class="fx-pill bad">Below stop</span>' : '<span class="fx-pill">Watching</span>');
+      var near = dist!==null && dist<=1 && dist>=0 && p.status==='watching';
+      return '<tr class="'+(p.status==='triggered'?'trig':near?'near':'')+'"><td><b data-chart-ticker="'+escapeHtml(p.ticker)+'" class="fx-tk">'+escapeHtml(p.ticker)+'</b>'+(lg?'':' <span class="pf-tag">SHORT</span>')+'<div class="fx-dim">'+escapeHtml(p.setup||'')+'</div></td>'+
+        '<td>'+pill+'</td><td class="num">'+(q ? bkPx(q.ltp) : '—')+(q && !isNaN(q.chg) ? '<div class="fx-dim '+(q.chg>=0?'pos':'neg')+'">'+fxPct(q.chg,2)+'</div>' : '')+'</td>'+
+        '<td class="num">'+bkPx(p.trigger)+'<div class="fx-dim">'+(dist===null ? '' : p.status==='triggered' ? 'crossed' : (dist<=0 ? 'at/through' : fxPct(dist,1)+' away'))+'</div></td>'+
+        '<td class="num">'+(p.sl ? bkPx(p.sl) : '—')+'</td><td class="num">'+(p.target ? bkPx(p.target) : '—')+'</td><td class="num">'+(rr!==null ? rr.toFixed(1)+'R' : '—')+'</td><td class="num">'+(sz!==null ? sz.toLocaleString('en-IN') : '—')+'</td>'+
+        '<td class="fx-acts"><button class="fx-mini pri" data-fxtake="'+p.id+'">Take trade</button><button class="fx-mini" data-fxedit="'+p.id+'">Edit</button><button class="fx-mini" data-fxdrop="'+p.id+'" title="Cancel plan">✕</button></td></tr>'+
+        (p.note ? '<tr class="fx-note"><td colspan="9">'+escapeHtml(p.note)+'</td></tr>' : '');
+    }).join('');
+    el.innerHTML = '<div class="fx-tablewrap"><table class="fx-table"><tr><th>Stock</th><th>Status</th><th class="num">LTP</th><th class="num">Trigger</th><th class="num">Stop</th><th class="num">Target</th><th class="num">R:R</th><th class="num">Size</th><th></th></tr>'+rows+'</table></div>';
+  }
+  function fxRenderPlanStats(){
+    var el = fxEl('fxPStats'), hs = fxEl('fxPHist'); if(!el) return;
+    var P = fxPlans(), T = db.trades||[];
+    var trig = P.filter(function(p){ return p.triggeredAt || p.status==='taken'; }).length, taken = P.filter(function(p){ return p.status==='taken'; }).length, canc = P.filter(function(p){ return p.status==='cancelled'; }).length;
+    var closed = T.filter(function(t){ return t.exitDT && fxNum(t.pnl)!==null; });
+    var isPl = function(t){ return !!t.planId || fxNum(t.plannedEntry)!==null; };
+    var grp = function(a){ var n = a.length, w = a.filter(function(t){ return fxNum(t.pnl)>0; }).length, s = a.reduce(function(x,t){ return x+fxNum(t.pnl); }, 0); return {n:n, win:n ? w/n*100 : null, exp:n ? s/n : null, net:s}; };
+    var gp = grp(closed.filter(isPl)), gu = grp(closed.filter(function(t){ return !isPl(t); }));
+    var slip = T.filter(function(t){ return fxNum(t.plannedEntry)>0 && fxNum(t.entryPrice)>0; }).map(function(t){ var pe = fxNum(t.plannedEntry), ae = fxNum(t.entryPrice); return (ae-pe)/pe*100*(t.direction==='short'?-1:1); });
+    var avgSlip = slip.length ? slip.reduce(function(a,b){ return a+b; },0)/slip.length : null, chased = slip.filter(function(x){ return x>0.5; }).length;
+    var withSl = closed.filter(function(t){ return t.plannedSL>0 && fxNum(t.exitPrice)>0; }), past = withSl.filter(function(t){ var x = fxNum(t.exitPrice), s = t.plannedSL; return t.direction==='short' ? x > s*1.01 : x < s*0.99; }).length;
+    var tile = function(l, v, s, cls){ return '<div class="pl-stat"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+(s||'&nbsp;')+'</small></div>'; };
+    el.innerHTML = '<div class="pl-stats fx-4">'+
+      tile('Plans', P.length, trig+' trig · '+taken+' taken · '+canc+' cxl')+
+      tile('Take rate', trig ? Math.round(taken/trig*100)+'%' : '—', 'triggered → traded')+
+      tile('Entry vs plan', avgSlip===null ? '—' : fxPct(avgSlip,2), slip.length ? chased+'/'+slip.length+' chased >0.5%' : 'no planned entries', avgSlip===null ? '' : avgSlip>0.3 ? 'neg' : 'pos')+
+      tile('Stop overruns', withSl.length ? past+'/'+withSl.length : '—', 'exits >1% past stop', past ? 'neg' : '')+
+      '</div><table class="fx-cmp"><tr><th></th><th>Trades</th><th>Win</th><th>Avg / trade</th><th>Net</th></tr>'+
+      [['Planned', gp], ['Unplanned', gu]].map(function(r){ var g = r[1]; return '<tr><td>'+r[0]+'</td><td>'+g.n+'</td><td>'+(g.win===null?'—':Math.round(g.win)+'%')+'</td><td class="'+(g.exp>=0?'pos':'neg')+'">'+(g.exp===null?'—':plMoney(g.exp))+'</td><td class="'+(g.net>=0?'pos':'neg')+'">'+(g.n?plMoney(g.net):'—')+'</td></tr>'; }).join('')+'</table>'+
+      '<div class="fx-dim" style="margin-top:8px;">“Planned” = taken from a plan or with a planned entry price recorded.</div>';
+    if(hs){
+      var H = P.filter(function(p){ return !fxPlanActive(p); }).slice(0, 30);
+      hs.innerHTML = H.length ? '<div class="fx-tablewrap"><table class="fx-table"><tr><th>Stock</th><th>Status</th><th class="num">Trigger</th><th>Created</th><th>Result</th><th></th></tr>'+H.map(function(p){
+        var t = p.tradeId ? T.find(function(x){ return x.id===p.tradeId; }) : null, res = t ? (t.exitDT && fxNum(t.pnl)!==null ? '<span class="'+(fxNum(t.pnl)>=0?'pos':'neg')+'">'+plMoney(fxNum(t.pnl))+'</span>' : 'open') : '—';
+        return '<tr><td><b>'+escapeHtml(p.ticker)+'</b></td><td><span class="fx-pill '+(p.status==='taken'?'on':'')+'">'+escapeHtml(p.status)+'</span></td><td class="num">'+bkPx(p.trigger)+'</td><td>'+fxDateLbl(todayKey(new Date(p.createdAt)), true)+'</td><td>'+res+'</td><td><button class="fx-mini" data-fxrestore="'+p.id+'">'+(p.status==='taken'?'Re-use':'Restore')+'</button><button class="fx-mini" data-fxdel="'+p.id+'" title="Delete">🗑</button></td></tr>'; }).join('')+'</table></div>'
+        : '<div class="td-empty-note" style="text-align:left;">Taken and cancelled plans show up here.</div>';
+    }
+  }
+  function fxRenderAlertCtl(){
+    var el = fxEl('fxAlertCtl'); if(!el) return;
+    var perm = ('Notification' in window) ? Notification.permission : 'unsupported', on = !!appSettings.fxAlerts;
+    el.innerHTML = '<button class="fx-mini '+(on?'pri':'')+'" id="fxAlertToggle">'+(on ? '🔔 Alerts on' : '🔕 Alerts off')+'</button>'+(on && perm!=='granted' ? '<span class="fx-dim">'+(perm==='denied' ? 'browser notifications blocked — in-app only' : 'in-app only')+'</span>' : '');
+  }
+  function fxRenderPlan(){ if(!fxEl('fxPList')) return; fxRenderAlertCtl(); fxRenderPlanList(); fxRenderPlanStats(); }
+  function fxInitPlan(){
+    if(!fxEl('fxPList')) return;
+    try{ setupPicker('fxPDir'); }catch(e){}
+    var se = fxEl('fxPSetup'); se.innerHTML = '<option value="">—</option>'+FX_SETUPS.map(function(s){ return '<option>'+escapeHtml(s)+'</option>'; }).join('');
+    ['fxPTicker','fxPTrig','fxPSl','fxPTgt'].forEach(function(id){ fxEl(id).addEventListener('input', fxPlanCalc); });
+    fxEl('fxPDir').addEventListener('click', function(){ setTimeout(fxPlanCalc, 0); });
+    fxEl('fxPAdd').addEventListener('click', fxPlanSave);
+    fxEl('fxPCancelEdit').addEventListener('click', function(){ fxPEditId = null; fxPlanFormFill(null); });
+    fxEl('tpanel-plan').addEventListener('click', function(e){
+      var b;
+      if((b = e.target.closest('[data-fxtake]'))){ fxTakePlan(b.getAttribute('data-fxtake')); return; }
+      if((b = e.target.closest('[data-fxedit]'))){ fxPEditId = b.getAttribute('data-fxedit'); fxPlanFormFill(fxPlans().find(function(x){ return x.id===fxPEditId; })); fxEl('fxPTicker').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+      if((b = e.target.closest('[data-fxdrop]'))){ var p = fxPlans().find(function(x){ return x.id===b.getAttribute('data-fxdrop'); }); if(p){ p.status = 'cancelled'; p.closedAt = Date.now(); saveDB(); fxRenderPlan(); } return; }
+      if((b = e.target.closest('[data-fxrestore]'))){ var p2 = fxPlans().find(function(x){ return x.id===b.getAttribute('data-fxrestore'); }); if(p2){ if(p2.status==='taken'){ var c = Object.assign({}, p2, {id:'plan_'+Date.now().toString(36), status:'watching', createdAt:Date.now(), alerted:{}}); delete c.tradeId; delete c.triggeredAt; delete c.takenAt; fxPlans().unshift(c); } else { p2.status = 'watching'; p2.alerted = {}; delete p2.triggeredAt; } saveDB(); fxRenderPlan(); fxPlanTick(true); } return; }
+      if((b = e.target.closest('[data-fxdel]'))){ db.plans = fxPlans().filter(function(x){ return x.id!==b.getAttribute('data-fxdel'); }); saveDB(); fxRenderPlan(); return; }
+      if(e.target.closest('#fxAlertToggle')){
+        appSettings.fxAlerts = !appSettings.fxAlerts; saveAppSettings();
+        if(appSettings.fxAlerts && 'Notification' in window && Notification.permission==='default'){ try{ Notification.requestPermission().then(fxRenderAlertCtl); }catch(x){} }
+        fxRenderAlertCtl(); fxRenderPlanList(); return;
+      }
+    });
+    setInterval(function(){ fxPlanTick(false).catch(function(){}); }, 5000);
+  }
+
+  function fxDetailRow(t){
+    var bits = [], rg = t.regime || (t.exitDT || t.entryDT ? fxRegimeAt(fxEntryDate(t)) : null);
+    if(t.checklist && t.checklist.total) bits.push('Checklist '+(t.checklist.done||[]).length+'/'+t.checklist.total);
+    if((t.mistakeTags||[]).length) bits.push('Mistakes: '+escapeHtml(t.mistakeTags.join(', ')));
+    if(t.planId) bits.push('From a plan'+(t.plannedSL ? ' (stop '+bkPx(t.plannedSL)+(t.plannedTarget ? ', target '+bkPx(t.plannedTarget) : '')+')' : ''));
+    if(rg) bits.push('At entry: '+escapeHtml(rg.regime || rg.ms || '')+(rg.br!==undefined && rg.br!==null ? ' · breadth '+rg.br+'%' : ''));
+    var e = (t.exitDT && typeof fxEnGet==='function') ? fxEnGet(t) : null;
+    if(e && e.mfeP!==undefined) bits.push('MFE '+(e.mfeR!==undefined ? e.mfeR.toFixed(2)+'R' : e.mfeP.toFixed(1)+'%')+' · MAE '+(e.maeR!==undefined ? e.maeR.toFixed(2)+'R' : e.maeP.toFixed(1)+'%')+(e.rs!==undefined ? ' · RS vs Nifty '+fxPct(e.rs) : ''));
+    return bits.length ? '<div class="trade-detail-row"><span class="lbl">Process</span>'+bits.join(' · ')+'</div>' : '';
+  }
+
+  // ---------- P&L tab: extra attribution dimensions ----------
+  var FX_GRADES = ['A','B','C','D','F','Not graded'];
+  function fxExtraDims(T){
+    var reg = function(t){ return t.src ? fxTradeRegime(t.src) : null; }, en = function(t){ return t.src ? fxEnGet(t.src) : null; };
+    return [
+      {id:'regime', t:'Market regime (Nifty)', g:plGroups(T, function(t){ var r = reg(t); return (r && r.ms) || 'Unknown'; }, ['Uptrend','Range','Downtrend','Unknown']), fixed:true},
+      {id:'breadth', t:'Breadth at entry', g:plGroups(T, function(t){ var r = reg(t); return fxBreadthBucket(r ? r.br : null); }, ['Strong (≥60%)','Mixed (40–60%)','Weak (<40%)','Unknown']), fixed:true},
+      {id:'rs', t:'RS vs Nifty · 3M before', g:plGroups(T, function(t){ var e = en(t); if(!e || e.rs===undefined || e.rs===null) return 'Unknown'; return e.rs>10 ? 'Leader (>+10%)' : e.rs< -10 ? 'Laggard (<−10%)' : 'Inline (±10%)'; }, ['Leader (>+10%)','Inline (±10%)','Laggard (<−10%)','Unknown']), fixed:true},
+      {id:'check', t:'Pre-trade checklist', g:plGroups(T, function(t){ return t.src ? fxChecklistStatus(t.src) : 'Not used'; }, ['Complete','Partial','Not used']), fixed:true},
+      {id:'plan', t:'Planned?', g:plGroups(T, function(t){ var s = t.src||{}; return (s.planId || fxNum(s.plannedEntry)!==null) ? 'From a plan' : 'Unplanned'; }, ['From a plan','Unplanned']), fixed:true},
+      {id:'grade', t:'Process grade', g:plGroups(T, function(t){ var g = t.src && t.src.grade; return g || 'Not graded'; }, FX_GRADES), fixed:true}
+    ];
+  }
+
+  // ---------- P&L tab: MAE / MFE ----------
+  function fxRenderMae(c){
+    var el = fxEl('fxMae'), sub = fxEl('fxMaeSub'); if(!el) return;
+    var T = c.R.trades||[], rows = T.map(function(t){ return {t:t, e:t.src ? fxEnGet(t.src) : null}; }).filter(function(x){ return x.e && !x.e.err && x.e.mfeP!==undefined; });
+    var st = fxEnStatus(); if(sub) sub.textContent = st || (rows.length ? rows.length+' of '+T.length+' trades · daily candles' : '');
+    if(!T.length){ el.innerHTML = '<div class="td-empty-note">No closed trades in this period.</div>'; return; }
+    if(rows.length<3){ el.innerHTML = '<div class="td-empty-note">'+(st || 'Needs price history for at least 3 closed trades.')+'</div>'; return; }
+    var useR = rows.filter(function(x){ return x.e.mfeR!==undefined; }).length >= rows.length*0.6;
+    var R = useR ? rows.filter(function(x){ return x.e.mfeR!==undefined; }) : rows;
+    var k = useR ? ['mfeR','maeR','resR'] : ['mfeP','maeP','resP'], fmt = useR ? function(v){ return v.toFixed(2)+'R'; } : function(v){ return v.toFixed(1)+'%'; };
+    var avg = function(a){ return a.length ? a.reduce(function(x,y){ return x+y; },0)/a.length : null; };
+    var W = R.filter(function(x){ return x.t.pnl>0; }), L = R.filter(function(x){ return x.t.pnl<0; });
+    var capW = avg(W.map(function(x){ return x.e.cap; }).filter(function(v){ return v!==null && v!==undefined; }));
+    var lWasUp = useR ? L.filter(function(x){ return x.e.mfeR>=1; }).length : L.filter(function(x){ return x.e.mfeP>=3; }).length;
+    var wNear = useR ? W.filter(function(x){ return x.e.maeR>=0.8; }).length : 0;
+    var tile = function(l, v, s, cls){ return '<div class="pl-stat"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+(s||'&nbsp;')+'</small></div>'; };
+    var html = '<div class="pl-stats fx-4">'+
+      tile('Avg MFE', fmt(avg(R.map(function(x){ return x.e[k[0]]; }))), 'best open profit', 'pos')+
+      tile('Avg MAE', fmt(avg(R.map(function(x){ return x.e[k[1]]; }))), 'worst open loss', 'neg')+
+      tile('Exit efficiency', capW===null ? '—' : Math.round(capW)+'%', 'of MFE kept (winners)', capW!==null && capW<40 ? 'neg' : '')+
+      tile(useR ? 'Losers up 1R+' : 'Losers up 3%+', L.length ? lWasUp+'/'+L.length : '—', 'before turning', lWasUp ? 'neg' : '')+
+      '</div>';
+    // scatter: MAE (x) vs result (y)
+    var Wd = plW(el), H = 230, pl = 40, pr = 12, pt = 12, pb = 30;
+    var xs = R.map(function(x){ return x.e[k[1]]; }), ys = R.map(function(x){ return x.e[k[2]]; });
+    var xmx = Math.max.apply(null, xs.concat([useR ? 1.2 : 2]))*1.08, ymx = Math.max.apply(null, ys.map(Math.abs).concat([useR ? 1 : 2]))*1.1;
+    var X = function(v){ return pl + v/xmx*(Wd-pl-pr); }, Y = function(v){ return pt + (1-(v+ymx)/(2*ymx))*(H-pt-pb); };
+    var svg = '<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line-strong)"/>';
+    if(useR && xmx>1) svg += '<line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--rose)" stroke-dasharray="4,3" opacity=".7"/><text x="'+(X(1)+4)+'" y="'+(pt+10)+'" font-size="10" fill="var(--rose)" font-family="JetBrains Mono,monospace">stop (1R)</text>';
+    [ymx, ymx/2, -ymx/2, -ymx].forEach(function(v){ svg += '<text x="'+(pl-6)+'" y="'+(Y(v)+3)+'" text-anchor="end" font-size="9.5" fill="var(--ink-faint)" font-family="JetBrains Mono,monospace">'+(v>0?'+':'')+fmt(v)+'</text>'; });
+    [0, xmx/2, xmx].forEach(function(v, ii){ svg += '<text x="'+X(v)+'" y="'+(H-12)+'" text-anchor="'+(ii===0?'start':ii===2?'end':'middle')+'" font-size="9.5" fill="var(--ink-faint)" font-family="JetBrains Mono,monospace">'+fmt(v)+'</text>'; });
+    R.forEach(function(x){ var w = x.t.pnl>=0; svg += '<circle cx="'+X(x.e[k[1]]).toFixed(1)+'" cy="'+Y(x.e[k[2]]).toFixed(1)+'" r="4.2" fill="'+(w?'var(--teal)':'var(--rose)')+'" fill-opacity=".75" stroke="var(--surface)" stroke-width="1"><title>'+escapeHtml(x.t.ticker)+' · '+x.t.exit+' · MAE '+fmt(x.e[k[1]])+' · MFE '+fmt(x.e[k[0]])+' · result '+fmt(x.e[k[2]])+'</title></circle>'; });
+    html += '<div class="fx-cap">Worst open loss vs final result — dots far right that still won mean your stop had room; red dots near zero MAE are quick stop-outs.</div><svg viewBox="0 0 '+Wd+' '+H+'" style="width:100%;height:auto;display:block;">'+svg+'</svg>'+
+      '<div class="fx-dim">'+(useR ? '' : 'Shown in % because most trades have no stop-loss. ')+(R.some(function(x){ return x.e.intra; }) ? 'Intraday trades use the whole day\'s high/low, so their MAE/MFE is approximate. ' : '')+(wNear ? wNear+' winner'+(wNear>1?'s':'')+' came within 0.2R of the stop first.' : '')+'</div>';
+    el.innerHTML = html;
+  }
+
+  // ---------- P&L tab: after the exit ----------
+  function fxRenderPost(c){
+    var el = fxEl('fxPost'), sub = fxEl('fxPostSub'); if(!el) return;
+    var T = c.R.trades||[], rows = T.map(function(t){ return {t:t, e:t.src ? fxEnGet(t.src) : null}; }).filter(function(x){ return x.e && x.e.p5!==undefined; });
+    if(sub) sub.textContent = fxEnStatus() || (rows.length ? rows.length+' exits with 5+ days of data' : '');
+    if(rows.length<3){ el.innerHTML = '<div class="td-empty-note">'+(fxEnStatus() || 'Needs at least 3 exits that are 5+ trading days old.')+'</div>'; return; }
+    var avg = function(a){ a = a.filter(function(v){ return v!==undefined && v!==null; }); return a.length ? {v:a.reduce(function(x,y){ return x+y; },0)/a.length, n:a.length} : null; };
+    var W = rows.filter(function(x){ return x.t.pnl>0; }), L = rows.filter(function(x){ return x.t.pnl<=0; });
+    var H = [5,10,20], data = H.map(function(h){ return {h:h, w:avg(W.map(function(x){ return x.e['p'+h]; })), l:avg(L.map(function(x){ return x.e['p'+h]; }))}; });
+    var ran = W.filter(function(x){ return x.e.p20!==undefined && x.e.p20>=5; }).length, w20 = W.filter(function(x){ return x.e.p20!==undefined; }).length;
+    var mx = Math.max.apply(null, data.map(function(d){ return Math.max(Math.abs(d.w?d.w.v:0), Math.abs(d.l?d.l.v:0)); }).concat([1]));
+    var bar = function(o, cls){ if(!o) return '<div class="fx-pb"><div class="tr"></div><span class="fx-dim">—</span></div>'; var w = Math.min(50, Math.abs(o.v)/mx*50); return '<div class="fx-pb"><div class="tr"><i class="'+cls+(o.v<0?' n':'')+'" style="'+(o.v>=0?'left:50%':'right:50%')+';width:'+w.toFixed(1)+'%"></i></div><span class="'+(o.v>=0?'pos':'neg')+'">'+fxPct(o.v,1)+' <em>('+o.n+')</em></span></div>'; };
+    el.innerHTML = '<div class="fx-cap">Average move in your trade\'s direction after you exited. <b class="pos">Positive</b> = the stock kept going your way without you.</div>'+
+      '<div class="fx-post"><div class="fx-post-h"><span></span><span>After winners</span><span>After losers</span></div>'+
+      data.map(function(d){ return '<div class="fx-post-r"><span>+'+d.h+' days</span>'+bar(d.w,'w')+bar(d.l,'l')+'</div>'; }).join('')+'</div>'+
+      '<div class="fx-dim" style="margin-top:8px;">'+(w20 ? ran+' of '+w20+' winners ran another 5%+ within 20 trading days. ' : '')+'Per-stock detail: Analysis → After Exit.</div>';
+  }
+
+  // ---------- P&L tab: mistakes & emotions ----------
+  var FX_NEG_EMO = ['fomo','revenge','boredom','overconfident'];
+  function fxRenderMist(c){
+    var el = fxEl('fxMist'); if(!el) return;
+    var T = (c.R.trades||[]).filter(function(t){ return t.src; });
+    var mOf = function(t){ var s = t.src, m = (s.mistakeTags||[]).slice(); if(s.planTag==='plan-broken' && m.indexOf('ignored-plan')<0) m.push('broke-plan'); if(s.followingSystem==='no') m.push('off-system'); return m; };
+    var eOf = function(t){ return (t.src.psychTags||[]); };
+    var tagged = T.filter(function(t){ return mOf(t).length || eOf(t).some(function(x){ return FX_NEG_EMO.indexOf(x)>-1; }); });
+    if(!T.length){ el.innerHTML = '<div class="td-empty-note">No closed trades in this period.</div>'; return; }
+    var clean = T.filter(function(t){ return tagged.indexOf(t)<0; });
+    var cAvg = clean.length ? clean.reduce(function(s,t){ return s+t.pnl; },0)/clean.length : 0;
+    if(!tagged.length && !T.some(function(t){ return eOf(t).length; })){ el.innerHTML = '<div class="td-empty-note">Tag mistakes and emotions in the trade form (3 · Review) — this card then totals what each one cost compared with your clean trades.</div>'; return; }
+    var agg = function(fn){ var g = {}; T.forEach(function(t){ fn(t).forEach(function(k){ var x = g[k] || (g[k] = {k:k, n:0, net:0, w:0}); x.n++; x.net += t.pnl; if(t.pnl>0) x.w++; }); }); return Object.keys(g).map(function(k){ var x = g[k]; x.avg = x.net/x.n; x.cost = (x.avg-cAvg)*x.n; return x; }).sort(function(a,b){ return a.cost-b.cost; }); };
+    var M = agg(mOf), E = agg(eOf);
+    var tbl = function(title, A){ if(!A.length) return ''; return '<div class="fx-mt"><div class="fx-mt-h">'+title+'</div><div class="fx-mt-r hd"><span></span><span>Trades</span><span>Win</span><span>Avg</span><span>vs clean</span></div>'+
+      A.map(function(x){ return '<div class="fx-mt-r"><span class="k">'+escapeHtml(x.k)+'</span><span>'+x.n+'</span><span>'+Math.round(x.w/x.n*100)+'%</span><span class="'+(x.avg>=0?'pos':'neg')+'">'+plShort(x.avg)+'</span><span class="'+(x.cost>=0?'pos':'neg')+'"><b>'+plShort(x.cost)+'</b></span></div>'; }).join('')+'</div>'; };
+    var mT = T.filter(function(t){ return mOf(t).length; }), totCost = mT.length ? (mT.reduce(function(s,t){ return s+t.pnl; },0)/mT.length - cAvg)*mT.length : 0;
+    el.innerHTML = '<div class="fx-mist-sum"><div><span>Clean trades</span><b class="'+(cAvg>=0?'pos':'neg')+'">'+plShort(cAvg)+'</b><small>avg · '+clean.length+' trades</small></div><div><span>Tagged trades</span><b class="'+(tagged.length && tagged.reduce(function(s,t){ return s+t.pnl; },0)>=0?'pos':'neg')+'">'+(tagged.length ? plShort(tagged.reduce(function(s,t){ return s+t.pnl; },0)/tagged.length) : '—')+'</b><small>avg · '+tagged.length+' trades</small></div><div><span>Est. cost of mistakes</span><b class="'+(totCost<0?'neg':'pos')+'">'+plShort(totCost)+'</b><small>'+mT.length+' trades vs clean average</small></div></div>'+
+      tbl('Mistakes', M)+tbl('Emotional state', E)+'<div class="fx-dim">“vs clean” = (tag average − clean average) × trades with the tag. A trade can carry several tags.</div>';
+  }
+
+  // ---------- P&L tab: Monte Carlo ----------
+  var fxMcN = 100, fxMcCache = {key:''};
+  function fxRng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed>>>15, 1 | seed); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
+  function fxMcRun(pn, N){
+    var key = N+'|'+pn.length+'|'+Math.round(pn.reduce(function(a,b){ return a+b; },0));
+    if(fxMcCache.key===key) return fxMcCache.r;
+    var runs = 1000, steps = 40, rng = fxRng(pn.length*7919 + N), paths = [], finals = [], dds = [];
+    for(var r=0;r<runs;r++){
+      var cum = 0, peak = 0, dd = 0, pts = [0], every = N/steps;
+      for(var i=1;i<=N;i++){ cum += pn[Math.floor(rng()*pn.length)]; if(cum>peak) peak = cum; if(cum-peak<dd) dd = cum-peak; if(i%every<1 || i===N) pts.push(cum); }
+      paths.push(pts); finals.push(cum); dds.push(dd);
+    }
+    var q = function(a, p){ var s = a.slice().sort(function(x,y){ return x-y; }); return s[Math.min(s.length-1, Math.max(0, Math.round(p*(s.length-1))))]; };
+    var L = paths[0].length, band = []; for(var j=0;j<L;j++){ var col = paths.map(function(p){ return p[Math.min(j, p.length-1)]; }); band.push([q(col,.05), q(col,.25), q(col,.5), q(col,.75), q(col,.95)]); }
+    var res = {band:band, p5:q(finals,.05), p50:q(finals,.5), p95:q(finals,.95), lose:finals.filter(function(x){ return x<0; }).length/runs*100, dd50:q(dds,.5), dd5:q(dds,.05), dds:dds, N:N};
+    fxMcCache = {key:key, r:res}; return res;
+  }
+  function fxRenderMc(c){
+    var el = fxEl('fxMc'), sub = fxEl('fxMcSub'); if(!el) return;
+    var pn = (c.R.trades||[]).map(function(t){ return t.pnl; });
+    if(pn.length<10){ el.innerHTML = '<div class="td-empty-note">Needs at least 10 closed trades in this period to simulate.</div>'; if(sub) sub.textContent = ''; return; }
+    var r = fxMcRun(pn, fxMcN), cap = fxCapital(), ddLim = 20;
+    var pDD = cap ? r.dds.filter(function(d){ return -d >= cap*ddLim/100; }).length/r.dds.length*100 : null;
+    if(sub) sub.textContent = '1,000 reshuffles of your last '+pn.length+' trade results';
+    var Wd = plW(el), H = 210, pl = 8, pr = 60, pt = 10, pb = 22, lo = Math.min(0, r.band.reduce(function(m,b){ return Math.min(m, b[0]); }, 0)), hi = Math.max(0, r.band.reduce(function(m,b){ return Math.max(m, b[4]); }, 0)), sp = (hi-lo)||1;
+    var X = function(i){ return pl + i/(r.band.length-1)*(Wd-pl-pr); }, Y = function(v){ return pt + (1-(v-lo)/sp)*(H-pt-pb); };
+    var area = function(a, b){ var top = r.band.map(function(x,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(x[b]).toFixed(1); }).join(' '), bot = r.band.slice().reverse().map(function(x,i){ return 'L'+X(r.band.length-1-i).toFixed(1)+' '+Y(x[a]).toFixed(1); }).join(' '); return top+' '+bot+' Z'; };
+    var med = r.band.map(function(x,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(x[2]).toFixed(1); }).join(' ');
+    var svg = '<path d="'+area(0,4)+'" fill="var(--accent)" opacity=".12"/><path d="'+area(1,3)+'" fill="var(--accent)" opacity=".22"/><path d="'+med+'" fill="none" stroke="var(--accent)" stroke-width="2"/>'+
+      '<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line-strong)" stroke-dasharray="3,3"/>';
+    var last = r.band[r.band.length-1];
+    [[4,'95%'],[2,'median'],[0,'5%']].forEach(function(z){ svg += '<text x="'+(Wd-pr+6)+'" y="'+(Y(last[z[0]])+3)+'" font-size="10" fill="var(--ink-dim)" font-family="JetBrains Mono,monospace">'+plShort(last[z[0]])+'</text>'; });
+    svg += '<text x="'+pl+'" y="'+(H-6)+'" font-size="10" fill="var(--ink-faint)" font-family="Inter,sans-serif">now</text><text x="'+(Wd-pr)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="var(--ink-faint)" font-family="Inter,sans-serif">+'+r.N+' trades</text>';
+    var tile = function(l, v, s, cls){ return '<div class="pl-stat"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+(s||'&nbsp;')+'</small></div>'; };
+    el.innerHTML = '<svg viewBox="0 0 '+Wd+' '+H+'" style="width:100%;height:auto;display:block;">'+svg+'</svg>'+
+      '<div class="pl-stats fx-4">'+tile('Median result', plShort(r.p50), plShort(r.p5)+' to '+plShort(r.p95), r.p50>=0?'pos':'neg')+
+      tile('Chance of a loss', Math.round(r.lose)+'%', 'after '+r.N+' trades', r.lose>30?'neg':'')+
+      tile('Typical drawdown', plShort(r.dd50), 'median worst dip', 'neg')+
+      tile(cap ? ddLim+'% DD risk' : 'Bad-case DD', cap ? Math.round(pDD)+'%' : plShort(r.dd5), cap ? 'chance of a '+ddLim+'% dip' : '1-in-20 worst dip', (cap ? pDD>10 : true) ? 'neg' : '')+'</div>'+
+      '<div class="fx-dim">Assumes future trades look like past ones (same size and edge). Shaded bands: 25–75% and 5–95% of simulated paths.</div>';
+  }
+
+  // ---------- P&L tab: realised return vs Nifty ----------
+  function fxRenderBench(c){
+    var el = fxEl('fxBench'), sub = fxEl('fxBenchSub'), lg = fxEl('fxBenchLegend'); if(!el) return;
+    var bars = fxNiftyBars(), cap = fxCapital();
+    if(lg) lg.innerHTML = '';
+    if(!cap){ el.innerHTML = '<div class="td-empty-note">Set your account capital in Settings → Trading Risk to compare returns with Nifty.</div>'; if(sub) sub.textContent = ''; return; }
+    if(!bars){ el.innerHTML = '<div class="td-empty-note">Nifty history loads with Market State on Home (needs the data provider).</div>'; if(sub) sub.textContent = ''; return; }
+    var from = c.range.from || (c.cumPts[0] && c.cumPts[0].date) || bars[0].date;
+    if(from < bars[0].date) from = bars[0].date;
+    var B = bars.filter(function(b){ return b.date>=from && (!c.range.to || b.date<=c.range.to); });
+    if(B.length<5){ el.innerHTML = '<div class="td-empty-note">Not enough Nifty history for this period.</div>'; return; }
+    var cum = {}, run = 0, pts = c.cumPts.slice(), base0 = 0; pts.forEach(function(p){ if(p.date<B[0].date) base0 = p.v; });
+    var j = 0, P = B.map(function(b){ while(j<pts.length && pts[j].date<=b.date){ run = pts[j].v; j++; } return {d:b.date, p:((run||base0)-base0)/cap*100, n:(b.c/B[0].c-1)*100}; });
+    var Wd = plW(el), H = 220, pl = 8, pr = 58, pt = 12, pb = 22, vals = []; P.forEach(function(x){ vals.push(x.p, x.n); }); vals.push(0);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), sp = (hi-lo)||1; lo -= sp*.06; hi += sp*.06; sp = hi-lo;
+    var X = function(i){ return pl + i/(P.length-1)*(Wd-pl-pr); }, Y = function(v){ return pt + (1-(v-lo)/sp)*(H-pt-pb); };
+    var line = function(k){ return P.map(function(x,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1); }).join(' '); };
+    var e = P[P.length-1], alpha = e.p-e.n;
+    var svg = '<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line-strong)" stroke-dasharray="3,3"/>'+
+      '<path d="'+line('n')+'" fill="none" stroke="var(--ink-faint)" stroke-width="1.6"/><path d="'+line('p')+'" fill="none" stroke="var(--teal)" stroke-width="2"/>'+
+      '<text x="'+(Wd-pr+6)+'" y="'+(Y(e.p)+3)+'" font-size="10.5" font-weight="700" fill="var(--teal)" font-family="JetBrains Mono,monospace">'+fxPct(e.p)+'</text>'+
+      '<text x="'+(Wd-pr+6)+'" y="'+(Y(e.n)+(Math.abs(Y(e.n)-Y(e.p))<12 ? 14 : 3))+'" font-size="10.5" fill="var(--ink-dim)" font-family="JetBrains Mono,monospace">'+fxPct(e.n)+'</text>'+
+      '<text x="'+pl+'" y="'+(H-6)+'" font-size="10" fill="var(--ink-faint)" font-family="JetBrains Mono,monospace">'+B[0].date+'</text><text x="'+(Wd-pr)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="var(--ink-faint)" font-family="JetBrains Mono,monospace">'+e.d+'</text>';
+    el.innerHTML = '<svg viewBox="0 0 '+Wd+' '+H+'" style="width:100%;height:auto;display:block;">'+svg+'</svg>';
+    if(lg) lg.innerHTML = '<span><i style="background:var(--teal)"></i>Your realised return</span><span><i style="background:var(--ink-faint)"></i>Nifty 50</span><span>'+(alpha>=0 ? 'Ahead by ' : 'Behind by ')+'<b class="'+(alpha>=0?'pos':'neg')+'">'+Math.abs(alpha).toFixed(1)+' pts</b></span>';
+    if(sub) sub.textContent = 'Realised P&L as % of '+(appSettings.hideAmounts ? 'capital' : fmtMoney(cap)+' capital')+' vs Nifty, from '+fxDateLbl(B[0].date, true);
+  }
+
+  // ---------- P&L tab: extra insights ----------
+  function fxExtraInsights(c, A){
+    var out = [], T = (c.R.trades||[]).filter(function(t){ return t.src; }); if(T.length<5) return out;
+    var dims = fxExtraDims(T), by = {}; dims.forEach(function(d){ by[d.id] = d.g; });
+    var g = function(id, k){ return (by[id]||[]).find(function(x){ return x.k===k; }); };
+    var up = g('regime','Uptrend'), dn = g('regime','Downtrend');
+    if(up && dn && up.n>=3 && dn.n>=3) out.push([up.avg>dn.avg ? 'nu' : 'neg', 'Regime: <b>'+plMoney(up.avg)+'</b>/trade in Nifty uptrends vs '+plMoney(dn.avg)+' in downtrends ('+up.n+' vs '+dn.n+' trades)'+(dn.avg<0 ? ' — consider sitting out or sizing down when Market State is bearish.' : '.')]);
+    var cc = g('check','Complete'), cn = g('check','Not used');
+    if(cc && cc.n>=3 && cn && cn.n>=3) out.push([cc.avg>=cn.avg ? 'pos' : 'nu', 'Checklist: trades with every box ticked average <b>'+plMoney(cc.avg)+'</b> ('+Math.round(cc.win)+'% wins) vs '+plMoney(cn.avg)+' without it.']);
+    var pp = g('plan','From a plan'), pu = g('plan','Unplanned');
+    if(pp && pu && pp.n>=3 && pu.n>=3) out.push([pp.avg>=pu.avg ? 'pos' : 'nu', 'Planned trades average <b>'+plMoney(pp.avg)+'</b> vs '+plMoney(pu.avg)+' for impulse entries.']);
+    var ld = g('rs','Leader (>+10%)'), lgd = g('rs','Laggard (<−10%)');
+    if(ld && lgd && ld.n>=3 && lgd.n>=3) out.push([ld.avg>=lgd.avg ? 'pos' : 'nu', 'Relative strength: leaders average <b>'+plMoney(ld.avg)+'</b> vs '+plMoney(lgd.avg)+' for laggards.']);
+    var en = T.map(function(t){ return fxEnGet(t.src); }).filter(function(e){ return e && e.mfeR!==undefined; });
+    var lw = T.filter(function(t){ var e = fxEnGet(t.src); return t.pnl<0 && e && e.mfeR>=1; }).length, nl = T.filter(function(t){ var e = fxEnGet(t.src); return t.pnl<0 && e && e.mfeR!==undefined; }).length;
+    if(nl>=4 && lw/nl>=0.25) out.push(['neg', '<b>'+lw+' of '+nl+'</b> losing trades were up 1R or more before turning — try a partial exit or moving the stop to breakeven at +1R.']);
+    var wp = T.filter(function(t){ var e = fxEnGet(t.src); return t.pnl>0 && e && e.p20!==undefined; }), ran = wp.filter(function(t){ return fxEnGet(t.src).p20>=5; }).length;
+    if(wp.length>=4 && ran/wp.length>=0.35) out.push(['neg', '<b>'+ran+' of '+wp.length+'</b> winners rallied another 5%+ within 20 days of your exit — consider trailing a stop instead of a fixed target.']);
+    return out;
+  }
+
+  function fxRenderPnlExtras(c, A){
+    try{ fxRenderMae(c); }catch(e){ console.error('fx mae', e); }
+    try{ fxRenderPost(c); }catch(e){ console.error('fx post', e); }
+    try{ fxRenderMist(c); }catch(e){ console.error('fx mist', e); }
+    try{ fxRenderMc(c); }catch(e){ console.error('fx mc', e); }
+    try{ fxRenderBench(c); }catch(e){ console.error('fx bench', e); }
+    var nt = fxEl('fxNetNote'); if(nt) nt.innerHTML = fxNetMode && c.R.charges ? 'Est. charges of <b>'+plMoney(-c.R.charges)+'</b> deducted from '+c.R.count+' closed trades' : '';
+    fxEnRun(false);
+  }
+
+  // ---------- Analysis → Tax & charges ----------
+  function fxFy(d){ var y = +d.slice(0,4), m = +d.slice(5,7); var s = m>=4 ? y : y-1; return s; }
+  function fxRenderTax(){
+    var el = fxEl('fxTax'), ce = fxEl('fxCharges'), fe = fxEl('fxChForm'); if(!el) return;
+    var fy = {}, tot = {brokerage:0, stt:0, exchange:0, sebi:0, ipft:0, stamp:0, dp:0, gst:0, total:0, n:0, gross:0, turn:0};
+    (db.trades||[]).forEach(function(t){
+      var x = fxExitDate(t), p = fxNum(t.pnl); if(!x || p===null) return;
+      var ch = fxTradeCharges(t), ed = fxEntryDate(t), intra = ed===x, days = ed ? (Date.parse(x)-Date.parse(ed))/864e5 : 0;
+      var cls = intra ? 'spec' : days>365 ? 'lt' : 'st', k = fxFy(x), f = fy[k] || (fy[k] = {y:k, spec:0, st:0, lt:0, stOld:0, ltOld:0, ch:0, n:0});
+      var g = p - (ch ? ch.deductible : 0); f[cls] += cls==='spec' ? p-(ch?ch.total:0) : g; f.ch += ch ? ch.total : 0; f.n++;
+      if(x<'2024-07-23' && cls!=='spec') f[cls+'Old'] += g;
+      tot.n++; tot.gross += p; if(ch){ Object.keys(tot).forEach(function(kk){ if(ch[kk]!==undefined && kk!=='n') tot[kk] += ch[kk]; }); tot.turn += ch.turnover; }
+    });
+    var ys = Object.keys(fy).sort().reverse();
+    if(!ys.length){ el.innerHTML = '<div class="td-empty-note">No closed trades yet.</div>'; }
+    else {
+      el.innerHTML = '<div class="fx-tablewrap"><table class="fx-table fx-tax"><tr><th>FY</th><th class="num">Trades</th><th class="num">Intraday<div>speculative</div></th><th class="num">Short-term<div>STCG</div></th><th class="num">Long-term<div>LTCG</div></th><th class="num">LTCG taxable</th><th class="num">Est. tax*</th><th class="num">Charges</th></tr>'+
+        ys.map(function(k){
+          var f = fy[k], y = +k, st = f.st, lt = f.lt;
+          if(st<0 && lt>0){ var off = Math.min(-st, lt); lt -= off; st += off; }
+          // rates follow the sale date: 15% / 10% before 23 Jul 2024, 20% / 12.5% after (blended for FY 2024-25)
+          var ex = y>=2024 ? 125000 : 100000, ltTax = Math.max(0, lt-ex);
+          var stOldW = (f.st>0 && f.stOld>0) ? Math.min(1, f.stOld/f.st) : 0, ltOldW = (f.lt>0 && f.ltOld>0) ? Math.min(1, f.ltOld/f.lt) : 0;
+          var stR = y<2024 ? 0.15 : 0.20*(1-stOldW) + 0.15*stOldW, ltR = y<2024 ? 0.10 : 0.125*(1-ltOldW) + 0.10*ltOldW;
+          var tax = Math.max(0, st)*stR + ltTax*ltR;
+          return '<tr><td><b>FY '+y+'–'+String(y+1).slice(2)+'</b></td><td class="num">'+f.n+'</td><td class="num '+(f.spec>=0?'pos':'neg')+'">'+plMoney(f.spec)+'</td><td class="num '+(f.st>=0?'pos':'neg')+'">'+plMoney(f.st)+'</td><td class="num '+(f.lt>=0?'pos':'neg')+'">'+plMoney(f.lt)+'</td><td class="num">'+fmtMoney(ltTax)+'</td><td class="num"><b>'+fmtMoney(tax)+'</b>'+(f.spec>0 ? '<div class="fx-dim">+ slab on '+fmtMoney(f.spec)+'</div>' : '')+'</td><td class="num">'+fmtMoney(f.ch)+'</td></tr>';
+        }).join('')+'</table></div>'+
+        '<div class="fx-dim fx-taxnote">* Estimate only, not tax advice. Gains are after estimated charges except STT. Short-term = held ≤ 12 months (20% from 23 Jul 2024, 15% before); long-term = held > 12 months (12.5% above the ₹1.25 lakh yearly exemption; 10% above ₹1 lakh before FY 2024-25). Short-term losses are set off against long-term gains within the year; carry-forward losses, surcharge and 4% cess are not included. Intraday profit is speculative business income taxed at your slab rate. Check the final numbers against your broker\'s tax P&L or with a CA.</div>';
+    }
+    if(ce){
+      var rows = [['Brokerage','brokerage'],['STT','stt'],['Exchange txn','exchange'],['Stamp duty','stamp'],['DP charges','dp'],['GST','gst'],['SEBI + IPFT', null]];
+      var mx = Math.max(1, tot.brokerage, tot.stt, tot.exchange, tot.stamp, tot.dp, tot.gst);
+      ce.innerHTML = '<div class="pl-stats fx-4"><div class="pl-stat"><span>Est. charges</span><b class="neg">'+fmtMoney(tot.total)+'</b><small>'+tot.n+' closed trades</small></div><div class="pl-stat"><span>Gross P&amp;L</span><b class="'+(tot.gross>=0?'pos':'neg')+'">'+plMoney(tot.gross)+'</b><small>as recorded</small></div><div class="pl-stat"><span>Net of charges</span><b class="'+(tot.gross-tot.total>=0?'pos':'neg')+'">'+plMoney(tot.gross-tot.total)+'</b><small>&nbsp;</small></div><div class="pl-stat"><span>Charges / gross profit</span><b>'+(tot.gross>0 ? (tot.total/tot.gross*100).toFixed(1)+'%' : '—')+'</b><small>turnover '+fmtMoney(tot.turn)+'</small></div></div>'+
+        '<div class="fx-chbars">'+rows.map(function(r){ var v = r[1] ? tot[r[1]] : tot.sebi+tot.ipft; return '<div class="fx-chb"><span>'+r[0]+'</span><div><i style="width:'+Math.min(100, v/mx*100).toFixed(1)+'%"></i></div><b>'+fmtMoney(v)+'</b></div>'; }).join('')+'</div>'+
+        '<div class="fx-dim">Estimated from each trade\'s entry, exit and quantity using the rates below — imported broker statements (Risk &amp; Discipline → Costs) show actual charges.</div>';
+    }
+    if(fe && !fe.dataset.done){
+      fe.dataset.done = '1'; var cfg = fxChCfg();
+      fe.innerHTML = FX_CH_LBL.map(function(r){ return '<label class="fx-chf"><span>'+r[1]+'</span><input type="number" step="any" data-fxch="'+r[0]+'" value="'+cfg[r[0]]+'"></label>'; }).join('');
+      fe.addEventListener('change', function(e){ var i = e.target.closest('[data-fxch]'); if(!i) return; appSettings.fxCharges = Object.assign({}, appSettings.fxCharges||{}); var v = parseFloat(i.value); if(isNaN(v)) delete appSettings.fxCharges[i.dataset.fxch]; else appSettings.fxCharges[i.dataset.fxch] = v; saveAppSettings(); fxRenderTax(); });
+    }
+  }
+
+  // ---------- Portfolio: open-risk card ----------
+  function fxRenderRisk(){
+    var el = fxEl('fxRiskCard'); if(!el) return;
+    var R = fxRules(), r = R.risk;
+    if(!r.rows.length){ el.style.display = 'none'; return; }
+    el.style.display = '';
+    var lim = r.limit, pct = r.pct, w = (lim>0 && pct!==null) ? Math.min(100, pct/lim*100) : null;
+    el.innerHTML = '<div class="td-card-head pl-head"><span>Open risk</span><span class="td-card-sub">if every stop is hit'+(lim>0 ? ' · limit '+lim+'% of capital' : ' · set a limit in Settings')+'</span></div>'+
+      '<div class="fx-risk-top"><b class="'+(lim>0 && pct>lim ? 'neg' : '')+'">'+fmtMoney(r.total)+'</b>'+(pct!==null ? '<span>'+pct.toFixed(2)+'% of capital</span>' : '<span>set account capital for %</span>')+(w!==null ? '<div class="fx-rbar"><i class="'+(pct>lim?'over':pct>lim*.8?'warn':'')+'" style="width:'+w.toFixed(1)+'%"></i></div>' : '')+'</div>'+
+      (R.breach.length || R.warn.length ? '<div class="fx-rflags">'+R.breach.map(function(b){ return '<span class="fx-pill bad">'+escapeHtml(b)+'</span>'; }).join('')+R.warn.map(function(b){ return '<span class="fx-pill warn">'+escapeHtml(b)+'</span>'; }).join('')+'</div>' : '')+
+      '<div class="fx-tablewrap"><table class="fx-table"><tr><th>Stock</th><th class="num">Qty</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">Risk</th><th class="num">% cap</th></tr>'+
+      r.rows.map(function(x){ var t = x.t; return '<tr><td><b data-chart-ticker="'+escapeHtml(t.ticker||'')+'" class="fx-tk">'+escapeHtml(t.ticker||'—')+'</b>'+(t.direction==='short'?' <span class="pf-tag">SHORT</span>':'')+'</td><td class="num">'+escapeHtml(String(t.qty))+'</td><td class="num">'+bkPx(fxNum(t.entryPrice))+'</td><td class="num">'+(fxNum(t.slPrice) ? bkPx(fxNum(t.slPrice)) : '<span class="fx-pill bad">no stop</span>')+'</td><td class="num">'+(x.risk===null ? '—' : x.locked ? '<span class="fx-pill on">locked</span>' : fmtMoney(x.risk))+'</td><td class="num">'+(x.pct===null ? '—' : x.pct.toFixed(2)+'%')+'</td></tr>'; }).join('')+'</table></div>';
+  }
+
+  // ---------- Weekly review ----------
+  var fxRvWeek = null;
+  function fxReviews(){ db.reviews = db.reviews || {}; return db.reviews; }
+  function fxWeekLbl(ws){ var we = fxAddDays(ws, 6); return fxDateLbl(ws)+' – '+fxDateLbl(we, true); }
+  function fxWeekStats(ws){
+    var we = fxAddDays(ws, 6), T = db.trades||[];
+    var closed = T.filter(function(t){ var d = fxExitDate(t); return d && d>=ws && d<=we && fxNum(t.pnl)!==null; });
+    var opened = T.filter(function(t){ var d = fxEntryDate(t); return !t.partialExit && d>=ws && d<=we; });
+    var net = closed.reduce(function(s,t){ return s+fxNum(t.pnl); }, 0), wins = closed.filter(function(t){ return fxNum(t.pnl)>0; }).length;
+    var best = closed.slice().sort(function(a,b){ return fxNum(b.pnl)-fxNum(a.pnl); })[0], worst = closed.slice().sort(function(a,b){ return fxNum(a.pnl)-fxNum(b.pnl); })[0];
+    var rs = closed.map(function(t){ return fxNum(t.rMultiple); }).filter(function(v){ return v!==null; }), rsum = rs.reduce(function(a,b){ return a+b; }, 0);
+    var ch = closed.reduce(function(s,t){ var c = fxTradeCharges(t); return s+(c?c.total:0); }, 0);
+    var ck = opened.filter(function(t){ return t.checklist && t.checklist.total; }), ckPct = ck.length ? ck.reduce(function(s,t){ return s+(t.checklist.done||[]).length/t.checklist.total; },0)/ck.length*100 : null;
+    var mist = {}; opened.concat(closed).forEach(function(t){ (t.mistakeTags||[]).forEach(function(m){ mist[m] = (mist[m]||0)+1; }); });
+    var emo = {}; opened.concat(closed).forEach(function(t){ (t.psychTags||[]).forEach(function(m){ emo[m] = (emo[m]||0)+1; }); });
+    var dl = fxNum(appSettings.dailyLossLimit), mt = fxNum(appSettings.maxTradesDay), breaks = [];
+    for(var i=0;i<7;i++){ var d = fxAddDays(ws, i); if(d>todayKey()) break; var dp = fxRealisedBetween(d, d).pnl, n = fxTradesOn(d); if(dl>0 && dp<-dl) breaks.push(fxDateLbl(d)+': daily loss '+fmtMoney(dp)); if(mt>0 && n>mt) breaks.push(fxDateLbl(d)+': '+n+' trades (limit '+mt+')'); }
+    var wl = fxNum(appSettings.weeklyLossLimit); if(wl>0 && net<-wl) breaks.push('Weekly loss '+fmtMoney(net)+' (limit '+fmtMoney(wl)+')');
+    var plans = (db.plans||[]).filter(function(p){ var d = todayKey(new Date(p.createdAt)); return d>=ws && d<=we; });
+    return {ws:ws, we:we, closed:closed, opened:opened, net:net, wins:wins, best:best, worst:worst, rsum:rs.length ? rsum : null, ch:ch, ckPct:ckPct, ckN:ck.length, mist:mist, emo:emo, breaks:breaks, plans:plans, planTaken:plans.filter(function(p){ return p.status==='taken'; }).length};
+  }
+  function fxRenderReview(){
+    var el = fxEl('fxRvBody'); if(!el) return;
+    if(!fxRvWeek) fxRvWeek = fxWeekStart(todayKey());
+    var S = fxWeekStats(fxRvWeek), rv = fxReviews()[fxRvWeek] || {}, cur = fxRvWeek===fxWeekStart(todayKey());
+    fxEl('fxRvLbl').textContent = fxWeekLbl(fxRvWeek)+(cur ? ' · this week' : '');
+    fxEl('fxRvNext').disabled = cur;
+    var tile = function(l, v, s, cls){ return '<div class="pl-stat"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+(s||'&nbsp;')+'</small></div>'; };
+    var mk = Object.keys(S.mist).sort(function(a,b){ return S.mist[b]-S.mist[a]; }), ek = Object.keys(S.emo).sort(function(a,b){ return S.emo[b]-S.emo[a]; });
+    var html = '<div class="pl-stats">'+
+      tile('Net realised', S.closed.length ? plMoney(S.net) : '—', S.closed.length+' closed · '+S.opened.length+' opened', S.net>=0?'pos':'neg')+
+      tile('Win rate', S.closed.length ? Math.round(S.wins/S.closed.length*100)+'%' : '—', S.wins+' W · '+(S.closed.length-S.wins)+' L')+
+      tile('Total R', S.rsum===null ? '—' : fxR(S.rsum), 'sum of R-multiples', S.rsum>=0?'pos':'neg')+
+      tile('Best trade', S.best ? plShort(fxNum(S.best.pnl)) : '—', S.best ? escapeHtml(S.best.ticker||'') : '', 'pos')+
+      tile('Worst trade', S.worst && fxNum(S.worst.pnl)<0 ? plShort(fxNum(S.worst.pnl)) : '—', S.worst && fxNum(S.worst.pnl)<0 ? escapeHtml(S.worst.ticker||'') : '', 'neg')+
+      tile('Checklist', S.ckPct===null ? '—' : Math.round(S.ckPct)+'%', S.ckN ? 'avg ticked · '+S.ckN+' '+(S.ckN===1?'entry':'entries') : 'not used this week')+
+      tile('Plans', S.plans.length, S.planTaken+' taken')+
+      tile('Rule breaks', S.breaks.length, S.breaks.length ? 'see below' : 'clean week', S.breaks.length?'neg':'pos')+'</div>';
+    html += '<div class="fx-rv-grid"><div class="fx-rv-col"><div class="fx-mt-h">Closed this week</div>'+(S.closed.length ? '<div class="fx-rv-list">'+S.closed.sort(function(a,b){ return fxExitDate(a)<fxExitDate(b)?-1:1; }).map(function(t){ var p = fxNum(t.pnl); return '<div><span>'+fxDateLbl(fxExitDate(t))+'</span><b>'+escapeHtml(t.ticker||'—')+'</b><em>'+escapeHtml(t.setupType||'')+'</em><span class="'+(p>=0?'pos':'neg')+'">'+plShort(p)+'</span></div>'; }).join('')+'</div>' : '<div class="fx-dim">No exits this week.</div>')+'</div>'+
+      '<div class="fx-rv-col"><div class="fx-mt-h">Process</div>'+
+      '<div class="fx-rv-tags">'+(mk.length ? mk.map(function(k){ return '<span class="fx-pill bad">'+escapeHtml(k)+' ×'+S.mist[k]+'</span>'; }).join('') : '<span class="fx-dim">No mistakes tagged.</span>')+'</div>'+
+      '<div class="fx-rv-tags">'+(ek.length ? ek.map(function(k){ return '<span class="fx-pill '+(FX_NEG_EMO.indexOf(k)>-1?'warn':'')+'">'+escapeHtml(k)+' ×'+S.emo[k]+'</span>'; }).join('') : '')+'</div>'+
+      (S.breaks.length ? '<ul class="fx-rv-breaks">'+S.breaks.map(function(b){ return '<li>'+escapeHtml(b)+'</li>'; }).join('')+'</ul>' : '')+
+      (S.ch ? '<div class="fx-dim">Est. charges this week: '+fmtMoney(S.ch)+'</div>' : '')+'</div></div>';
+    el.innerHTML = html;
+    ['worked','didnt','change'].forEach(function(k){ var t = fxEl('fxRv_'+k); if(t && document.activeElement!==t) t.value = rv[k]||''; });
+    setPickerValue('fxRvGrade', rv.grade||'');
+    var st = fxEl('fxRvSaved'); if(st) st.textContent = rv.savedAt ? 'Saved '+new Date(rv.savedAt).toLocaleString('en-IN',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})+(rv.noteId ? ' · in Notes' : '') : '';
+    var past = Object.keys(fxReviews()).sort().reverse().slice(0, 12), pl = fxEl('fxRvPast');
+    if(pl) pl.innerHTML = past.length ? past.map(function(w){ var r = fxReviews()[w]; return '<button class="fx-mini'+(w===fxRvWeek?' pri':'')+'" data-fxrvw="'+w+'">'+fxWeekLbl(w)+(r.grade ? ' · '+escapeHtml(r.grade) : '')+'</button>'; }).join('') : '<span class="fx-dim">Saved reviews appear here.</span>';
+  }
+  function fxRvRead(){ return {worked:fxEl('fxRv_worked').value.trim(), didnt:fxEl('fxRv_didnt').value.trim(), change:fxEl('fxRv_change').value.trim(), grade:getPickerValue('fxRvGrade')}; }
+  function fxRvSave(toNotes){
+    var R = fxReviews(), prev = R[fxRvWeek] || {}, v = Object.assign({}, prev, fxRvRead(), {savedAt:Date.now()});
+    R[fxRvWeek] = v;
+    if(toNotes){
+      var S = fxWeekStats(fxRvWeek), mk = Object.keys(S.mist);
+      var body = 'Week '+fxWeekLbl(fxRvWeek)+'\n\n'+
+        'Results: '+(S.closed.length ? plMoney(S.net)+' net · '+S.closed.length+' closed · '+Math.round(S.wins/S.closed.length*100)+'% wins' : 'no exits')+(S.rsum!==null ? ' · '+fxR(S.rsum) : '')+'\n'+
+        (S.best ? 'Best: '+S.best.ticker+' '+plMoney(fxNum(S.best.pnl))+'\n' : '')+(S.worst && fxNum(S.worst.pnl)<0 ? 'Worst: '+S.worst.ticker+' '+plMoney(fxNum(S.worst.pnl))+'\n' : '')+
+        'Process: checklist '+(S.ckPct===null ? 'not used' : Math.round(S.ckPct)+'%')+' · plans '+S.plans.length+' ('+S.planTaken+' taken) · mistakes '+(mk.length ? mk.map(function(k){ return k+' ×'+S.mist[k]; }).join(', ') : 'none')+'\n'+
+        (S.breaks.length ? 'Rule breaks: '+S.breaks.join('; ')+'\n' : 'Rule breaks: none\n')+
+        '\nWhat worked:\n'+(v.worked||'—')+'\n\nWhat didn\'t:\n'+(v.didnt||'—')+'\n\nOne change for next week:\n'+(v.change||'—')+(v.grade ? '\n\nGrade for the week: '+v.grade : '');
+      db.notes = db.notes || [];
+      var n = v.noteId ? db.notes.find(function(x){ return x.id===v.noteId; }) : null, now = new Date().toISOString(), title = 'Weekly review · '+fxWeekLbl(fxRvWeek);
+      if(n){ n.title = title; n.body = body; n.updatedAt = now; }
+      else { n = {id:genNoteId(), title:title, body:body, folder:'Weekly reviews', pinned:false, createdAt:now, updatedAt:now}; db.notes.unshift(n); v.noteId = n.id; }
+      try{ renderNotesList(); }catch(e){} try{ renderNotesFolders(); }catch(e){}
+    }
+    saveDB(); fxRenderReview(); showToast(toNotes ? 'Review saved to Notes → Weekly reviews.' : 'Review saved.', 'success');
+  }
+  function fxInitReview(){
+    if(!fxEl('fxRvBody')) return;
+    try{ setupPicker('fxRvGrade'); }catch(e){}
+    fxEl('fxRvPrev').addEventListener('click', function(){ fxRvWeek = fxAddDays(fxRvWeek || fxWeekStart(todayKey()), -7); fxRenderReview(); });
+    fxEl('fxRvNext').addEventListener('click', function(){ var n = fxAddDays(fxRvWeek, 7); if(n<=fxWeekStart(todayKey())){ fxRvWeek = n; fxRenderReview(); } });
+    fxEl('fxRvSave').addEventListener('click', function(){ fxRvSave(false); });
+    fxEl('fxRvNote').addEventListener('click', function(){ fxRvSave(true); });
+    fxEl('tpanel-review').addEventListener('click', function(e){ var b = e.target.closest('[data-fxrvw]'); if(b){ fxRvWeek = b.getAttribute('data-fxrvw'); fxRenderReview(); window.scrollTo({top:0, behavior:'smooth'}); } });
+  }
+
+
 
   // ---------- Theme (light/dark) — purely cosmetic, separate storage key from app data ----------
   const THEME_KEY = 'study_register_theme';
@@ -5592,11 +6745,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const file = e.target.files[0];
     if(!file) return;
     const reader = new FileReader();
-    reader.onload = ()=>{
-      trScreenshotData = reader.result;
-      document.getElementById('trScreenshotPreview').innerHTML = `<img src="${trScreenshotData}" style="max-width:100%; border-radius:6px; border:1px solid var(--line);">`;
-    };
-    reader.readAsDataURL(file);
+    // compressed and kept in this device's IndexedDB (see fxAfterSave) — keeps big images out of the synced journal
+    fxCompress(file).then(function(d){ fxForm.shots.entry = d; trScreenshotData = null; document.getElementById('trScreenshotPreview').innerHTML = '<img src="'+d+'" class="fx-prev">'; })
+      .catch(function(err){ showToast(err.message, 'error'); });
   });
 
   function resetTradeForm(){
@@ -5632,6 +6783,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     fvPrefillMoodFromPulse();
     try{ msAutoFill(); }catch(e){}
     updatePartialExitAvailability();
+    try{ fxResetForm(); }catch(e){}
   }
 
   // ---- Partial exit: only makes sense once a trade actually exists in db
@@ -5689,7 +6841,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       mktVol: getPickerValue('trMktVol'),
       sectorStr: getPickerValue('trSectorStr'),
       updates: trUpdates.slice(),
-      screenshot: trScreenshotData
+      screenshot: trScreenshotData,
+      ...fxReadForm()
     };
   }
 
@@ -5742,6 +6895,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     trPnlManuallyEdited = valueDivergesFromAuto(t.pnl, autoVals.pnl);
     trRMultipleManuallyEdited = valueDivergesFromAuto(t.rMultiple, autoVals.rMultiple);
     try{ updateRiskIndicator(t.entryPrice, t.slPrice, t.qty); updateAllocationIndicator(); updateSlDistanceIndicator(t.entryPrice, t.slPrice); updateSlippageIndicator(); }catch(e){}
+    try{ fxFillForm(t); }catch(e){ console.error('fx fill', e); }
   }
 
   // ---- Automation: P&L, R-multiple, and position size all follow directly
@@ -5910,12 +7064,15 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   document.getElementById('trSaveBtn').addEventListener('click', ()=>{
     const data = readTradeForm();
     if(!data.ticker || !data.date){ showToast('Ticker and date are required.', 'error'); return; }
+    let fxSavedId = editingTradeId, fxIsNew = !editingTradeId;
     if(editingTradeId){
       const idx = db.trades.findIndex(t=>t.id===editingTradeId);
       if(idx>-1) db.trades[idx] = {...db.trades[idx], ...data};
     } else {
-      db.trades.push({id:'trade_'+Date.now(), ...data});
+      fxSavedId = 'trade_'+Date.now();
+      db.trades.push({id:fxSavedId, ...data});
     }
+    try{ fxAfterSave(fxSavedId, fxIsNew); }catch(e){ console.error('fx save', e); }
     if(data.mktMood!=='' && data.date){ // first trade of the day with a mood seeds the daily Market pulse
       db.marketMood = db.marketMood || {};
       if(!db.marketMood[data.date]) db.marketMood[data.date] = {mood:data.mktMood, trend:data.idxTrend||'', vol:data.mktVol||'', note:''};
@@ -7066,10 +8223,12 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
             <div class="trade-detail-row"><span class="lbl">Why this trade</span>${escapeHtml(t.thesisWhy||'—')}</div>
             <div class="trade-detail-row"><span class="lbl">Invalidation</span>${escapeHtml(t.thesisInvalidate||'—')}</div>
             <div class="trade-detail-row"><span class="lbl">Psychology</span>${escapeHtml((t.psychTags||[]).join(', ')||'—')} · Following system: ${escapeHtml(t.followingSystem||'—')}</div>
+            ${fxDetailRow(t)}
             <div class="trade-detail-row"><span class="lbl">Management</span>${escapeHtml(t.mgmtNotes||'—')}</div>
             <div class="trade-detail-row"><span class="lbl">One lesson</span>${escapeHtml(t.lesson||'—')}</div>
             ${(t.updates||[]).length ? `<div class="trade-detail-row"><span class="lbl">Live notes</span></div>${fvNotesTimelineHtml(t)}` : ''}
             ${t.screenshot?`<img src="${t.screenshot}" style="max-width:100%; border-radius:6px; margin-top:6px; border:1px solid var(--line);">`:''}
+            ${(t.shots && (t.shots.entry || t.shots.exit)) ? `<div class="fx-shots" data-fx-shots="${t.id}"></div>` : ''}
             <div class="trade-actions">
               <button class="btn ghost" data-note-trade="${t.id}">📝 Note</button>
               <button class="btn ghost" data-chart-trade="${escapeHtml(t.ticker||'')}">Chart</button>
@@ -10555,6 +11714,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const panel = document.getElementById('apanel-'+name);
     if(panel) panel.classList.add('active');
     if(name==='afterexit'){ try{ renderAfterExit(true); }catch(e){ console.warn(e); } }
+    if(name==='tax'){ try{ fxRenderTax(); }catch(e){ console.warn(e); } }
   }
   const analyticsSubnavEl = document.getElementById('analyticsSubnav');
   if(analyticsSubnavEl){
@@ -11375,7 +12535,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 
     // ---- Trading Risk settings: account capital, max risk per trade, daily loss limit.
     // Feeds the live risk warning + daily-loss banner in the trade form and Overview.
-    [['settAccountCapital','accountCapital'], ['settMaxRiskPct','maxRiskPct'], ['settMaxAllocationPct','maxAllocationPct'], ['settMaxSlPct','maxSlPct'], ['settDailyLossLimit','dailyLossLimit']].forEach(([elId, key])=>{
+    [['settAccountCapital','accountCapital'], ['settMaxRiskPct','maxRiskPct'], ['settMaxAllocationPct','maxAllocationPct'], ['settMaxSlPct','maxSlPct'], ['settDailyLossLimit','dailyLossLimit'], ['settWeeklyLossLimit','weeklyLossLimit'], ['settMaxOpenRiskPct','maxOpenRiskPct'], ['settMaxTradesDay','maxTradesDay']].forEach(([elId, key])=>{
       const el = document.getElementById(elId);
       if(!el) return;
       el.value = appSettings[key] || '';
@@ -11594,16 +12754,17 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function plCompute(period){
     var rg = plRange(period), by = {};
     var get = function(tk){ return by[tk] || (by[tk] = {ticker:tk, realised:0, realisedCount:0, wins:0, unreal:null, qty:0, avg:null, ltp:null, dayPct:null, dayPnl:null, cost:0, value:null, dir:'', live:false, key:bkSymbolKey(tk)}); };
-    var R = {realised:0, count:0, wins:0, losses:0, grossWin:0, grossLoss:0, closedCost:0, trades:[]};
+    var R = {realised:0, count:0, wins:0, losses:0, grossWin:0, grossLoss:0, closedCost:0, trades:[], charges:0};
     var series = {};
     (db.trades||[]).forEach(function(t){
       if(!t.exitDT) return;
       var pnl = parseFloat(t.pnl), d = (t.exitDT||'').slice(0,10);
       if(isNaN(pnl) || !d) return;
       if(rg.from && d<rg.from) return; if(rg.to && d>rg.to) return;
+      if(fxNetMode){ var fxc = fxTradeCharges(t); if(fxc){ pnl -= fxc.total; R.charges += fxc.total; } }
       var row = get(t.ticker||'—'); row.realised += pnl; row.realisedCount++; if(pnl>=0) row.wins++;
       var eT = Date.parse(t.entryDT||''), xT = Date.parse(t.exitDT||''), rr = parseFloat(t.rMultiple), ed = t.entryDT ? new Date((t.entryDT.length<=10 ? t.entryDT+'T09:15' : t.entryDT)) : null;
-      R.trades.push({ticker:t.ticker||'—', pnl:pnl, exit:d, dir:t.direction==='short'?'short':'long', setup:(t.setupType||'').trim(), tf:(t.timeframe||'').trim(),
+      R.trades.push({src:t, ticker:t.ticker||'—', pnl:pnl, exit:d, dir:t.direction==='short'?'short':'long', setup:(t.setupType||'').trim(), tf:(t.timeframe||'').trim(),
         hold:(!isNaN(eT) && !isNaN(xT) && xT>=eT) ? (xT-eT)/864e5 : null, r:isNaN(rr) ? null : rr, entryWd: ed && !isNaN(ed) ? PL_WD[ed.getDay()] : null});
       R.realised += pnl; R.count++; if(pnl>=0){ R.wins++; R.grossWin += pnl; } else { R.losses++; R.grossLoss += -pnl; }
       var sz = parseFloat(t.posSize); if(!isNaN(sz)) R.closedCost += sz;
@@ -12014,7 +13175,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       {id:'sector', t:'Sector', g:plGroups(T, function(t){ return plSector(t.ticker); })},
       {id:'hold', t:'Holding period', g:plGroups(T, function(t){ return plHoldBucket(t.hold); }, PL_HOLD), fixed:true},
       {id:'wd', t:'Entry weekday', g:plGroups(T, function(t){ return t.entryWd; }, PL_WD.slice(1).concat(PL_WD[0])), fixed:true}
-    ];
+    ].concat(fxExtraDims(T));
   }
 
   function plRenderStats(c, A){
@@ -12147,7 +13308,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       if(A.holdL > A.holdW*1.3) push('neg', 'Losers are held longer than winners (<b>'+plHoldFmt(A.holdL)+'</b> vs '+plHoldFmt(A.holdW)+') — cut losses sooner.');
       else if(A.holdW > A.holdL*1.3) push('pos', 'You let winners run (<b>'+plHoldFmt(A.holdW)+'</b>) and cut losers fast ('+plHoldFmt(A.holdL)+').');
     }
-    var cand = []; dims.forEach(function(d){ if(d.id==='dir' || d.g.length<2) return; d.g.forEach(function(x){ if(x.n>=3 && x.n<A.n && !/^(Untagged|Not set|Other \/ unlisted)$/.test(x.k)) cand.push({d:d.t, x:x}); }); });
+    var cand = []; dims.forEach(function(d){ if(d.id==='dir' || d.g.length<2) return; d.g.forEach(function(x){ if(x.n>=3 && x.n<A.n && !/^(Untagged|Not set|Other \/ unlisted|Unknown|Not graded)$/.test(x.k)) cand.push({d:d.t, x:x}); }); });
     if(cand.length){
       cand.sort(function(a,b){ return b.x.net-a.x.net; });
       var b = cand[0], w = cand[cand.length-1];
@@ -12159,6 +13320,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     if(A.top3Share!==null && A.nTk>3) push(A.top3Share>=70?'neg':'nu', 'Top 3 stocks ('+A.top3.map(function(x){ return escapeHtml(x[0]); }).join(', ')+') made <b>'+Math.round(A.top3Share)+'%</b> of booked gross profit'+(A.top3Share>=70?' — results depend on a few names.':'.'));
     if(A.maxDD<0) push(A.curDD<0?'neg':'pos', 'Max drawdown <b>'+plMoney(A.maxDD)+'</b>'+(A.ddFrom?' ('+A.ddFrom+' → '+A.ddTo+')':'')+(A.curDD<0 ? '; currently '+plMoney(A.curDD)+' below the peak.' : '; you are at a new equity high.'));
     if(A.maxLS>=3) push('neg', 'Longest losing streak: <b>'+A.maxLS+' trades</b> — have a rule to pause or cut size after 3 losses.');
+    try{ fxExtraInsights(c, A).forEach(function(x){ push(x[0], x[1]); }); }catch(e){}
     el.innerHTML = out.join('');
   }
 
@@ -12168,6 +13330,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     var A = plAnalytics(c);
     plRenderComponents(c); plRenderStats(c, A); plRenderWaterfall(c); plRenderEdge(c, A); plRenderCumulative(c); plRenderDrawdown(c); plRenderMonthly(c);
     plRenderAttr(c); plRenderDist(c, A); plRenderProfile(c, A); plRenderStockBars(c); plRenderPareto(c, A); plRenderInsights(c, A);
+    try{ fxRenderPnlExtras(c, A); }catch(e){ console.error('fx pnl', e); }
     if(!fromLive || !document.activeElement || !document.activeElement.closest('#plUnmapped')) plRenderUnmapped(c);
     bkPaintBadges();
   }
@@ -13599,6 +14762,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       var scan = btb.scanning ? 'Scanning prices…' : btb.building ? 'Building history '+btb.bDone+'/'+btb.bTotal : (btb.q ? 'Breadth updated '+btbAgo(btb.q.at) : '');
       var clock = new Date(Date.now()+19800000).toISOString().slice(11,19);
       var html = '<span class="tv-st click" data-tvgo="settings"><span class="d '+prov[0]+'"></span>'+escapeHtml(prov[1])+'</span>'+
+        (function(){ try{ return fxRiskChip(); }catch(e){ return ''; } })()+
         (ready ? '<span class="tv-st hide-t"><span class="d '+q[0]+'"></span>'+escapeHtml(q[1])+'</span>' : '')+
         '<span class="tv-st"><span class="d '+(/synced|online|ok/i.test(syncCls+' '+sync)?'ok':/error|fail/i.test(syncCls+' '+sync)?'err':'')+'"></span>'+escapeHtml(sync||'—')+'</span>'+
         '<span class="tv-st grow hide-t">'+escapeHtml(scan)+'</span>'+
@@ -13616,7 +14780,10 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   setInterval(tvPaint, 1000); setTimeout(tvPaint, 300);
 
   function onTradePanelActivated(name){
-    if(name==='portfolio'){ renderPortfolio(); try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
+    if(name==='portfolio'){ renderPortfolio(); try{ renderTradeOverview(); }catch(e){} try{ fxRenderRisk(); }catch(e){} bkMaybeRefresh(); }
+    else if(name==='plan'){ try{ fxRenderPlan(); fxPlanTick(true); }catch(e){ console.error(e); } }
+    else if(name==='review'){ try{ fxRenderReview(); }catch(e){ console.error(e); } }
+    else if(name==='entry'){ try{ fxSizeRender(); fxCheckRender(); }catch(e){} }
     else if(name==='pnl'){ renderPnlPanel(); try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
     else if(name==='chart'){ tcInit(); tcRefreshTickerList(); tcChromeDirty = true; tcLoad(); bkMaybeRefresh(); }
     else if(name==='overview'){ try{ renderTradeOverview(); }catch(e){} bkMaybeRefresh(); }
@@ -13796,7 +14963,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 
     // ---------- top bar / page title / avatar ----------
     const TITLES = { home:'Home', trades:'Trade Log', notes:'Notes', settings:'Settings' };
-    const SUBNAV_LABEL = { overview:'Overview', portfolio:'Portfolio', pnl:'P&L', chart:'Chart', history:'Trade history', analytics:'Analysis', entry:'New trade' };
+    const SUBNAV_LABEL = { overview:'Overview', plan:'Plan & alerts', review:'Weekly review', portfolio:'Portfolio', pnl:'P&L', chart:'Chart', history:'Trade history', analytics:'Analysis', entry:'New trade' };
     function currentView(){
       const v = document.querySelector('.view.active'); return v ? v.id.replace('view-','') : 'home';
     }
@@ -14277,6 +15444,25 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     afterView(); updateSidebarCard();
     try{ renderFvHome(); }catch(e){ console.error('fv home first paint', e); }
   }catch(err){ console.error('TradeVerge v2 enhancements failed to initialise', err); }
+  })();
+
+  // ---------- wiring ----------
+  (function fxInit(){
+    try{ fxInitForm(); }catch(e){ console.error('fx form', e); }
+    try{ fxInitPlan(); }catch(e){ console.error('fx plan', e); }
+    try{ fxInitReview(); }catch(e){ console.error('fx review', e); }
+    try{ fxResetForm(); }catch(e){}
+    var nt = fxEl('fxNetToggle');
+    if(nt) nt.addEventListener('click', function(e){ var b = e.target.closest('[data-net]'); if(!b) return; fxNetMode = b.getAttribute('data-net')==='1'; nt.querySelectorAll('[data-net]').forEach(function(x){ x.classList.toggle('on', x===b); }); try{ renderPnlPanel(); }catch(x){} });
+    var mc = fxEl('fxMcSeg');
+    if(mc) mc.addEventListener('click', function(e){ var b = e.target.closest('[data-fxmc]'); if(!b) return; fxMcN = +b.getAttribute('data-fxmc'); mc.querySelectorAll('[data-fxmc]').forEach(function(x){ x.classList.toggle('on', x===b); }); try{ fxRenderMc(plCompute(plPeriod)); }catch(x){} });
+    document.addEventListener('click', function(e){
+      var g = e.target.closest && e.target.closest('[data-tvgo="risk"]'); if(g){ openTradeNav('portfolio'); setTimeout(function(){ var c = fxEl('fxRiskCard'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); }
+    });
+    var hp = fxEl('tpanel-history'); if(hp && 'MutationObserver' in window) new MutationObserver(function(){ fxFillShots(hp); }).observe(hp, {childList:true, subtree:true});
+    var _ra = renderAll;
+    renderAll = function(){ var r = _ra.apply(this, arguments); try{ if(fxEl('tpanel-plan').classList.contains('active')) fxRenderPlan(); if(fxEl('tpanel-review').classList.contains('active')) fxRenderReview(); if(fxEl('tpanel-portfolio').classList.contains('active')) fxRenderRisk(); }catch(e){} return r; };
+    setTimeout(function(){ fxPlanTick(true).catch(function(){}); }, 4000);
   })();
 
 })();
