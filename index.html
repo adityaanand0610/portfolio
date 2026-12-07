@@ -3863,6 +3863,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 #tpanel-pnl .pl-toolbar{ flex-wrap:wrap; row-gap:8px; }
 #fxNetNote:empty{ display:none; }
 
+.pl-insights li:last-child:nth-child(odd){ grid-column:1 / -1; }
+
 /* trade form: size it, rules, checklist, plan banner, shots */
 .fx-size{ margin:4px 0 12px; border:1px solid var(--line); border-radius:var(--radius-md,10px); background:var(--surface-raised); padding:10px 12px; font-size:12.5px; color:var(--ink-dim); }
 .fx-size-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
@@ -3928,7 +3930,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 .fx-post{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
 .fx-post-h, .fx-post-r{ display:grid; grid-template-columns:70px 1fr 1fr; gap:12px; align-items:center; }
 .fx-post-h span{ font:600 10px var(--font); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-faint); }
-.fx-post-r > span{ font:600 12px var(--mono); color:var(--ink-dim); }
+.fx-post-r > span{ font:600 12px var(--mono); color:var(--ink-dim); white-space:nowrap; }
 .fx-pb{ display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; align-items:center; }
 .fx-pb .tr{ position:relative; height:14px; background:var(--surface-raised); border-radius:3px; overflow:hidden; }
 .fx-pb .tr::after{ content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line-strong); }
@@ -3968,6 +3970,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 .fx-rbar{ flex-basis:100%; height:8px; background:var(--surface-raised); border-radius:4px; overflow:hidden; }
 .fx-rbar i{ display:block; height:100%; background:var(--teal); } .fx-rbar i.warn{ background:var(--warn, #e0a030); } .fx-rbar i.over{ background:var(--rose); }
 .fx-rflags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.fx-risk-est{ font-size:12.5px; color:var(--ink-dim); margin:-4px 0 10px; line-height:1.5; } .fx-risk-est b{ color:var(--ink); font-family:var(--mono); }
+.fx-est{ color:var(--ink-dim); font-style:italic; }
 
 /* weekly review */
 .fx-rv-nav{ display:flex; align-items:center; gap:8px; }
@@ -3997,12 +4001,32 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   .pl-stats.fx-4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .fx-mist-sum{ grid-template-columns:1fr; }
   .fx-mt-r{ grid-template-columns:minmax(0,1.3fr) 40px 38px 62px 70px; gap:6px; }
+  .pl-attr-r{ grid-template-columns:minmax(0,1.3fr) 46px 38px minmax(24px,.6fr) 58px !important; }
   .fx-ch-form{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .fx-rv-grid, .fx-rv-form{ grid-template-columns:1fr; }
   .fx-chb{ grid-template-columns:90px 1fr 76px; }
-  .fx-post-h, .fx-post-r{ grid-template-columns:56px 1fr 1fr; gap:8px; }
+  .fx-post-h, .fx-post-r{ grid-template-columns:62px 1fr 1fr; gap:8px; }
+  .fx-pb{ grid-template-columns:minmax(0,1fr); gap:2px; } .fx-pb span{ text-align:left; }
   .fx-size-h{ flex-wrap:wrap; }
 }
+
+/* Portfolio summary: the old dark-hero colours (white / beige) were unreadable on the flat light strip */
+html:root body #tpanel-portfolio .pf-cur-val{ color:var(--ink) !important; }
+html:root body #tpanel-portfolio .pf-cur-sub, html:root body #tpanel-portfolio .pf-chip .pf-k, html:root body #tpanel-portfolio .pf-chip .pf-s{ color:var(--ink-faint) !important; }
+html:root body #tpanel-portfolio .pf-cur-sub b, html:root body #tpanel-portfolio .pf-chip .pf-v{ color:var(--ink) !important; }
+html:root body #tpanel-portfolio .pf-chip .pos, html:root body #tpanel-portfolio .pf-pill.pos{ color:var(--teal) !important; }
+html:root body #tpanel-portfolio .pf-chip .neg, html:root body #tpanel-portfolio .pf-pill.neg{ color:var(--rose) !important; }
+html:root body #tpanel-portfolio .pf-pill small{ color:inherit !important; opacity:.85; }
+/* weekend / closed days in the calendar: dimmed, but still readable */
+.tcal-cell.wk-off{ opacity:.8 !important; }
+html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark"] body #homeDate{ color:#9aa6b3 !important; }
+/* amount toggle in the top bar (≥768px) */
+@media (min-width:768px){
+  html:root body #view-trades .trade-subnav-row{ display:none !important; }
+  .topbar-actions .amount-visibility-toggle{ width:34px; height:34px; border-radius:var(--radius-sm, 8px); flex:none; }
+}
+@media (min-width:1180px){ #apanel-risk.active > .tr-group{ grid-column:1 / -1; } }
+#apanel-afterexit > .td-card{ margin-bottom:14px; }
 </style>
 </head>
 <body class="on-home-view">
@@ -4531,8 +4555,6 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           <div class="pl-stock-bars" id="plStockBars"></div>
         </div>
         <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Trade management · MAE / MFE</span><span class="td-card-sub" id="fxMaeSub"></span></div><div id="fxMae"></div></div>
-        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>After the exit</span><span class="td-card-sub" id="fxPostSub"></span></div><div id="fxPost"></div></div>
-        <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Mistakes &amp; emotions · what they cost</span></div><div id="fxMist"></div></div>
         <div class="td-card pl-span6"><div class="td-card-head pl-head"><span>Monte Carlo · next trades</span><div class="eq-range-toggle" id="fxMcSeg"><button class="eq-range-btn" data-fxmc="50">50</button><button class="eq-range-btn on" data-fxmc="100">100</button><button class="eq-range-btn" data-fxmc="250">250</button></div></div><div class="td-card-sub" id="fxMcSub" style="margin-bottom:6px;"></div><div id="fxMc"></div></div>
         <div class="td-card pl-span12">
           <div class="td-card-head"><span>Insights</span><span class="td-card-sub">generated from your trades in this period</span></div>
@@ -4667,7 +4689,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 <button class="trade-subnav-btn" data-apanel="tax">Tax &amp; Charges</button>
 </div>
 <div class="analytics-subpanel active" id="apanel-strategy">
-<div class="tr-group"><div class="tr-seg"><button class="tr-seg-btn on" data-g="g5" data-p="0">Ticker</button><button class="tr-seg-btn" data-g="g5" data-p="1">Setup</button><button class="tr-seg-btn" data-g="g5" data-p="2">Timeframe</button><button class="tr-seg-btn" data-g="g5" data-p="3">Position size</button></div><div class="tr-pane on" data-g="g5" data-p="0">
+<div class="tr-group"><div class="tr-seg"><button class="tr-seg-btn on" data-g="g5" data-p="0">Ticker</button><button class="tr-seg-btn" data-g="g5" data-p="3">Position size</button></div><div class="tr-pane on" data-g="g5" data-p="0">
         <div class="td-card">
           <div class="td-list-head">
             <div class="td-card-head" style="margin-bottom:0;"><span>Performance by Ticker</span></div>
@@ -4679,14 +4701,6 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
             </select>
           </div>
           <div id="tdByTicker"></div>
-        </div>
-</div><div class="tr-pane" data-g="g5" data-p="1">
-        <div class="td-card">
-          <div id="tdByCatalyst"></div>
-        </div>
-</div><div class="tr-pane" data-g="g5" data-p="2">
-        <div class="td-card">
-          <div id="tdByTimeframe"></div>
         </div>
 </div><div class="tr-pane" data-g="g5" data-p="3">
         <div class="td-card">
@@ -4702,17 +4716,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 </div>
 <div class="analytics-subpanel" id="apanel-risk">
         <div class="td-stat-grid" id="tdRiskStats"></div>
-        <div class="td-card">
-          <div class="td-card-head"><span>R-Multiple Distribution</span></div>
-          <div id="tdRDist"></div>
-        </div>
-        <div class="td-card" id="tdCostsCard" style="display:none;">
-          <div class="td-card-head"><span>Costs &amp; Charges</span></div>
-          <div class="td-card-sub" style="margin-bottom:8px; display:block;">Brokerage, STT, DP charges, GST &amp; MTF interest — from every P&amp;L Statement you've imported. Gross P&amp;L below covers only trades closed inside those same statement periods, so the two numbers are apples-to-apples.</div>
-          <div class="td-stat-grid" id="tdCostsStats"></div>
-          <div id="tdCostsBreakdown" style="margin-top:10px;"></div>
-        </div>
-<div class="tr-group"><div class="tr-seg"><button class="tr-seg-btn on" data-g="g6" data-p="0">Plan followed</button><button class="tr-seg-btn" data-g="g6" data-p="1">System</button><button class="tr-seg-btn" data-g="g6" data-p="2">Psychology</button><button class="tr-seg-btn" data-g="g6" data-p="3">Market</button></div><div class="tr-pane on" data-g="g6" data-p="0">
+
+<div class="tr-group"><div class="tr-seg"><button class="tr-seg-btn on" data-g="g6" data-p="0">Plan followed</button><button class="tr-seg-btn" data-g="g6" data-p="1">System</button><button class="tr-seg-btn" data-g="g6" data-p="2">Mistakes &amp; psychology</button><button class="tr-seg-btn" data-g="g6" data-p="3">Market</button></div><div class="tr-pane on" data-g="g6" data-p="0">
         <div class="td-card">
           <div id="tdPlanAdherence"></div>
         </div>
@@ -4781,6 +4786,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       <div id="lessonsList"></div>
 </div>
 <div class="analytics-subpanel" id="apanel-afterexit">
+      <div class="td-card" style="margin-bottom:14px;"><div class="td-card-head pl-head"><span>How stocks moved after you exited</span><span class="td-card-sub" id="fxPostSub"></span></div><div id="fxPost"></div></div>
       <div class="td-list-head">
         <div class="td-card-head" style="margin-bottom:0;"><span>After You Sold</span></div>
         <button class="td-list-sort" id="pxRefresh">↻ Refresh prices</button>
@@ -4793,6 +4799,12 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 <div class="analytics-subpanel" id="apanel-tax">
   <div class="td-card"><div class="td-card-head pl-head"><span>Tax summary by financial year</span><span class="td-card-sub">estimate · not tax advice</span></div><div id="fxTax"></div></div>
   <div class="td-card"><div class="td-card-head pl-head"><span>Estimated charges · all closed trades</span></div><div id="fxCharges"></div></div>
+        <div class="td-card" id="tdCostsCard" style="display:none;">
+          <div class="td-card-head"><span>Actual charges · from imported statements</span></div>
+          <div class="td-card-sub" style="margin-bottom:8px; display:block;">Brokerage, STT, DP charges, GST &amp; MTF interest — from every P&amp;L Statement you've imported. Gross P&amp;L below covers only trades closed inside those same statement periods, so the two numbers are apples-to-apples.</div>
+          <div class="td-stat-grid" id="tdCostsStats"></div>
+          <div id="tdCostsBreakdown" style="margin-top:10px;"></div>
+        </div>
   <div class="td-card"><div class="td-card-head pl-head"><span>Charge rates</span><span class="td-card-sub">defaults: Groww equity pricing — edit to match your broker</span></div><div class="fx-ch-form" id="fxChForm"></div></div>
 </div>
 </div>
@@ -5262,7 +5274,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     <div class="cmdk-panel">
       <div class="cmdk-input-row">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Search notes and trades…" autocomplete="off">
+        <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Search notes, trades, tags, lessons, plans…" autocomplete="off">
         <span class="cmdk-esc">ESC</span>
       </div>
       <div class="cmdk-results" id="cmdkResults"></div>
@@ -5361,17 +5373,19 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 
   // ---------- open risk & rules ----------
   function fxOpenRisk(){
-    var cap = fxCapital(), rows = [], tot = 0, noSl = 0;
+    var cap = fxCapital(), rows = [], tot = 0, noSl = 0, est = 0, msl = fxNum(appSettings.maxSlPct);
     (db.trades||[]).forEach(function(t){
       if(!fxIsOpen(t)) return;
       var ep = fxNum(t.entryPrice), q = fxNum(t.qty), sl = fxNum(t.slPrice); if(!(ep>0)) return;
       var lg = t.direction!=='short', risk = null, locked = false;
-      if(sl!==null && sl>0){ var per = lg ? ep-sl : sl-ep; risk = Math.max(0, per)*q; locked = per<=0; } else noSl++;
-      rows.push({t:t, risk:risk, locked:locked, pct: (cap && risk!==null) ? risk/cap*100 : null});
+      var e = null;
+      if(sl!==null && sl>0){ var per = lg ? ep-sl : sl-ep; risk = Math.max(0, per)*q; locked = per<=0; }
+      else { noSl++; if(msl>0){ e = ep*msl/100*q; est += e; } }
+      rows.push({t:t, risk:risk, est:e, locked:locked, pct: (cap && risk!==null) ? risk/cap*100 : (cap && e!==null ? e/cap*100 : null)});
       if(risk) tot += risk;
     });
     rows.sort(function(a,b){ return (b.risk||0)-(a.risk||0); });
-    return {rows:rows, total:tot, pct: cap ? tot/cap*100 : null, noSl:noSl, cap:cap, limit: fxNum(appSettings.maxOpenRiskPct)};
+    return {rows:rows, total:tot, pct: cap ? tot/cap*100 : null, noSl:noSl, est:est, estPct: cap ? est/cap*100 : null, msl:msl, cap:cap, limit: fxNum(appSettings.maxOpenRiskPct)};
   }
   function fxRealisedBetween(from, to){
     var s = 0, n = 0;
@@ -5431,6 +5445,19 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       img.src = url;
     });
   }
+  // Shrink big numbers so they never spill out of their tiles (e.g. crore-sized P&L on tablets).
+  var FX_FIT_SEL = '.td-stat-val, .td-hero-stat-val, .tcal-stat-val, .td-kv-val, .pf-cur-val, .pl-stat b, .fx-mist-sum b, .fx-risk-top b, .pl-comp-grid .val, .pf-summary .val';
+  var fxFitT = 0;
+  function fxFit(){
+    document.querySelectorAll(FX_FIT_SEL).forEach(function(el){
+      if(!el.offsetParent) return;
+      if(el.dataset.fxFs){ el.style.fontSize = ''; delete el.dataset.fxFs; }
+      if(el.scrollWidth <= el.clientWidth+1) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+      while(el.scrollWidth > el.clientWidth+1 && fs > 11 && g++ < 14){ fs -= 1; el.style.fontSize = fs+'px'; el.dataset.fxFs = '1'; }
+    });
+  }
+  function fxFitSoon(){ if(fxFitT) return; fxFitT = requestAnimationFrame(function(){ fxFitT = 0; try{ fxFit(); }catch(e){} }); }
   function fxShotImg(src, lbl){ return '<figure class="fx-shot"><img src="'+src+'" alt="'+escapeHtml(lbl)+'"><figcaption>'+escapeHtml(lbl)+'</figcaption></figure>'; }
   function fxFillShots(root){
     (root||document).querySelectorAll('[data-fx-shots]:not([data-fx-done])').forEach(function(el){
@@ -5461,7 +5488,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function fxChecklistStatus(t){ var c = t.checklist; if(!c || !c.total) return 'Not used'; var d = (c.done||[]).length; return d>=c.total ? 'Complete' : d>0 ? 'Partial' : 'Not used'; }
 
   // ---------- trade-form integration ----------
-  var fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}};
+  var fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}, initSL:null};
+  // R-multiple is measured against the stop you started with; trailing the stop later must not change it.
+  function fxRiskSL(slVal){ return (editingTradeId && fxForm.initSL) ? fxForm.initSL : slVal; }
   var FX_MISTAKES = ['moved-stop','no-stop','oversized','chased-entry','averaged-down','held-loser','sold-winner-early','ignored-plan','overtrading','against-market'];
   function fxSizeRender(){
     var el = fxEl('fxSizeBody'), wn = fxEl('fxRuleWarn'); if(!el) return;
@@ -5470,7 +5499,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     var per = (ep>0 && sl>0) ? (dir==='short' ? sl-ep : ep-sl) : null, html = '';
     var ri = fxEl('fxSizeRisk'); if(ri && !ri.value && fxNum(appSettings.maxRiskPct)) ri.placeholder = appSettings.maxRiskPct;
     var head = '';
-    if(!cap){ html = '<div>Set your <a href="#" data-goto-settings>account capital</a> in Settings to get a suggested quantity.</div>'; }
+    if(!cap){ html = '<div>Set your <a href="#" data-fx-risk-settings="settAccountCapital">account capital</a> in Settings to get a suggested quantity.</div>'; }
     else if(per===null){ html = '<div>Enter entry and stop-loss to size the position. Risk budget: <b>'+fmtMoney(cap*riskPct/100)+'</b>.</div>'; }
     else if(per<=0){ html = '<div class="neg">Stop-loss is on the wrong side of the entry for a '+dir+'.</div>'; }
     else {
@@ -5485,6 +5514,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       if(!editingTradeId){ var mt = fxNum(appSettings.maxTradesDay), d = fxEl('trDate').value || todayKey(); if(mt>0 && d===todayKey()){ var n = fxTradesOn(d); if(n>=mt) lines.push(['over', 'This would be trade #'+(n+1)+' today — your limit is '+mt+'.']); } }
       R.breach.forEach(function(b){ if(!/trades today/.test(b) && !(extra && /^Open risk/.test(b))) lines.push(['over', '⛔ '+b]); });
       if(extra && R.openPct!==null) lines.push([R.risk.limit>0 && R.openPct>R.risk.limit ? 'over' : 'ok', 'Open risk after this trade: <b>'+R.openPct.toFixed(1)+'%</b> of capital'+(R.risk.limit>0 ? ' (limit '+R.risk.limit+'%)' : '')+'.']);
+      var cur = fxNum(fxEl('trSLPrice').value);
+      if(editingTradeId && fxForm.initSL && cur && Math.abs(cur-fxForm.initSL)>1e-9) lines.push(['ok', 'R-multiple uses your initial stop <b>'+bkPx(fxForm.initSL)+'</b> (current '+bkPx(cur)+'). <button type="button" class="fx-link" id="fxInitSlReset">Use current stop as initial</button>']);
       wn.innerHTML = lines.map(function(l){ return '<div class="tr-risk-indicator '+l[0]+'">'+l[1]+'</div>'; }).join('');
     }
   }
@@ -5512,17 +5543,19 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     else if(ex && ex.planId) o.planId = '';
     var ed = fxD(fxEl('trEntryDT').value) || fxEl('trDate').value;
     if(!(ex && ex.regime) && ed){ var rg = fxRegimeSnapshot(ed); if(rg) o.regime = rg; }
+    var slNow = fxNum(fxEl('trSLPrice').value);
+    if(ex){ if(fxForm.initSL) o.initialSL = fxForm.initSL; } else if(slNow) o.initialSL = slNow;
     return o;
   }
   function fxResetForm(){
-    fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}};
+    fxForm = {planId:null, checkDone:{}, shots:{}, dropShots:{}, initSL:null};
     try{ setChips('fxMistakeChips', []); }catch(e){}
     var ri = fxEl('fxSizeRisk'); if(ri) ri.value = '';
     var ep = fxEl('fxExitShotPreview'); if(ep) ep.innerHTML = ''; var ei = fxEl('fxExitShot'); if(ei) ei.value = '';
     fxCheckRender(); fxSizeRender(); fxPlanBanner();
   }
   function fxFillForm(t){
-    fxForm = {planId:t.planId||null, checkDone:{}, shots:{}, dropShots:{}};
+    fxForm = {planId:t.planId||null, checkDone:{}, shots:{}, dropShots:{}, initSL: fxNum(t.initialSL) || fxNum(t.slPrice)};
     ((t.checklist && t.checklist.done) || []).forEach(function(i){ fxForm.checkDone[i] = true; });
     try{ setChips('fxMistakeChips', t.mistakeTags||[]); }catch(e){}
     fxCheckRender(); fxSizeRender(); fxPlanBanner();
@@ -5555,6 +5588,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     var xs = fxEl('fxExitShot'); if(xs) xs.addEventListener('change', function(e){ var f = e.target.files[0]; if(!f) return; fxCompress(f).then(function(d){ fxForm.shots.exit = d; fxEl('fxExitShotPreview').innerHTML = '<img src="'+d+'" class="fx-prev">'; }).catch(function(err){ showToast(err.message, 'error'); }); });
     document.addEventListener('click', function(e){
       if(e.target.closest('#fxPlanUnlink')){ fxForm.planId = null; fxPlanBanner(); }
+      if(e.target.closest('#fxInitSlReset')){ fxForm.initSL = fxNum(fxEl('trSLPrice').value); try{ autoCalcTradeFields(); }catch(x){} fxSizeRender(); }
       if(e.target.closest('#fxCheckEdit') || e.target.closest('#fxClOpen')){ e.preventDefault(); fxClEditor(); }
     });
   }
@@ -5578,14 +5612,14 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   var fxEn = null, fxEnBusy = false, fxEnProg = {done:0, total:0, err:'', at:0}, fxEnErr = {}, fxEnLastKick = 0;
   function fxEnDisk(){ if(fxEn) return fxEn; try{ fxEn = JSON.parse(localStorage.getItem(FX_EN_LS)||'{}') || {}; }catch(e){ fxEn = {}; } return fxEn; }
   function fxEnSave(){ try{ localStorage.setItem(FX_EN_LS, JSON.stringify(fxEnDisk())); }catch(e){} }
-  function fxSig(t){ return [t.ticker, fxEntryDate(t), fxExitDate(t), t.entryPrice, t.exitPrice, t.slPrice, t.direction||'long'].join('|'); }
+  function fxSig(t){ return [t.ticker, fxEntryDate(t), fxExitDate(t), t.entryPrice, t.exitPrice, t.initialSL||t.slPrice, t.direction||'long'].join('|'); }
   function fxEnGet(t){ var e = fxEnDisk()[t.id]; return (e && e.sig===fxSig(t)) ? e : null; }
   function fxEnEligible(t){ return t.exitDT && t.ticker && /^\d{4}-\d{2}-\d{2}$/.test(fxEntryDate(t)) && /^\d{4}-\d{2}-\d{2}$/.test(fxExitDate(t)) && fxNum(t.entryPrice)>0 && fxNum(t.exitPrice)>0; }
   function fxEnNeeds(t){ if(!fxEnEligible(t)) return false; var e = fxEnGet(t); return !e || (!e.final && Date.now()-e.at > 12*3600e3); }
   function fxIdxOnOrBefore(arr, d){ var lo = 0, hi = arr.length-1, ans = -1; while(lo<=hi){ var m = (lo+hi)>>1; if(arr[m].date<=d){ ans = m; lo = m+1; } else hi = m-1; } return ans; }
   function fxNiftyClose(nb, d){ var i = fxIdxOnOrBefore(nb, d); return i<0 ? null : nb[i].c; }
   function fxComputeTrade(t, bars, nb){
-    var ed = fxEntryDate(t), xd = fxExitDate(t), ep = fxNum(t.entryPrice), xp = fxNum(t.exitPrice), sl = fxNum(t.slPrice), lg = t.direction!=='short';
+    var ed = fxEntryDate(t), xd = fxExitDate(t), ep = fxNum(t.entryPrice), xp = fxNum(t.exitPrice), sl = fxNum(t.initialSL) || fxNum(t.slPrice), lg = t.direction!=='short';
     var o = {sig:fxSig(t), at:Date.now()};
     var i1 = fxIdxOnOrBefore(bars, xd), i0 = i1; while(i0>0 && bars[i0-1].date>=ed) i0--;
     if(i1<0 || bars[i1].date<ed){ o.err = 'no candles in the holding window'; o.final = true; return o; }
@@ -5654,9 +5688,11 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   }
   var fxEnRpT = 0;
   function fxEnRepaint(now){
-    var pn = fxEl('tpanel-pnl'); if(!pn || !pn.classList.contains('active')) return;
+    var pn = fxEl('tpanel-pnl'), ax = fxEl('apanel-afterexit'), pOn = pn && pn.classList.contains('active'), aOn = ax && ax.classList.contains('active') && fxEl('tpanel-analytics').classList.contains('active');
+    if(!pOn && !aOn) return;
     if(!now && Date.now()-fxEnRpT < 1500) return; fxEnRpT = Date.now();
-    try{ renderPnlPanel(); }catch(e){}
+    if(pOn) try{ renderPnlPanel(); }catch(e){}
+    if(aOn) try{ fxRenderAfterExit(); }catch(e){}
   }
   function fxEnStatus(){
     if(!bkReady()) return 'Connect the data provider in Settings to analyse price paths.';
@@ -5719,7 +5755,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       else {
         bits.push('Risk '+bkPx(per)+'/share ('+(per/f.trigger*100).toFixed(1)+'%)');
         if(f.target>0){ var rw = f.dir==='short' ? f.trigger-f.target : f.target-f.trigger; if(rw>0) bits.push('Reward:risk <b>'+(rw/per).toFixed(1)+'R</b>'); }
-        var q = fxPlanSize(f.trigger, f.sl, f.dir); if(q!==null) bits.push('Size <b>'+q.toLocaleString('en-IN')+'</b> shares ('+fmtMoney(q*f.trigger)+')');
+        var q = fxPlanSize(f.trigger, f.sl, f.dir), cap = fxNum(appSettings.accountCapital), rp = fxNum(appSettings.maxRiskPct) || 1;
+        if(q!==null) bits.push('Size <b>'+q.toLocaleString('en-IN')+'</b> shares ('+fmtMoney(q*f.trigger)+(cap && q < Math.floor(cap*rp/100/per) ? ', capped by your allocation limit' : '')+')');
+        else if(!cap) bits.push('set account capital in Settings for a suggested size');
       }
     }
     el.innerHTML = bits.join(' · ');
@@ -5895,6 +5933,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   }
 
   // ---------- P&L tab: after the exit ----------
+  function fxClosedAll(){ return (db.trades||[]).filter(function(t){ return t.exitDT && fxNum(t.pnl)!==null; }).map(function(t){ return {src:t, ticker:t.ticker||'—', pnl:fxNum(t.pnl), exit:fxExitDate(t)}; }); }
+  function fxRenderAfterExit(){ fxRenderPost({R:{trades:fxClosedAll()}}); fxEnRun(false); }
   function fxRenderPost(c){
     var el = fxEl('fxPost'), sub = fxEl('fxPostSub'); if(!el) return;
     var T = c.R.trades||[], rows = T.map(function(t){ return {t:t, e:t.src ? fxEnGet(t.src) : null}; }).filter(function(x){ return x.e && x.e.p5!==undefined; });
@@ -5909,18 +5949,18 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     el.innerHTML = '<div class="fx-cap">Average move in your trade\'s direction after you exited. <b class="pos">Positive</b> = the stock kept going your way without you.</div>'+
       '<div class="fx-post"><div class="fx-post-h"><span></span><span>After winners</span><span>After losers</span></div>'+
       data.map(function(d){ return '<div class="fx-post-r"><span>+'+d.h+' days</span>'+bar(d.w,'w')+bar(d.l,'l')+'</div>'; }).join('')+'</div>'+
-      '<div class="fx-dim" style="margin-top:8px;">'+(w20 ? ran+' of '+w20+' winners ran another 5%+ within 20 trading days. ' : '')+'Per-stock detail: Analysis → After Exit.</div>';
+      '<div class="fx-dim" style="margin-top:8px;">'+(w20 ? ran+' of '+w20+' winners ran another 5%+ within 20 trading days. ' : '')+'Uses daily closes 5, 10 and 20 trading days after each exit.</div>';
   }
 
   // ---------- P&L tab: mistakes & emotions ----------
   var FX_NEG_EMO = ['fomo','revenge','boredom','overconfident'];
-  function fxRenderMist(c){
-    var el = fxEl('fxMist'); if(!el) return;
+  function fxRenderMist(c, elId){
+    var el = fxEl(elId || 'fxMist'); if(!el) return;
     var T = (c.R.trades||[]).filter(function(t){ return t.src; });
     var mOf = function(t){ var s = t.src, m = (s.mistakeTags||[]).slice(); if(s.planTag==='plan-broken' && m.indexOf('ignored-plan')<0) m.push('broke-plan'); if(s.followingSystem==='no') m.push('off-system'); return m; };
     var eOf = function(t){ return (t.src.psychTags||[]); };
     var tagged = T.filter(function(t){ return mOf(t).length || eOf(t).some(function(x){ return FX_NEG_EMO.indexOf(x)>-1; }); });
-    if(!T.length){ el.innerHTML = '<div class="td-empty-note">No closed trades in this period.</div>'; return; }
+    if(!T.length){ el.innerHTML = '<div class="td-empty-note">No closed trades yet.</div>'; return; }
     var clean = T.filter(function(t){ return tagged.indexOf(t)<0; });
     var cAvg = clean.length ? clean.reduce(function(s,t){ return s+t.pnl; },0)/clean.length : 0;
     if(!tagged.length && !T.some(function(t){ return eOf(t).length; })){ el.innerHTML = '<div class="td-empty-note">Tag mistakes and emotions in the trade form (3 · Review) — this card then totals what each one cost compared with your clean trades.</div>'; return; }
@@ -5941,8 +5981,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     if(fxMcCache.key===key) return fxMcCache.r;
     var runs = 1000, steps = 40, rng = fxRng(pn.length*7919 + N), paths = [], finals = [], dds = [];
     for(var r=0;r<runs;r++){
-      var cum = 0, peak = 0, dd = 0, pts = [0], every = N/steps;
-      for(var i=1;i<=N;i++){ cum += pn[Math.floor(rng()*pn.length)]; if(cum>peak) peak = cum; if(cum-peak<dd) dd = cum-peak; if(i%every<1 || i===N) pts.push(cum); }
+      var cum = 0, peak = 0, dd = 0, pts = [0], next = 1;
+      for(var i=1;i<=N;i++){ cum += pn[Math.floor(rng()*pn.length)]; if(cum>peak) peak = cum; if(cum-peak<dd) dd = cum-peak; if(i===Math.round(next*N/steps)){ pts.push(cum); next++; } }
       paths.push(pts); finals.push(cum); dds.push(dd);
     }
     var q = function(a, p){ var s = a.slice().sort(function(x,y){ return x-y; }); return s[Math.min(s.length-1, Math.max(0, Math.round(p*(s.length-1))))]; };
@@ -6026,11 +6066,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
 
   function fxRenderPnlExtras(c, A){
     try{ fxRenderMae(c); }catch(e){ console.error('fx mae', e); }
-    try{ fxRenderPost(c); }catch(e){ console.error('fx post', e); }
-    try{ fxRenderMist(c); }catch(e){ console.error('fx mist', e); }
     try{ fxRenderMc(c); }catch(e){ console.error('fx mc', e); }
     try{ fxRenderBench(c); }catch(e){ console.error('fx bench', e); }
-    var nt = fxEl('fxNetNote'); if(nt) nt.innerHTML = fxNetMode && c.R.charges ? 'Est. charges of <b>'+plMoney(-c.R.charges)+'</b> deducted from '+c.R.count+' closed trades' : '';
+    var nt = fxEl('fxNetNote'); if(nt) nt.innerHTML = fxNetMode && c.R.charges ? '<b>'+fmtMoney(c.R.charges)+'</b> estimated charges deducted from '+c.R.count+' closed trades' : '';
     fxEnRun(false);
   }
 
@@ -6068,7 +6106,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       var mx = Math.max(1, tot.brokerage, tot.stt, tot.exchange, tot.stamp, tot.dp, tot.gst);
       ce.innerHTML = '<div class="pl-stats fx-4"><div class="pl-stat"><span>Est. charges</span><b class="neg">'+fmtMoney(tot.total)+'</b><small>'+tot.n+' closed trades</small></div><div class="pl-stat"><span>Gross P&amp;L</span><b class="'+(tot.gross>=0?'pos':'neg')+'">'+plMoney(tot.gross)+'</b><small>as recorded</small></div><div class="pl-stat"><span>Net of charges</span><b class="'+(tot.gross-tot.total>=0?'pos':'neg')+'">'+plMoney(tot.gross-tot.total)+'</b><small>&nbsp;</small></div><div class="pl-stat"><span>Charges / gross profit</span><b>'+(tot.gross>0 ? (tot.total/tot.gross*100).toFixed(1)+'%' : '—')+'</b><small>turnover '+fmtMoney(tot.turn)+'</small></div></div>'+
         '<div class="fx-chbars">'+rows.map(function(r){ var v = r[1] ? tot[r[1]] : tot.sebi+tot.ipft; return '<div class="fx-chb"><span>'+r[0]+'</span><div><i style="width:'+Math.min(100, v/mx*100).toFixed(1)+'%"></i></div><b>'+fmtMoney(v)+'</b></div>'; }).join('')+'</div>'+
-        '<div class="fx-dim">Estimated from each trade\'s entry, exit and quantity using the rates below — imported broker statements (Risk &amp; Discipline → Costs) show actual charges.</div>';
+        '<div class="fx-dim">Estimated from each trade\'s entry, exit and quantity using the rates below — actual charges from imported broker statements are shown below.</div>';
     }
     if(fe && !fe.dataset.done){
       fe.dataset.done = '1'; var cfg = fxChCfg();
@@ -6084,11 +6122,15 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     if(!r.rows.length){ el.style.display = 'none'; return; }
     el.style.display = '';
     var lim = r.limit, pct = r.pct, w = (lim>0 && pct!==null) ? Math.min(100, pct/lim*100) : null;
+    var withSl = r.rows.length - r.noSl;
+    var estLine = !r.noSl ? '' : (r.msl>0
+      ? '<div class="fx-risk-est">+ ≈<b>'+fmtMoney(r.est)+'</b>'+(r.estPct!==null ? ' ('+r.estPct.toFixed(2)+'%)' : '')+' more if the '+r.noSl+' position'+(r.noSl>1?'s':'')+' without a stop fell '+r.msl+'% (your max stop distance). <button type="button" class="fx-link" data-fxgo-trades>Add stops</button></div>'
+      : '<div class="fx-risk-est">'+r.noSl+' position'+(r.noSl>1?'s have':' has')+' no stop, so '+(r.noSl>1?'their':'its')+' risk isn\'t counted. Set a <a href="#" data-fx-risk-settings="settMaxSlPct">max stop %</a> in Settings to estimate it, or add stops.</div>');
     el.innerHTML = '<div class="td-card-head pl-head"><span>Open risk</span><span class="td-card-sub">if every stop is hit'+(lim>0 ? ' · limit '+lim+'% of capital' : ' · set a limit in Settings')+'</span></div>'+
-      '<div class="fx-risk-top"><b class="'+(lim>0 && pct>lim ? 'neg' : '')+'">'+fmtMoney(r.total)+'</b>'+(pct!==null ? '<span>'+pct.toFixed(2)+'% of capital</span>' : '<span>set account capital for %</span>')+(w!==null ? '<div class="fx-rbar"><i class="'+(pct>lim?'over':pct>lim*.8?'warn':'')+'" style="width:'+w.toFixed(1)+'%"></i></div>' : '')+'</div>'+
+      '<div class="fx-risk-top"><b class="'+(lim>0 && pct>lim ? 'neg' : '')+'">'+fmtMoney(r.total)+'</b>'+(pct!==null ? '<span>'+pct.toFixed(2)+'% of capital'+(r.noSl ? ' · '+withSl+' of '+r.rows.length+' positions have a stop' : '')+'</span>' : '<span>set account capital for %</span>')+(w!==null ? '<div class="fx-rbar"><i class="'+(pct>lim?'over':pct>lim*.8?'warn':'')+'" style="width:'+w.toFixed(1)+'%"></i></div>' : '')+'</div>'+estLine+
       (R.breach.length || R.warn.length ? '<div class="fx-rflags">'+R.breach.map(function(b){ return '<span class="fx-pill bad">'+escapeHtml(b)+'</span>'; }).join('')+R.warn.map(function(b){ return '<span class="fx-pill warn">'+escapeHtml(b)+'</span>'; }).join('')+'</div>' : '')+
       '<div class="fx-tablewrap"><table class="fx-table"><tr><th>Stock</th><th class="num">Qty</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">Risk</th><th class="num">% cap</th></tr>'+
-      r.rows.map(function(x){ var t = x.t; return '<tr><td><b data-chart-ticker="'+escapeHtml(t.ticker||'')+'" class="fx-tk">'+escapeHtml(t.ticker||'—')+'</b>'+(t.direction==='short'?' <span class="pf-tag">SHORT</span>':'')+'</td><td class="num">'+escapeHtml(String(t.qty))+'</td><td class="num">'+bkPx(fxNum(t.entryPrice))+'</td><td class="num">'+(fxNum(t.slPrice) ? bkPx(fxNum(t.slPrice)) : '<span class="fx-pill bad">no stop</span>')+'</td><td class="num">'+(x.risk===null ? '—' : x.locked ? '<span class="fx-pill on">locked</span>' : fmtMoney(x.risk))+'</td><td class="num">'+(x.pct===null ? '—' : x.pct.toFixed(2)+'%')+'</td></tr>'; }).join('')+'</table></div>';
+      r.rows.map(function(x){ var t = x.t; return '<tr><td><b data-chart-ticker="'+escapeHtml(t.ticker||'')+'" class="fx-tk">'+escapeHtml(t.ticker||'—')+'</b>'+(t.direction==='short'?' <span class="pf-tag">SHORT</span>':'')+'</td><td class="num">'+escapeHtml(String(t.qty))+'</td><td class="num">'+bkPx(fxNum(t.entryPrice))+'</td><td class="num">'+(fxNum(t.slPrice) ? bkPx(fxNum(t.slPrice)) : '<span class="fx-pill bad">no stop</span>')+'</td><td class="num">'+(x.risk===null ? (x.est!==null ? '<span class="fx-est" title="Estimated at your max stop distance">≈'+fmtMoney(x.est)+'</span>' : '—') : x.locked ? '<span class="fx-pill on">locked</span>' : fmtMoney(x.risk))+'</td><td class="num">'+(x.pct===null ? '—' : x.pct.toFixed(2)+'%')+'</td></tr>'; }).join('')+'</table></div>';
   }
 
   // ---------- Weekly review ----------
@@ -6148,6 +6190,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     R[fxRvWeek] = v;
     if(toNotes){
       var S = fxWeekStats(fxRvWeek), mk = Object.keys(S.mist);
+      var plMoney = function(n){ n = Math.round(n||0); return (n>0?'+':n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN'); };
       var body = 'Week '+fxWeekLbl(fxRvWeek)+'\n\n'+
         'Results: '+(S.closed.length ? plMoney(S.net)+' net · '+S.closed.length+' closed · '+Math.round(S.wins/S.closed.length*100)+'% wins' : 'no exits')+(S.rsum!==null ? ' · '+fxR(S.rsum) : '')+'\n'+
         (S.best ? 'Best: '+S.best.ticker+' '+plMoney(fxNum(S.best.pnl))+'\n' : '')+(S.worst && fxNum(S.worst.pnl)<0 ? 'Worst: '+S.worst.ticker+' '+plMoney(fxNum(S.worst.pnl))+'\n' : '')+
@@ -6367,7 +6410,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       firestore = firebase.firestore();
       firebaseReady = true;
     }
-  }catch(e){ console.error('Firebase init failed', e); }
+  }catch(e){ console.warn('Firebase not available (offline or SDK blocked):', e && e.message); }
 
   function setSyncStatus(state, text){
     const el = document.getElementById('syncStatus');
@@ -6390,7 +6433,8 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   }
 
   function saveDB(){
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
+    try{ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    catch(e){ console.error(e); try{ showToast('Browser storage is full — this change may not survive a reload. Export a JSON backup from Settings.', 'error'); }catch(x){} }
     if(firebaseReady && currentUser){
       setSyncStatus('syncing','syncing...');
       clearTimeout(syncTimer);
@@ -6468,9 +6512,15 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function closeCmdk(){ if(cmdkBackdrop) cmdkBackdrop.classList.remove('open'); }
   function buildSearchIndex(){
     const idx = [];
-    (db.notes||[]).forEach(n=> idx.push({icon:'🗒️', title:n.title||'Untitled note', meta:'Note', view:'notes'}));
+    (db.notes||[]).slice().sort((a,b)=> String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||''))).forEach(n=> idx.push({icon:'🗒️', title:n.title||'Untitled note', meta:'Note'+(n.folder?' · '+n.folder:''), view:'notes', kind:'note', id:n.id,
+      hay:[n.title, n.body, n.folder].join(' ').toLowerCase()}));
     if(appSettings.isTrader){
-      (db.trades||[]).forEach(t=> idx.push({icon:'📈', title:(t.ticker||'Trade')+(t.pnl!=null?' · '+(t.pnl>=0?'+':'')+t.pnl:''), meta:'Trade · '+(t.date||''), view:'trades'}));
+      (db.trades||[]).slice().sort((a,b)=> String(b.exitDT||b.entryDT||b.date||'').localeCompare(String(a.exitDT||a.entryDT||a.date||''))).forEach(t=>{
+        const p = parseFloat(t.pnl);
+        idx.push({icon:'📈', title:(t.ticker||'Trade')+(t.exitDT ? (!isNaN(p) ? ' · '+fmtPnl(Math.round(p)) : '') : ' · open'), meta:'Trade · '+(tradeBasisDate(t)||t.date||'')+(t.setupType?' · '+t.setupType:''), view:'trades', kind:'trade', id:t.id,
+          hay:[t.ticker, t.setupType, t.timeframe, t.thesisWhy, t.lesson, t.mgmtNotes, t.notes, (t.psychTags||[]).join(' '), (t.mistakeTags||[]).join(' '), (t.exitReasonTags||[]).join(' ')].join(' ').toLowerCase()});
+      });
+      (db.plans||[]).forEach(pl=> idx.push({icon:'🎯', title:pl.ticker+' · plan @ '+pl.trigger, meta:'Plan · '+pl.status+(pl.setup?' · '+pl.setup:''), view:'trades', kind:'plan', id:pl.id, hay:[pl.ticker, pl.setup, pl.note, 'plan'].join(' ').toLowerCase()}));
     }
     return idx;
   }
@@ -6478,13 +6528,13 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     if(!cmdkResults) return;
     const q = query.trim().toLowerCase();
     const all = buildSearchIndex();
-    const matches = q ? all.filter(it=>it.title.toLowerCase().includes(q)) : all.slice(0,8);
+    const matches = q ? all.filter(it=> it.hay.includes(q) || it.title.toLowerCase().includes(q)).sort((a,b)=> (b.title.toLowerCase().includes(q)?1:0)-(a.title.toLowerCase().includes(q)?1:0)) : all.slice(0,8);
     if(matches.length===0){
       cmdkResults.innerHTML = `<div class="cmdk-empty">No matches${q?` for "${escapeHtml(query)}"`:''}. Try a different term.</div>`;
       return;
     }
     cmdkResults.innerHTML = (q?'':'<div class="cmdk-section-lbl">Recent</div>') + matches.slice(0,30).map((it,i)=>`
-      <div class="cmdk-row" data-view="${it.view}" data-idx="${i}">
+      <div class="cmdk-row" data-view="${it.view}" data-kind="${it.kind||''}" data-id="${escapeHtml(it.id||'')}" data-idx="${i}">
         <div class="cmdk-row-icon">${it.icon}</div>
         <div class="cmdk-row-body">
           <div class="cmdk-row-title">${escapeHtml(it.title)}</div>
@@ -6498,6 +6548,17 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const row = e.target.closest('.cmdk-row');
     if(!row) return;
     closeCmdk();
+    const kind = row.dataset.kind, id = row.dataset.id;
+    if(kind==='note' && id){ switchToView('notes'); try{ openNoteEditor(id); }catch(e){} return; }
+    if(kind==='plan'){ openTradeNav('plan'); return; }
+    if(kind==='trade' && id){
+      const t = (db.trades||[]).find(x=>x.id===id);
+      openTradeNav('history');
+      const si = document.getElementById('tradeSearchInput');
+      if(si && t){ si.value = t.ticker||''; si.dispatchEvent(new Event('input', {bubbles:true})); }
+      setTimeout(()=>{ const card = document.querySelector('.trade-card[data-trade-id="'+id+'"]'); if(card){ card.classList.add('expanded'); card.scrollIntoView({behavior:'smooth', block:'center'}); } }, 120);
+      return;
+    }
     switchToView(row.dataset.view);
   });
   if(cmdkBackdrop) cmdkBackdrop.addEventListener('click', (e)=>{ if(e.target===cmdkBackdrop) closeCmdk(); });
@@ -6890,7 +6951,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     // override (e.g. brokerage/charges baked into P&L). Otherwise it stays
     // "auto" so changing entry/exit/qty/SL while editing keeps recalculating
     // it live, matching what happens on a brand-new trade.
-    const autoVals = computeAutoTradeValues(t.entryPrice, t.exitPrice, t.qty, t.slPrice, t.direction||'long');
+    const autoVals = computeAutoTradeValues(t.entryPrice, t.exitPrice, t.qty, t.initialSL||t.slPrice, t.direction||'long');
     trPosSizeManuallyEdited = valueDivergesFromAuto(t.posSize, autoVals.posSize);
     trPnlManuallyEdited = valueDivergesFromAuto(t.pnl, autoVals.pnl);
     trRMultipleManuallyEdited = valueDivergesFromAuto(t.rMultiple, autoVals.rMultiple);
@@ -6941,7 +7002,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       entryVal,
       document.getElementById('trExitPrice').value,
       qtyVal,
-      slVal,
+      fxRiskSL(slVal),
       dir
     );
     if(!trPosSizeManuallyEdited) document.getElementById('trPosSize').value = posSize;
@@ -7127,8 +7188,10 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     if(!exitPrice){ showToast('Enter an exit price.', 'error'); return; }
     if(!exitDT){ showToast('Enter the exit date & time.', 'error'); return; }
 
+    // Keep whatever else was changed in the form (e.g. a trailed stop) instead of silently discarding it.
+    try{ const fd = readTradeForm(); ['exitDT','exitPrice','pnl','rMultiple','qty','posSize','exitReasonTags','screenshot'].forEach(k=> delete fd[k]); Object.assign(t, fd); fxAfterSave(t.id, false); }catch(e){ console.warn(e); }
     const dir = t.direction || 'long';
-    const sliceAuto = computeAutoTradeValues(t.entryPrice, exitPrice, exitQty, t.slPrice, dir);
+    const sliceAuto = computeAutoTradeValues(t.entryPrice, exitPrice, exitQty, t.initialSL||t.slPrice, dir);
 
     // The exited slice becomes its own closed trade record, carrying over the
     // qualitative context (setup, thesis, psychology, etc.) from the parent —
@@ -7171,6 +7234,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function deleteTrade(id){
     if(!confirm('Delete this trade entry permanently?')) return;
     db.trades = db.trades.filter(t=>t.id!==id);
+    try{ fxShotOp('del', id+':entry').catch(()=>{}); fxShotOp('del', id+':exit').catch(()=>{}); const E = fxEnDisk(); if(E[id]){ delete E[id]; fxEnSave(); } (db.plans||[]).forEach(p=>{ if(p.tradeId===id){ delete p.tradeId; p.status = 'cancelled'; } }); }catch(e){}
     saveDB();
     renderAll();
   }
@@ -7226,7 +7290,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const m = String(leg.order_execution_time||'').match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
     return d+'T'+(m ? m[1].padStart(2,'0')+':'+m[2]+':'+(m[3]||'00') : '09:15:00');
   }
+  let fifoSkipped = {sells:0, shorts:0};
   function fifoReconstructFromLegs(records){
+    fifoSkipped = {sells:0, shorts:0};
     // records: [{symbol, trade_date, trade_type('buy'|'sell'), quantity, price, order_execution_time}]
     const bySymbol = {};
     records.forEach(r=>{
@@ -7266,11 +7332,21 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
             lot.qty -= matched; qty -= matched;
             if(lot.qty<=0.0001) longQ.shift();
           }
-          if(qty>0) shortQ.push({qty, price, time:timeStr, isin:leg.isin});
+          if(qty>0){
+            // A sell with nothing bought before it is only a short if it is covered the same day;
+            // otherwise it is a sale of shares bought before this file starts (entry price unknown).
+            const day = timeStr.slice(0,10);
+            const coveredSameDay = legs.some(l=> (l.trade_type||'').toLowerCase()==='buy' && legIso(l).slice(0,10)===day && Date.parse(legIso(l))>=Date.parse(timeStr));
+            if(coveredSameDay) shortQ.push({qty, price, time:timeStr, isin:leg.isin});
+            else fifoSkipped.sells += qty>0 ? 1 : 0;
+          }
         }
       });
+      // Shares still held at the end of the file become open positions (one per buy lot).
+      longQ.forEach(lot=>{ if(lot.qty>0.0001) trades.push({ ticker:sym, direction:'long', entryDT:lot.time, entryPrice:lot.price, exitDT:'', exitPrice:'', qty:Math.round(lot.qty*10000)/10000, isin:lot.isin, _openLot:true }); });
+      shortQ.forEach(lot=>{ if(lot.qty>0.0001) fifoSkipped.shorts++; });
     });
-    return trades.sort((a,b)=> Date.parse(a.exitDT) - Date.parse(b.exitDT));
+    return trades.sort((a,b)=> Date.parse(a.exitDT||a.entryDT) - Date.parse(b.exitDT||b.entryDT));
   }
 
   // Holding-period bucket shared by every importer: same day = Intraday,
@@ -7296,7 +7372,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     return {
       id: 'trade_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
       ticker: (raw.ticker||'').toUpperCase(), date: entryDateOnly,
-      timeframe: classifyHoldingBucket(entryDateOnly, exitDateOnly) || 'Intraday',
+      timeframe: classifyHoldingBucket(entryDateOnly, exitDateOnly) || (exitDateOnly ? 'Intraday' : 'Swing'),
       direction: dir, entryDT: raw.entryDT||(entryDateOnly?entryDateOnly+'T09:15':''), entryPrice: isNaN(entryPrice)?'':entryPrice,
       qty: isNaN(qty)?'':qty, posSize,
       exitDT: raw.exitDT||(exitDateOnly?exitDateOnly+'T15:30':''), exitPrice: isNaN(exitPrice)?'':exitPrice,
@@ -7416,7 +7492,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
         isin: r['isin']||''
       }));
       const legTrades = fifoReconstructFromLegs(normalized);
-      if(!legTrades.length) throw new Error('Found broker rows but could not match any complete buy/sell round trips.');
+      if(!legTrades.length) throw new Error('Found broker rows but no buy legs to build trades from'+(fifoSkipped.sells ? ' ('+fifoSkipped.sells+' sells of shares bought before this file were skipped)' : '')+'.');
       return legTrades.map(buildTradeObject);
     }
     // Path 2: one row per already-closed round trip.
@@ -7685,6 +7761,9 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           if(!t.exitDT){
             const match = findOpenPositionMatch(t);
             if(match) return {...t, _upsertId: match.id};
+          } else if(!isDuplicateTrade(t)){
+            const openLot = (db.trades||[]).find(ex=> ex.ticker===t.ticker && !ex.exitDT && ex.source==='csv-import' && (ex.entryDT||'').slice(0,16)===(t.entryDT||'').slice(0,16) && (parseFloat(ex.qty)||0) >= (parseFloat(t.qty)||0)-0.001);
+            if(openLot) return {...t, _closeOpenId: openLot.id};
           }
           return {...t, _dup: isDuplicateTrade(t)};
         });
@@ -7698,7 +7777,10 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           `Found ${withFlags.length} trade${withFlags.length===1?'':'s'} — ${newCount} new` +
           `${updateCount?', '+updateCount+' open position'+(updateCount===1?'':'s')+' refreshed with the latest mark price':''}` +
           `${dupCount?', '+dupCount+' already in your journal (skipped)':''}.` + chargesNote +
-          (withFlags.some(t=>t.source==='portfolio-import') ? ' Holdings file detected: each stock is added as an open position dated today (the file has no buy dates).' : '');
+          (withFlags.some(t=>t.source==='portfolio-import') ? ' Holdings file detected: each stock is added as an open position dated today (the file has no buy dates).' : '') +
+          (withFlags.some(t=>t._closeOpenId) ? ' '+withFlags.filter(t=>t._closeOpenId).length+' exit(s) close positions imported earlier.' : '') +
+          (fifoSkipped.sells ? ' '+fifoSkipped.sells+' sell(s) of shares bought before this file were skipped (no buy price in the file).' : '') +
+          (fifoSkipped.shorts ? ' '+fifoSkipped.shorts+' unmatched short(s) skipped.' : '');
         const rows = withFlags.map(t=>{
           const rowNote = t._upsertId ? ' (updates open position)' : (t._dup ? ' (duplicate)' : '');
           const exitLabel = t.exitDT ? `${(t.exitDT||'').slice(0,10)} @ ${t.exitPrice}` : (t.markPrice!==undefined && t.markPrice!=='' ? `open · mark ${t.markPrice}` : 'open');
@@ -7730,7 +7812,16 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function mergeTradesIntoDb(parsedTrades, chargesMeta){
     let addedCount=0, updatedCount=0;
     parsedTrades.forEach(t=>{
-      const {_dup, _upsertId, ...clean} = t;
+      const {_dup, _upsertId, _closeOpenId, _openLot, ...clean} = t;
+      if(_closeOpenId){
+        const idx = db.trades.findIndex(ex=>ex.id===_closeOpenId);
+        if(idx>-1){
+          const ex = db.trades[idx], left = Math.round(((parseFloat(ex.qty)||0) - (parseFloat(clean.qty)||0))*10000)/10000;
+          if(left>0.0001){ db.trades[idx] = Object.assign({}, ex, {qty:left, posSize: Math.round(left*(parseFloat(ex.entryPrice)||0)*100)/100, partiallyExited:true}); db.trades.push(Object.assign({}, ex, clean, {id:clean.id, partialExit:true, parentTradeId:ex.id})); }
+          else db.trades[idx] = Object.assign({}, ex, clean, {id: ex.id});
+          updatedCount++; return;
+        }
+      }
       if(_upsertId){
         const idx = db.trades.findIndex(ex=>ex.id===_upsertId);
         if(clean.source==='portfolio-import'){ delete clean.date; delete clean.entryDT; delete clean.timeframe; } // keep the original buy date
@@ -8186,7 +8277,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
           const monthTrades = trades.filter(mt=>monthLabelFromDateStr(tradeBasisDate(mt))===groupKey);
           const monthPnl = monthTrades.reduce((sum,mt)=>{ const n=parseFloat(mt.pnl); return sum+(isNaN(n)?0:n); }, 0);
           const monthPnlClass = monthPnl>=0 ? 'pos':'neg';
-          groupHeader = `<div class="trade-group-label"><span>${groupKey}</span><span class="trade-group-pnl ${monthPnlClass}">${monthPnl>=0?'+':''}${Math.round(monthPnl)}</span></div>`;
+          groupHeader = `<div class="trade-group-label"><span>${groupKey}</span><span class="trade-group-pnl ${monthPnlClass}">${fmtPnl(Math.round(monthPnl))}</span></div>`;
         }
       }
 
@@ -10381,7 +10472,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const hdrEl = document.getElementById('tcalWeekdayRow');
     if(hdrEl){
       const hdrNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      hdrEl.innerHTML = colOffs.map(o=>'<span'+(o>=5?' style="opacity:.55" title="Weekend — closed unless a special session"':'')+'>'+hdrNames[o]+'</span>').join('') + '<span class="tcal-week-hdr">Week</span>';
+      hdrEl.innerHTML = colOffs.map(o=>'<span'+(o>=5?' style="opacity:.8" title="Weekend — closed unless a special session"':'')+'>'+hdrNames[o]+'</span>').join('') + '<span class="tcal-week-hdr">Week</span>';
     }
 
     let html = '';
@@ -11142,6 +11233,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function renderPsychBreakdown(){
     const el = document.getElementById('tdPsychBreakdown');
     if(!el) return;
+    try{ fxRenderMist({R:{trades:fxClosedAll()}}, 'tdPsychBreakdown'); return; }catch(e){ console.warn(e); }
     const trades = db.trades||[];
     const groups = {};
     trades.forEach(t=>{
@@ -11713,7 +11805,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     document.querySelectorAll('#tpanel-analytics .analytics-subpanel').forEach(p=>p.classList.remove('active'));
     const panel = document.getElementById('apanel-'+name);
     if(panel) panel.classList.add('active');
-    if(name==='afterexit'){ try{ renderAfterExit(true); }catch(e){ console.warn(e); } }
+    if(name==='afterexit'){ try{ renderAfterExit(true); }catch(e){ console.warn(e); } try{ fxRenderAfterExit(); }catch(e){ console.warn(e); } }
     if(name==='tax'){ try{ fxRenderTax(); }catch(e){ console.warn(e); } }
   }
   const analyticsSubnavEl = document.getElementById('analyticsSubnav');
@@ -13170,7 +13262,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
   function plDims(T){
     return [
       {id:'setup', t:'Setup', g:plGroups(T, function(t){ return t.setup || 'Untagged'; })},
-      {id:'tf', t:'Timeframe', g:plGroups(T, function(t){ return t.tf || 'Not set'; })},
+      {id:'tf', t:'Timeframe', g:plGroups(T, function(t){ var v = String(t.tf||'').trim(); return v ? v.charAt(0).toUpperCase()+v.slice(1).toLowerCase() : 'Not set'; })},
       {id:'dir', t:'Direction', g:plGroups(T, function(t){ return t.dir==='short' ? 'Short' : 'Long'; })},
       {id:'sector', t:'Sector', g:plGroups(T, function(t){ return plSector(t.ticker); })},
       {id:'hold', t:'Holding period', g:plGroups(T, function(t){ return plHoldBucket(t.hold); }, PL_HOLD), fixed:true},
@@ -14973,7 +15065,7 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
       if(t) t.textContent = TITLES[v] || 'TradeVerge';
       if(!s) return;
       if(v==='home') s.textContent = new Date().toLocaleDateString('en-IN',{weekday:'long', day:'numeric', month:'long'});
-      else if(v==='trades'){ const a = document.querySelector('#tradeSubnav .trade-subnav-btn.active'); s.textContent = a ? (SUBNAV_LABEL[a.dataset.tpanel]||'') : ''; }
+      else if(v==='trades'){ const a = document.querySelector('#tradeSubnav .trade-subnav-btn.active'); const cal = a && a.dataset.tpanel==='history' && document.querySelector('#historyViewToggle [data-hview="calendar"].on'); s.textContent = cal ? 'Calendar' : (a ? (SUBNAV_LABEL[a.dataset.tpanel]||'') : ''); }
       else if(v==='notes') s.textContent = (db.notes||[]).length + ' note' + ((db.notes||[]).length===1?'':'s');
       else if(v==='settings') s.textContent = (typeof currentUser!=='undefined' && currentUser && currentUser.email) ? currentUser.email : 'This device';
     }
@@ -15008,6 +15100,16 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     const tbAv = $('fvTbAvatar'); if(tbAv) tbAv.addEventListener('click', ()=>{ const b = $('topProfileBtn'); if(b) b.click(); });
     const sbBrand = document.querySelector('.sidebar-brand-row .brand'); if(sbBrand){ sbBrand.style.cursor = 'pointer'; sbBrand.addEventListener('click', ()=> switchToView('home')); }
     const subnav = $('tradeSubnav'); if(subnav) subnav.addEventListener('click', ()=> setTimeout(updateCrumb, 0));
+    if(subnav && 'MutationObserver' in window) new MutationObserver(()=> updateCrumb()).observe(subnav, {subtree:true, attributes:true, attributeFilter:['class']});
+    const hvt = $('historyViewToggle'); if(hvt && 'MutationObserver' in window) new MutationObserver(()=> updateCrumb()).observe(hvt, {subtree:true, attributes:true, attributeFilter:['class']});
+    // On wider screens the sub-tab strip lives in the rail, so the amount toggle moves to the top bar instead of sitting alone on an empty row.
+    (function(){
+      const btn = $('tradeAmountToggleBtn'), row = btn && btn.parentElement, bar = document.querySelector('.topbar-actions'), av = $('fvTbAvatar');
+      if(!btn || !row || !bar) return;
+      const mq = window.matchMedia('(min-width:768px)');
+      const place = ()=>{ if(mq.matches){ if(btn.parentElement!==bar) bar.insertBefore(btn, av||null); } else if(btn.parentElement!==row) row.appendChild(btn); };
+      place(); if(mq.addEventListener) mq.addEventListener('change', place); else if(mq.addListener) mq.addListener(place);
+    })();
 
     // sticky trade sub-nav gets a hairline once it is pinned
     (function(){
@@ -15457,12 +15559,26 @@ html:root body .sent-chip.with{ color:var(--teal) !important; background:var(--t
     var mc = fxEl('fxMcSeg');
     if(mc) mc.addEventListener('click', function(e){ var b = e.target.closest('[data-fxmc]'); if(!b) return; fxMcN = +b.getAttribute('data-fxmc'); mc.querySelectorAll('[data-fxmc]').forEach(function(x){ x.classList.toggle('on', x===b); }); try{ fxRenderMc(plCompute(plPeriod)); }catch(x){} });
     document.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('[data-fxgo-trades]')){ openTradeNav('history'); return; }
+      var rs = e.target.closest && e.target.closest('[data-fx-risk-settings]');
+      if(rs){ e.preventDefault(); var fid = rs.getAttribute('data-fx-risk-settings'); switchToView('settings'); setTimeout(function(){ var f = fxEl(fid); if(f){ f.scrollIntoView({behavior:'smooth', block:'center'}); try{ f.focus({preventScroll:true}); }catch(x){} } }, 200); return; }
       var g = e.target.closest && e.target.closest('[data-tvgo="risk"]'); if(g){ openTradeNav('portfolio'); setTimeout(function(){ var c = fxEl('fxRiskCard'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); }
     });
     var hp = fxEl('tpanel-history'); if(hp && 'MutationObserver' in window) new MutationObserver(function(){ fxFillShots(hp); }).observe(hp, {childList:true, subtree:true});
     var _ra = renderAll;
     renderAll = function(){ var r = _ra.apply(this, arguments); try{ if(fxEl('tpanel-plan').classList.contains('active')) fxRenderPlan(); if(fxEl('tpanel-review').classList.contains('active')) fxRenderReview(); if(fxEl('tpanel-portfolio').classList.contains('active')) fxRenderRisk(); }catch(e){} return r; };
     setTimeout(function(){ fxPlanTick(true).catch(function(){}); }, 4000);
+    document.addEventListener('keydown', function(e){ if(e.key!=='Escape') return; var m = fxEl('fxClModal'); if(m && m.classList.contains('open')) m.classList.remove('open'); var c = fxEl('csvImportModalBackdrop'); if(c && c.classList.contains('open')) c.classList.remove('open'); });
+    var clm = fxEl('fxClModal'); if(clm) clm.addEventListener('click', function(e){ if(e.target===clm) clm.classList.remove('open'); });
+    setTimeout(function(){
+      var legacy = (db.trades||[]).filter(function(t){ return typeof t.screenshot==='string' && t.screenshot.slice(0,5)==='data:'; });
+      if(!legacy.length) return;
+      Promise.all(legacy.map(function(t){ return fxShotOp('get', t.id+':entry').then(function(ex){ return ex ? true : fxShotOp('put', t.id+':entry', t.screenshot); }).then(function(){ return t; }).catch(function(){ return null; }); }))
+        .then(function(done){ var n = 0; done.forEach(function(t){ if(t){ t.shots = Object.assign({}, t.shots||{}, {entry:1}); delete t.screenshot; n++; } }); if(n){ saveDB(); try{ renderAll(); }catch(x){} console.info('Moved '+n+' chart screenshot(s) to on-device storage.'); } });
+    }, 2500);
+    var mainEl = document.querySelector('main') || document.body;
+    if('MutationObserver' in window) new MutationObserver(fxFitSoon).observe(mainEl, {childList:true, subtree:true, characterData:true});
+    window.addEventListener('resize', fxFitSoon); fxFitSoon();
   })();
 
 })();
