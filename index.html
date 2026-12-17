@@ -4131,6 +4131,146 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
 .pf-top{ border:1px solid var(--line); background:var(--surface); color:var(--accent); font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 10px; cursor:pointer; margin-left:8px; }
 .pf-top:hover{ background:var(--surface-raised, rgba(127,127,127,.08)); }
 @media (max-width:560px){ .fx-top-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
+/* ===== Settings · data speed ===== */
+.bk-speed{ margin:12px 0 14px; }
+.bk-speed-h{ display:flex; flex-direction:column; gap:2px; margin-bottom:10px; }
+.bk-speed-h b{ font-size:13.5px; color:var(--ink); } .bk-speed-h span{ font-size:12px; color:var(--ink-faint); line-height:1.45; }
+.bk-lanes{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.bk-lane{ border:1px solid var(--line); border-radius:var(--radius-sm, 10px); padding:10px 12px; }
+.bk-lane-t{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; }
+.bk-lane-t .st{ font-size:11.5px; font-weight:700; color:var(--ink-faint); }
+.bk-lane-t .st.ok{ color:var(--teal); } .bk-lane-t .st.warn{ color:#c27c00; } .bk-lane-t .st.bad{ color:var(--rose); }
+.bk-lane-g{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 12px; }
+.bk-lane-g div{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.bk-lane-g span{ font-size:11px; color:var(--ink-faint); } .bk-lane-g b{ font-size:13px; color:var(--ink); font-variant-numeric:tabular-nums; } .bk-lane-g b.neg{ color:var(--rose); }
+.bk-speed-est{ font-size:12.5px; color:var(--ink-dim); line-height:1.5; margin:10px 0; }
+@media (max-width:560px){ .bk-lanes{ grid-template-columns:1fr; } }
+
+/* ===== Navigation: 5 sections with tabs ===== */
+html:root body .trade-subnav-row, html:root body #tradeSubnav, html:root body #analyticsSubnav, html:root body #historyViewToggle{ display:none !important; }
+#tpanel-overview, #apanel-strategy{ display:none !important; }
+#fvPanelEquity, #fvPanelRecent, #fvPanelConsistency{ display:none !important; }
+.nv-head{ margin:0 0 18px; }
+.nv-head[hidden]{ display:none !important; }
+.nv-top{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.nv-tt h1{ margin:0; font-size:24px; line-height:1.2; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+.nv-tt p{ margin:4px 0 0; font-size:13px; color:var(--ink-faint); }
+.nv-act{ display:flex; gap:8px; }
+.nv-act .btn{ padding:8px 14px; font-size:13px; }
+.nv-tabs{ display:flex; gap:22px; margin-top:14px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.nv-tabs::-webkit-scrollbar{ display:none; }
+.nv-tabs button{ position:relative; background:none; border:0; padding:10px 0 11px; font:600 14px/1 inherit; font-family:inherit; color:var(--ink-faint); cursor:pointer; white-space:nowrap; }
+.nv-tabs button:hover{ color:var(--ink); }
+.nv-tabs button.on{ color:var(--ink); }
+.nv-tabs button.on::after{ content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background:var(--accent); }
+/* Performance › Overview / Breakdown share the P&L panel (and its period switch) */
+#tpanel-pnl[data-nv="overview"] .nv-bd{ display:none !important; }
+#tpanel-pnl[data-nv="breakdown"] .nv-ov{ display:none !important; }
+.nv-by .nv-inner{ border:0 !important; box-shadow:none !important; background:transparent !important; padding:0 !important; margin:0 !important; display:block !important; }
+.nv-by .nv-inner > .td-card-head > span:first-child{ display:none; }
+.nv-by .nv-inner > .td-card-head{ justify-content:flex-end; min-height:0; margin-bottom:6px; }
+.nv-by .tr-pane{ display:none; } .nv-by .tr-pane.on{ display:block; }
+.nv-seg{ flex-wrap:wrap; }
+.nv-grp{ min-width:0; }
+/* phone bottom bar: six slots */
+@media (max-width:767.98px){
+  html:root body .bottom-nav{ grid-template-columns:1fr 1fr 1fr 58px 1fr 1fr !important; padding:0 4px var(--sab) !important; }
+  html:root body .bn-btn{ font-size:9.5px !important; text-transform:none !important; letter-spacing:0 !important; }
+  .nv-tt h1{ font-size:20px; } .nv-tt p{ font-size:12px; }
+  .nv-tabs{ gap:18px; } .nv-tabs button{ font-size:13.5px; }
+}
+
+/* ===== Portfolio: summary + positions table ===== */
+html:root body #tpanel-portfolio #pfSummary, html:root body #tpanel-portfolio #fxRiskCard, html:root body #tpanel-portfolio #pfMain, html:root body #tpanel-portfolio #pfSide, html:root body #tdOpenAllocCard, html:root body .nv-merged{ display:none !important; }
+html:root body #tpanel-pnl.active{ align-items:stretch !important; }
+html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacing:-.03em !important; font-size:8.6px !important; max-width:76px !important; overflow:visible !important; margin:0 -6px; }
+#pf6{ margin-bottom:16px; }
+.pf6-sum{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.pf6-tile{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg, 14px); padding:14px 16px; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.pf6-tile.warn{ border-color:color-mix(in srgb, var(--rose) 45%, var(--line)); }
+.pf6-tile span{ font-size:11.5px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; }
+.pf6-tile b{ font-size:21px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pf6-tile small{ font-size:12px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pf6-tile .pos, .pf6-t .pos, .pf6-r .pos{ color:var(--teal); } .pf6-tile .neg, .pf6-t .neg{ color:var(--rose); }
+.pf6-card{ padding:0 !important; overflow:hidden; }
+.pf6-card > .td-card-head{ padding:14px 16px 10px; margin:0; }
+.pf6-n{ font-size:12px; color:var(--ink-faint); font-weight:600; margin-left:4px; }
+.pf6-hint{ font-size:11.5px; color:var(--ink-faint); font-weight:500; }
+.pf6-sortw{ display:none; align-items:center; gap:6px; font-size:12px; color:var(--ink-faint); font-weight:600; text-transform:none; letter-spacing:0; }
+.pf6-sortw select{ font:600 12.5px/1.2 inherit; font-family:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:5px 8px; max-width:190px; }
+.pf6-tw{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.pf6-t{ width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+.pf6-t th{ text-align:left; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); padding:9px 10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none; }
+.pf6-t th.on{ color:var(--ink); }
+.pf6-t th:last-child{ cursor:default; }
+.pf6-t td{ padding:10px 10px; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; vertical-align:middle; }
+.pf6-t .n{ text-align:right; }
+.pf6-t td small{ display:block; font-size:11.5px; color:var(--ink-faint); margin-top:2px; }
+.pf6-t td small.pos{ color:var(--teal); } .pf6-t td small.neg{ color:var(--rose); }
+.pf6-t td i{ font-style:normal; color:var(--ink-faint); }
+.pf6-t tbody tr:hover td{ background:color-mix(in srgb, var(--ink) 3%, transparent); }
+.pf6-r td:first-child{ box-shadow:inset 3px 0 0 transparent; }
+.pf6-r.pos td:first-child{ box-shadow:inset 3px 0 0 color-mix(in srgb, var(--teal) 70%, transparent); }
+.pf6-r.neg td:first-child{ box-shadow:inset 3px 0 0 color-mix(in srgb, var(--rose) 70%, transparent); }
+.pf6-tk{ background:none; border:0; padding:0; font:700 14px/1.2 inherit; font-family:inherit; color:var(--accent); cursor:pointer; }
+.pf6-tk:hover{ text-decoration:underline; }
+.pf6-tag{ display:inline-block; margin-left:6px; font-size:10.5px; font-weight:700; color:var(--ink-dim); background:color-mix(in srgb, var(--ink) 8%, transparent); border-radius:5px; padding:1px 6px; vertical-align:1px; }
+.pf6-dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--teal); margin-right:5px; vertical-align:1px; }
+.pf6-w{ display:inline-block; width:54px; height:5px; border-radius:3px; background:color-mix(in srgb, var(--ink) 10%, transparent); margin-right:8px; vertical-align:middle; overflow:hidden; }
+.pf6-w i{ display:block; height:100%; background:var(--accent); border-radius:3px; }
+.pf6-stop b.neg{ color:var(--rose); }
+.pf6-a{ text-align:right; }
+.pf6-a button{ border:1px solid var(--line); background:var(--surface); color:var(--ink-dim); font:600 12px/1 inherit; font-family:inherit; border-radius:999px; padding:6px 10px; margin-left:5px; cursor:pointer; white-space:nowrap; }
+.pf6-a button:first-child{ margin-left:0; color:var(--accent); }
+.pf6-a button:hover{ color:var(--ink); border-color:color-mix(in srgb, var(--ink) 25%, var(--line)); }
+.pf6-a button.warn{ color:var(--rose); border-color:color-mix(in srgb, var(--rose) 45%, var(--line)); }
+.pf6-a .pf6-more{ padding:6px 9px; letter-spacing:.05em; }
+.pf6-f td{ font-weight:700; border-bottom:0; background:color-mix(in srgb, var(--ink) 3%, transparent); }
+.pf6-f td small{ display:inline; }
+.pf6-empty{ padding:28px !important; color:var(--ink-faint); text-align:center; }
+.pf6-menu{ position:fixed; z-index:140; min-width:210px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 18px 40px -12px rgba(0,0,0,.45); padding:6px; display:flex; flex-direction:column; }
+.pf6-menu button{ background:none; border:0; text-align:left; padding:9px 10px; border-radius:8px; font:500 13px/1.3 inherit; font-family:inherit; color:var(--ink); cursor:pointer; }
+.pf6-menu button:hover{ background:color-mix(in srgb, var(--ink) 7%, transparent); }
+.pf6-qrow{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.pf6-qrow input{ flex:1 1 120px; min-width:100px; }
+.pf6-pick{ display:flex; flex-direction:column; gap:6px; font-size:13px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
+.pf6-pick span{ font-size:11.5px; color:var(--ink-faint); font-weight:600; }
+.pf6-pick label{ display:flex; gap:8px; align-items:center; cursor:pointer; }
+.pf6-quick{ margin:-4px 0 12px; }
+.pf6-all{ display:flex; gap:8px; align-items:center; font-size:13px; margin:0 0 12px; cursor:pointer; }
+@media (max-width:900px){ .pf6-sum{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (max-width:1180px){
+  .pf6-t{ font-size:13px; } .pf6-t th, .pf6-t td{ padding:9px 7px; }
+  .pf6-w{ width:36px; margin-right:5px; }
+  .pf6-a button{ padding:6px 8px; font-size:11.5px; margin-left:3px; }
+}
+/* tablets and phones: one card per position — name on top, labelled figures in a grid, actions underneath */
+@media (max-width:1100px){
+  .pf6-hint{ display:none; } .pf6-sortw{ display:inline-flex; }
+  .pf6-t, .pf6-t tbody, .pf6-t tfoot{ display:block; }
+  .pf6-t thead{ display:none; }
+  .pf6-t tr.pf6-r{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px 14px; padding:12px 16px; border-bottom:1px solid var(--line); box-shadow:none; }
+  .pf6-r.pos{ box-shadow:inset 3px 0 0 color-mix(in srgb, var(--teal) 70%, transparent); } .pf6-r.neg{ box-shadow:inset 3px 0 0 color-mix(in srgb, var(--rose) 70%, transparent); }
+  .pf6-t tr.pf6-r td{ display:block; padding:0; border:0; text-align:left; white-space:normal; box-shadow:none !important; min-width:0; overflow-wrap:anywhere; }
+  .pf6-t tr.pf6-r td.pf6-s{ grid-column:1 / -1; }
+  .pf6-t tr.pf6-r td.pf6-s small{ display:inline; margin-left:6px; }
+  .pf6-t tr.pf6-r td[data-l]::before{ content:attr(data-l); display:block; font-size:10.5px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px; }
+  .pf6-t tr.pf6-r td.pf6-a{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+  .pf6-a button{ margin:0; }
+  .pf6-w{ width:30px; }
+  .pf6-t tr.pf6-f{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; padding:10px 16px; }
+  .pf6-t tr.pf6-f td{ display:block; padding:0; border:0; background:none; }
+  .pf6-t tr.pf6-f td:empty{ display:none; }
+}
+@media (max-width:699.98px){
+  .pf6-sum{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .pf6-sum .pf6-tile:first-child{ grid-column:1 / -1; }
+  .pf6-tile{ padding:11px 12px; } .pf6-tile b{ font-size:18px; }
+  .pf6-hint{ display:none; }
+  .pf6-t tr.pf6-r{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px 10px; padding:12px 14px; }
+  .pf6-t tr.pf6-f{ padding:10px 14px; }
+}
 </style>
 </head>
 <body class="on-home-view">
@@ -4257,20 +4397,12 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
   </button>
   <button class="tab-btn tab-compat" data-view="trades" id="tradesTabBtn" tabindex="-1" aria-hidden="true"><span class="tab-label">Trade Log</span></button>
   <div class="sidebar-section-label sec">Trading</div>
-  <button class="tab-btn tab-sub" type="button" data-tnav="overview"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="tab-label">Overview</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="plan"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="tab-label">Plan</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="portfolio"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="tab-label">Portfolio</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="pnl"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M9 4c5 0 5 7 0 7H6l8 9"/></svg></span><span class="tab-label">P&amp;L</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="chart"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="7" rx="1"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg></span><span class="tab-label">Chart</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="history"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="tab-label">Trades</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="calendar"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="tab-label">Calendar</span></button>
-  <button class="tab-btn tab-sub" type="button" data-tnav="analytics"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span class="tab-label">Analysis</span></button>
+  <button class="tab-btn nv-sb" type="button" data-sec="portfolio"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="tab-label">Portfolio</span></button>
+  <button class="tab-btn nv-sb" type="button" data-sec="trades"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="tab-label">Trades</span></button>
+  <button class="tab-btn nv-sb" type="button" data-sec="performance"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span class="tab-label">Performance</span></button>
   <div class="sidebar-section-label sec">Journal</div>
-  <button class="tab-btn tab-sub" type="button" data-tnav="review"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="tab-label">Review</span></button>
-  <button class="tab-btn" data-view="notes">
-    <span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
-    <span class="tab-label">Notes</span>
-  </button>
+  <button class="tab-btn nv-sb" type="button" data-sec="journal"><span class="tab-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><span class="tab-label">Journal</span></button>
+  <button class="tab-btn tab-compat" data-view="notes" tabindex="-1" aria-hidden="true"><span class="tab-label">Notes</span></button>
 
   <div class="sb-card" id="fvSbCard"></div>
   <div class="sidebar-footer">
@@ -4284,6 +4416,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
 <main>
 
   <!-- ===================== HOME VIEW ===================== -->
+  <div class="nv-head" id="nvHead" hidden></div>
   <section class="view active" id="view-home">
 
     <div class="home-hero">
@@ -4558,6 +4691,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
 </div>
 
 <div class="trade-panel" id="tpanel-portfolio">
+      <div id="pf6"></div>
       <div class="pf-summary" id="pfSummary"></div>
       <div class="td-card fx-risk" id="fxRiskCard" style="display:none;"></div>
       <div class="td-card pv-card" id="pvCard">
@@ -5208,6 +5342,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
           <label class="switch"><input type="checkbox" id="bkLiveToggle"><span class="switch-track"></span></label>
         </div>
         <div class="bk-status-list" id="bkStatusList"></div>
+        <div class="bk-speed" id="bkSpeed"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn primary" id="bkSaveBtn" style="padding:9px 16px; font-size:12.5px;">Test connection</button>
         </div>
@@ -5323,10 +5458,11 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
   <!-- ---------- Bottom navigation (phones) ---------- -->
   <nav class="bottom-nav" id="fvBottomNav" aria-label="Primary">
     <button class="bn-btn on" data-bn="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
-    <button class="bn-btn" data-bn="trades" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Trades</button>
+    <button class="bn-btn" data-nvb="portfolio" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Portfolio</button>
+    <button class="bn-btn" data-nvb="trades" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Trades</button>
     <button class="bn-add" id="fvBnAdd" type="button" aria-label="Quick add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="bn-btn" data-bn="notes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Notes</button>
-    <button class="bn-btn" data-bn="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Settings</button>
+    <button class="bn-btn" data-nvb="performance" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Performance</button>
+    <button class="bn-btn" data-nvb="journal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Journal</button>
   </nav>
 
   <!-- ---------- Quick add sheet ---------- -->
@@ -5373,6 +5509,32 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
       <button class="modal-close" type="button" onclick="document.getElementById('brUniModal').classList.remove('open')">✕</button>
       <div class="modal-title">Stock universe for market breadth</div>
       <div id="brUniBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="fxBookModal">
+    <div class="modal-sheet" style="max-width:580px;">
+      <button class="modal-close" type="button" onclick="document.getElementById('fxBookModal').classList.remove('open')">✕</button>
+      <div class="modal-title" id="fxBookTitle">Book profit</div>
+      <div class="fx-top-now" id="fxBookNow"></div>
+      <div id="fxBookPick"></div>
+      <div class="modal-field"><label id="fxBookQLbl">Qty to sell</label><div class="pf6-qrow"><input type="number" id="fxBookQty" min="0" step="1" inputmode="decimal"><button type="button" class="chip" data-bookpct="25">25%</button><button type="button" class="chip" data-bookpct="33">⅓</button><button type="button" class="chip" data-bookpct="50">50%</button><button type="button" class="chip" data-bookpct="75">75%</button><button type="button" class="chip" data-bookpct="100">All</button></div></div>
+      <div class="modal-row"><div class="modal-field"><label id="fxBookPLbl">Sell price</label><input type="number" id="fxBookPrice" step="0.01" inputmode="decimal"></div><div class="modal-field"><label>Date &amp; time</label><input type="datetime-local" id="fxBookDT"></div></div>
+      <div class="modal-field"><label>Reason <span style="font-weight:400; color:var(--ink-faint);">optional</span></label><div class="chip-group" id="fxBookReasons"><div class="chip" data-tag="target-hit">target-hit</div><div class="chip rose" data-tag="sl-hit">sl-hit</div><div class="chip" data-tag="early-exit">early-exit</div><div class="chip" data-tag="time-exit">time-exit</div><div class="chip rose" data-tag="panic-exit">panic-exit</div></div></div>
+      <div class="fx-top-prev" id="fxBookPrev"></div>
+      <div class="modal-actions"><button class="btn primary" type="button" id="fxBookSave">Book</button><button class="btn ghost" type="button" onclick="document.getElementById('fxBookModal').classList.remove('open')">Cancel</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="fxStopModal">
+    <div class="modal-sheet" style="max-width:580px;">
+      <button class="modal-close" type="button" onclick="document.getElementById('fxStopModal').classList.remove('open')">✕</button>
+      <div class="modal-title" id="fxStopTitle">Stop loss</div>
+      <div class="fx-top-now" id="fxStopNow"></div>
+      <div class="modal-field"><label>Stop price</label><input type="number" id="fxStopVal" step="0.01" inputmode="decimal" placeholder="e.g. 1120"></div>
+      <div class="chip-group pf6-quick" id="fxStopQuick"></div>
+      <div id="fxStopAllWrap"></div>
+      <div class="fx-top-prev" id="fxStopPrev"></div>
+      <div class="modal-actions"><button class="btn primary" type="button" id="fxStopSave">Save stop</button><button class="btn ghost" type="button" onclick="document.getElementById('fxStopModal').classList.remove('open')">Cancel</button></div>
     </div>
   </div>
 
@@ -8462,7 +8624,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
               <button class="btn ghost" data-chart-trade="${escapeHtml(t.ticker||'')}">Chart</button>
               <button class="btn ghost" data-edit-trade="${t.id}">Edit</button>
               ${(!t.exitDT && parseFloat(t.qty)>0 && parseFloat(t.entryPrice)>0)?`<button class="btn ghost" data-fx-top="${t.id}">Top Up</button>`:''}
-              ${(!t.exitDT && parseFloat(t.qty)>0)?`<button class="btn ghost" data-partial-exit-trade="${t.id}">Partial Exit</button>`:''}
+              ${(!t.exitDT && parseFloat(t.qty)>0)?`<button class="btn ghost" data-fx-book="${t.id}">Book profit</button><button class="btn ghost" data-fx-stop="${t.id}">${parseFloat(t.slPrice)>0?'Stop':'Set stop'}</button>`:''}
               <button class="btn ghost" data-del-trade="${t.id}" style="border-color:var(--rose-dim); color:var(--rose);">Delete</button>
             </div>
           </div>
@@ -8472,7 +8634,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
 
     el.querySelectorAll('.trade-card').forEach(card=>{
       card.addEventListener('click', (e)=>{
-        if(e.target.closest('[data-edit-trade]') || e.target.closest('[data-del-trade]') || e.target.closest('[data-chart-trade]') || e.target.closest('[data-note-trade]')) return;
+        if(e.target.closest('[data-edit-trade]') || e.target.closest('[data-del-trade]') || e.target.closest('[data-chart-trade]') || e.target.closest('[data-note-trade]') || e.target.closest('[data-fx-book]') || e.target.closest('[data-fx-stop]')) return;
         card.classList.toggle('expanded');
       });
     });
@@ -8841,106 +9003,173 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
     }finally{ clearTimeout(timer); }
   }
 
-  // ---- Request scheduler: every call to the broker proxy goes through here --------------
-  // The proxy may turn one request into several Groww calls, and Groww limits calls per second.
-  // Instead of firing everything at once and then freezing the whole app on a rate limit:
-  //  • requests are paced (adaptive speed: a little faster after clean runs, half speed after a limit)
-  //  • at most 2 run at once; on-screen work (prio 0) goes before normal (1) and background scans (2)
-  //  • a rate-limited request waits briefly and is retried automatically (up to 4 times)
-  //  • identical requests already on their way are shared instead of sent twice
-  // speed is counted in symbols per second (a 10-symbol quote request costs 10, a candle request 1)
-  var BK_Q_MAXC = 2, BK_Q_MINR = 2, BK_Q_MAXR = 40;
-  var bkQ = { jobs:[], active:0, nextAt:0, pauseUntil:0, rate:6, ok:0, timer:0, seq:0, inflight:{}, limited:0 };
-  try{ var _qr = parseFloat(localStorage.getItem('tv_bk_rate2')); if(_qr>0) bkQ.rate = Math.max(BK_Q_MINR, Math.min(BK_Q_MAXR, _qr)); }catch(e){}
-  function bkQSaveRate(){ try{ localStorage.setItem('tv_bk_rate2', String(Math.round(bkQ.rate*100)/100)); }catch(e){} }
-  function bkQBusy(){ return bkQ.pauseUntil > Date.now() ? Math.ceil((bkQ.pauseUntil-Date.now())/1000) : 0; }
+  // ---- Request scheduler v2: every call to the broker proxy goes through here --------------
+  // Groww limits calls per category — Live Data (quotes) 10 a second and 300 a minute; historical candles
+  // are throttled the same way in practice — so each kind of proxy call is paced in its own lane:
+  //   live  = /quotes   · the app tests once which kind of proxy it has: one that batches up to 50 stocks in
+  //                       a Groww call, or one that asks Groww stock by stock — and paces for that
+  //   hist  = /candles  · cost learned per request: 1 Groww call, more if the proxy splits long ranges
+  //   misc  = /status, /resolve
+  // Every lane keeps sliding 1-second and 60-second windows of estimated Groww calls and never plans past
+  // them. Background work (breadth scans, history downloads) may use 75–90 % of a window; the rest is kept
+  // for what's on screen (positions, charts). Costs are learned: a clean run while the lane is the
+  // bottleneck lowers the estimate a little; a rate limit doubles it and pauses only that lane briefly.
+  // Lanes run in parallel, so a quote scan never holds up a history download (or the other way round).
+  function bkIstToday(){ return new Date(Date.now()+19800000).toISOString().slice(0,10); }
+  var BKL = {
+    live: {name:'Quotes',  s:10, m:300, bg:0.70, conc:3, c:1,    cmin:0.02, cmax:1.2, up:1.5, mode:'unknown', probeAt:0, lat:[]},
+    hist: {name:'History', s:10, m:300, bg:0.80, conc:5, c:1,    cmin:1,    cmax:8,   up:1.25},
+    misc: {name:'Other',   s:5,  m:120, bg:0.80, conc:2, c:1,    cmin:1,    cmax:4,   up:1.25}
+  };
+  Object.keys(BKL).forEach(function(k){ Object.assign(BKL[k], {id:k, jobs:[], active:0, log:[], pauseUntil:0, strikes:0, lastLimit:0, boundAt:0, timer:0, longUntil:0, rlRun:0, rlFirst:0, day:bkIstToday(), used:0, n429:0, done:0, syms:0, rec:[]}); });
+  try{ var _bkl = JSON.parse(localStorage.getItem('tv_bk_lanes')||'null'); if(_bkl) Object.keys(_bkl).forEach(function(k){ var L = BKL[k], o = _bkl[k]; if(!L || !o) return; if(o.c>0) L.c = Math.max(L.cmin, Math.min(L.cmax, o.c)); if(o.mode){ L.mode = o.mode; L.probeAt = o.probeAt||0; } if(o.day===L.day){ L.used = o.used||0; L.n429 = o.n429||0; } }); }catch(e){}
+  if(BKL.live.mode==='batch') BKL.live.c = 0.02; else BKL.live.c = 1;
+  try{ localStorage.removeItem('tv_bk_rate2'); localStorage.removeItem('tv_bk_chunk'); localStorage.removeItem('tv_bk_chunk_rl'); localStorage.removeItem('tv_mkt_chunk'); }catch(e){}
+  var bkLSaveT = 0;
+  function bkLSaveSoon(){ if(bkLSaveT) return; bkLSaveT = setTimeout(function(){ bkLSaveT = 0; var o = {}; Object.keys(BKL).forEach(function(k){ var L = BKL[k]; o[k] = {c:Math.round(L.c*1000)/1000, day:L.day, used:Math.round(L.used), n429:L.n429, mode:L.mode, probeAt:L.probeAt}; }); try{ localStorage.setItem('tv_bk_lanes', JSON.stringify(o)); }catch(e){} }, 3000); }
+  function bkLaneOf(path){ return path==='/quotes' ? BKL.live : path==='/candles' ? BKL.hist : BKL.misc; }
+  function bkUnits(L, job){ return L.id==='live' ? Math.max(1, (job.n||1)*L.c) : L.c; }
+  function bkWin(L, now){
+    var s1 = 0, s60 = 0, i = 0;
+    while(i < L.log.length && now - L.log[i][0] >= 60000) i++;
+    if(i) L.log.splice(0, i);
+    for(var j=0; j<L.log.length; j++){ var e = L.log[j]; s60 += e[1]; if(now - e[0] < 1000) s1 += e[1]; }
+    return {s1:s1, s60:s60};
+  }
+  function bkWaitFor(L, win, excess, now){        // ms until `excess` units drop out of the window
+    var acc = 0;
+    for(var j=0; j<L.log.length; j++){ var e = L.log[j]; if(now - e[0] >= win) continue; acc += e[1]; if(acc >= excess - 1e-9) return e[0] + win - now; }
+    return 50;
+  }
+  var bkInflight = {}, bkSeq = 0;
   function bkGet(path, params, timeoutMs, opts){
     opts = opts || {};
     var key = path+'?'+JSON.stringify(params||{});
-    if(path!=='/status' && bkQ.inflight[key]){ var shared = bkQ.inflight[key]; if(opts.prio < shared.job.prio) shared.job.prio = opts.prio; return shared.p; }
-    var cost = path==='/quotes' && params && params.symbols ? String(params.symbols).split(',').length : 1;
-    var job = {path:path, params:params, timeout:timeoutMs, prio:(opts.prio===undefined ? 1 : opts.prio), tries:0, maxTries:(opts.retries===undefined ? 4 : opts.retries), seq:++bkQ.seq, cost:cost};
+    if(path!=='/status' && bkInflight[key]){ var shared = bkInflight[key]; if(opts.prio < shared.job.prio) shared.job.prio = opts.prio; return shared.p; }
+    var L = bkLaneOf(path), n = path==='/quotes' && params && params.symbols ? String(params.symbols).split(',').length : 0;
+    var job = {path:path, params:params, timeout:timeoutMs, prio:(opts.prio===undefined ? 1 : opts.prio), tries:0, maxTries:(opts.retries===undefined ? 4 : opts.retries), seq:++bkSeq, n:n, learn: L.id==='hist', probe: !!opts.probe};
+    if(job.probe) job.maxTries = 0;
     var pr = new Promise(function(resolve, reject){ job.resolve = resolve; job.reject = reject; });
-    bkQ.inflight[key] = {p:pr, job:job};
-    var done = function(){ if(bkQ.inflight[key] && bkQ.inflight[key].p===pr) delete bkQ.inflight[key]; };
+    bkInflight[key] = {p:pr, job:job};
+    var done = function(){ if(bkInflight[key] && bkInflight[key].p===pr) delete bkInflight[key]; };
     pr.then(done, done);
-    bkQ.jobs.push(job); bkQPump();
+    L.jobs.push(job); bkPump(L);
     return pr;
   }
-  function bkQPump(){
-    clearTimeout(bkQ.timer);
-    while(bkQ.jobs.length && bkQ.active < BK_Q_MAXC){
-      var now = Date.now(), wait = Math.max(bkQ.pauseUntil-now, bkQ.nextAt-now);
-      if(wait > 0){ bkQ.timer = setTimeout(bkQPump, wait+5); return; }
-      bkQ.jobs.sort(function(a,b){ return a.prio-b.prio || a.seq-b.seq; });
-      bkQRun(bkQ.jobs.shift());
+  function bkPump(L){
+    clearTimeout(L.timer); L.timer = 0;
+    L.jobs.sort(function(a,b){ return a.prio-b.prio || a.seq-b.seq; });
+    while(L.jobs.length && L.active < L.conc){
+      var now = Date.now(), job = L.jobs[0], bg = job.prio>=2;
+      if(now < L.pauseUntil){ L.timer = setTimeout(function(){ bkPump(L); }, L.pauseUntil-now+5); return; }
+      if(bg && now < L.longUntil){                                        // a long limit is in force: keep background work off this lane
+        L.jobs.shift(); var el = new Error('Rate limit — Groww is refusing '+L.name.toLowerCase()+' for a while; background updates resume at '+new Date(L.longUntil+19800000).toISOString().slice(11,16)+' IST'); el.status = 429; el.code = 'long_limit'; job.reject(el); continue;
+      }
+      var share = bg ? L.bg : 0.9, u = bkUnits(L, job), w = bkWin(L, now), cap1 = L.s*share, cap60 = L.m*share;
+      var ok1 = w.s1 + u <= cap1 || w.s1 === 0, ok60 = w.s60 + u <= cap60 || w.s60 === 0;
+      if(!ok1 || !ok60){
+        L.boundAt = now;
+        var wait = !ok60 ? bkWaitFor(L, 60000, w.s60 + u - cap60, now) : bkWaitFor(L, 1000, w.s1 + u - cap1, now);
+        L.timer = setTimeout(function(){ bkPump(L); }, Math.max(15, wait+5)); return;
+      }
+      L.jobs.shift(); bkRun(L, job, u);
     }
   }
-  function bkQRun(job){
-    bkQ.active++; bkQ.nextAt = Date.now() + Math.min(8000, job.cost*1000/bkQ.rate);
+  function bkDayRoll(L){ var d = bkIstToday(); if(L.day!==d){ L.day = d; L.used = 0; L.n429 = 0; } }
+  // one-off test of the quote proxy: a 30-stock request costs Groww 30 calls if the proxy asks stock by stock
+  // (→ rate limit or a much slower answer) but just one call if it batches (→ answers as fast as a small one)
+  function bkLiveProbeDue(){ var L = BKL.live; return L.mode==='unknown' ? !L.probing : (L.mode==='each' && !L.probing && Date.now()-L.probeAt > 6*3600e3); }
+  function bkLiveProbeResult(ok, ms){
+    var L = BKL.live, lat = L.lat.slice().sort(function(a,b){ return a-b; }), med = lat.length ? lat[Math.floor(lat.length/2)] : null;
+    L.probing = false; L.probeAt = Date.now();
+    if(ok && (med===null ? ms < 1500 : ms <= Math.max(2.5*med, med+700))){ L.mode = 'batch'; L.c = 0.02; }
+    else { L.mode = 'each'; L.c = 1; }
+    bkLSaveSoon();
+  }
+  function bkRun(L, job, u){
+    L.active++; L.log.push([Date.now(), u]); bkDayRoll(L); L.used += u; bkLSaveSoon();
+    var t0 = Date.now();
     bkGetRaw(job.path, job.params, job.timeout).then(function(r){
-      bkQ.active--;
-      // speed up gently while things are clean (not within 30 s of a limit); remember the speed on this device
-      if(bkQ.rate < BK_Q_MAXR && Date.now()-bkQ.limited > 30000){ bkQ.rate = Math.min(BK_Q_MAXR, bkQ.rate*1.08); if(++bkQ.ok >= 10){ bkQ.ok = 0; bkQSaveRate(); } }
+      var ms = Date.now()-t0;
+      L.active--; L.done++; L.syms += job.n||0; L.rec.push([Date.now(), job.n||1]); if(L.rec.length>400) L.rec.splice(0, 200);
+      if(L.id==='live'){ if(job.probe) bkLiveProbeResult(true, ms); else if(job.n && job.n<=8){ L.lat.push(ms); if(L.lat.length>20) L.lat.shift(); } }
+      L.strikes = 0; L.rlRun = 0;
       if(bkRateStrikes && Date.now() > bkCooldownUntil) bkRateStrikes = 0;
-      job.resolve(r); bkQPump();
+      // the lane is the bottleneck and has been clean for 20 s → try a slightly cheaper estimate
+      if(job.learn && Date.now()-L.boundAt < 5000 && Date.now()-L.lastLimit > 600000 && L.c > L.cmin){ L.c = Math.max(L.cmin, L.c*0.96); bkLSaveSoon(); }
+      job.resolve(r); bkPump(L);
     }, function(e){
-      bkQ.active--;
-      if(bkIsRateLimit(e)){ bkQ.ok = 0; bkQ.limited = Date.now(); bkQ.rate = Math.max(BK_Q_MINR, bkQ.rate*0.6); bkQSaveRate(); }
-      if(bkIsRateLimit(e) && job.tries < job.maxTries){
-        job.tries++;
-        bkQ.pauseUntil = Math.max(bkQ.pauseUntil, Date.now() + Math.min(20000, 1500*Math.pow(2, job.tries-1)) + Math.random()*400);
-        bkQ.jobs.push(job); bkQPump(); return;                   // keeps its place: same priority & sequence number
+      L.active--;
+      if(job.probe){ bkLiveProbeResult(false, 0); if(bkIsRateLimit(e)){ L.pauseUntil = Math.max(L.pauseUntil, Date.now()+1500); e.status = 429; job.reject(Object.assign(e, {code:'probe'})); bkPump(L); return; } }
+      if(bkIsRateLimit(e)){
+        var now = Date.now();
+        var fresh = now - L.lastLimit > 5000, burst = now - L.lastLimit < 60000;
+        L.n429++; L.lastLimit = now; L.strikes++;
+        if(!L.rlRun) L.rlFirst = now; L.rlRun++;
+        if(job.learn && fresh && burst) L.c = Math.min(L.cmax, L.c*L.up);                    // only repeated limits raise the estimate (jitter can bunch requests)
+        if(L.id==='live' && L.mode==='batch' && burst && fresh){ L.mode = 'each'; L.c = 1; L.probeAt = now; }   // the proxy stopped batching
+        bkLSaveSoon();
+        var wq = bkWin(L, now), drain = wq.s60 > L.m*0.5 ? bkWaitFor(L, 60000, wq.s60 - L.m*0.5, now) : 0;
+        L.pauseUntil = Math.max(L.pauseUntil, now + Math.max(drain, Math.min(20000, 1000*Math.pow(2, L.strikes-1))) + Math.random()*300);
+        if(L.rlRun >= 6 && now - L.rlFirst > 120000) L.longUntil = now + 15*60e3;      // limited for 2+ minutes straight: likely a per-day / long window
+        if(job.tries < job.maxTries){ job.tries++; L.jobs.push(job); bkPump(L); return; }
       }
-      job.reject(e); bkQPump();
+      job.reject(e); bkPump(L);
     });
   }
+  function bkQBusy(){ var now = Date.now(), m = 0; Object.keys(BKL).forEach(function(k){ var L = BKL[k]; if(L.jobs.length && L.pauseUntil > now) m = Math.max(m, Math.ceil((L.pauseUntil-now)/1000)); }); return m; }
+  // what each lane has achieved over the last 15 seconds
+  function bkLaneRate(L, win){ win = win || 15000; var now = Date.now(), n = 0; for(var i=L.rec.length-1; i>=0 && now-L.rec[i][0] < win; i--) n += L.rec[i][1]; return n/(win/1000); }
+  function bkSpeedLine(){
+    var q = bkLaneRate(BKL.live), h = bkLaneRate(BKL.hist), out = [];
+    if(q > 0.05) out.push('Quotes '+(q>=10 ? Math.round(q) : q.toFixed(1))+'/s');
+    if(h > 0.05) out.push('History '+Math.round(h*60)+'/min');
+    var qd = BKL.live.jobs.length + BKL.hist.jobs.length;
+    return out.length ? out.join(' · ')+(qd ? ' · '+qd+' queued' : '') : 'Data idle';
+  }
+  window.tvNet = {get:bkGet, lanes:BKL};
 
-  // ---- Quotes for any number of symbols, in adaptive batches -------------------------------
-  // Batch size is learned on this device: it shrinks on a rate limit and grows after clean runs,
-  // never back up to a size that hit a limit in the last 6 hours. A batch that fails for another
-  // reason (usually one symbol the data provider doesn't know) is retried symbol by symbol.
-  var bkChunkN = 0, bkChunkRl = {size:0, at:0};
-  try{ var _cr = JSON.parse(localStorage.getItem('tv_bk_chunk_rl')||'null'); if(_cr && _cr.size) bkChunkRl = _cr; }catch(e){}
-  function bkChunkGet(){ if(!bkChunkN){ try{ bkChunkN = +localStorage.getItem('tv_bk_chunk') || +localStorage.getItem('tv_mkt_chunk') || 0; }catch(e){} } return Math.max(2, Math.min(50, bkChunkN || 10)); }
-  function bkChunkSet(n){ bkChunkN = Math.max(2, Math.min(50, Math.round(n))); try{ localStorage.setItem('tv_bk_chunk', String(bkChunkN)); }catch(e){} }
+  // ---- Quotes for any number of symbols ----------------------------------------------------
+  // Batch size follows the quote lane's learned cost: 50 stocks a request when the proxy batches them,
+  // a handful when it asks Groww one stock at a time. Up to three batches are in flight while the lane
+  // keeps them inside Groww's limits. A batch that fails for another reason (usually a symbol the data
+  // provider doesn't know) is retried stock by stock; one that times out is split in two.
+  var bkChunkRl = {size:0, at:0};
+  function bkChunkGet(){ var L = BKL.live, n = Math.floor(L.s*L.bg/Math.max(L.c, L.cmin)); n = Math.max(2, Math.min(50, n)); if(bkChunkRl.size && Date.now()-bkChunkRl.at < 3600e3) n = Math.min(n, Math.max(2, bkChunkRl.size-1)); return n; }
+  function bkChunkSet(){}
   async function bkQuotes(keys, opts){
     opts = opts || {};
     keys = Array.from(new Set((keys||[]).filter(Boolean)));
-    var res = {quotes:{}, missing:[], raw:[], rateLimited:false, error:''}, i = 0, strikes = 0, hitRl = false, lastErr = null;
-    while(i < keys.length){
-      var part = keys.slice(i, i + bkChunkGet());
-      try{
-        var r = await bkGet('/quotes', {symbols:part.join(','), broker:bkCfg().pref}, opts.timeout||30000, {prio:opts.prio, retries:(part.length>2 ? 0 : 4)});
-        res.raw.push(r||{}); Object.assign(res.quotes, (r && r.quotes) || {}); res.missing = res.missing.concat((r && r.missing) || []);
-        i += part.length; strikes = 0;
-        if(opts.onProgress) try{ opts.onProgress(i, keys.length, res.quotes); }catch(x){}
-      }catch(e){
-        lastErr = e;
-        if(bkIsRateLimit(e)){                                    // the scheduler already backed off and retried
-          hitRl = true; bkChunkRl = {size:part.length, at:Date.now()}; try{ localStorage.setItem('tv_bk_chunk_rl', JSON.stringify(bkChunkRl)); }catch(x){}
-          bkChunkSet(part.length/2);
-          if(part.length>2){ await new Promise(function(rs){ setTimeout(rs, 1200); }); continue; }   // split and retry
-          if(++strikes >= 2){ res.rateLimited = true; res.error = e.message; break; }
-          continue;
+    var res = {quotes:{}, missing:[], raw:[], rateLimited:false, error:''}, i = 0, done = 0, stop = false, rlStrikes = 0, lastErr = null, retry = [];
+    function next(){ if(retry.length) return retry.shift(); if(i >= keys.length) return null; var probe = keys.length - i >= 30 && bkLiveProbeDue(), part = keys.slice(i, i + (probe ? 30 : bkChunkGet())); if(probe){ BKL.live.probing = true; part.probe = true; } i += part.length; return part; }
+    async function worker(){
+      var part;
+      while(!stop && (part = next())){
+        try{
+          var r = await bkGet('/quotes', {symbols:part.join(','), broker:bkCfg().pref}, opts.timeout||30000, {prio:opts.prio, retries:3, probe:!!part.probe});
+          res.raw.push(r||{}); Object.assign(res.quotes, (r && r.quotes) || {}); res.missing = res.missing.concat((r && r.missing) || []);
+          rlStrikes = 0; done += part.length;
+        }catch(e){
+          lastErr = e;
+          if(part.probe){ var pq = Math.ceil(part.length/4); for(var pk=0; pk<part.length; pk+=pq) retry.push(part.slice(pk, pk+pq)); continue; }   // the test batch failed: redo it in small batches
+          if(bkIsRateLimit(e)){ retry.push(part); if(++rlStrikes >= 3 || e.code==='long_limit'){ res.rateLimited = true; res.error = e.message; stop = true; } continue; }
+          if(e.code==='kite_login' || e.code==='no_proxy' || e.code==='network' || e.status===401 || e.status===403){ res.error = e.message; stop = true; break; }
+          if(e.code==='timeout' && part.length > 4){ bkChunkRl = {size:part.length, at:Date.now()}; var h = Math.ceil(part.length/2); retry.push(part.slice(0, h), part.slice(h)); continue; }
+          if(part.length > 1){
+            for(var j=0;j<part.length;j++){
+              try{ var r1 = await bkGet('/quotes', {symbols:part[j], broker:bkCfg().pref}, 20000, {prio:opts.prio}), q1 = (r1 && r1.quotes) || {};
+                if(q1[part[j]]){ res.quotes[part[j]] = q1[part[j]]; res.raw.push(r1); } else res.missing.push(part[j]);
+              }catch(e1){ if(bkIsRateLimit(e1)){ retry.push(part.slice(j)); break; } res.missing.push(part[j]); }
+            }
+          }else res.missing.push(part[0]);
+          done += part.length;
         }
-        if(e.code==='kite_login' || e.code==='no_proxy' || e.code==='network' || e.status===401 || e.status===403){ res.error = e.message; break; }
-        if(part.length > 1){
-          for(var j=0;j<part.length;j++){
-            try{ var r1 = await bkGet('/quotes', {symbols:part[j], broker:bkCfg().pref}, 20000, {prio:opts.prio}), q1 = (r1 && r1.quotes) || {};
-              if(q1[part[j]]){ res.quotes[part[j]] = q1[part[j]]; res.raw.push(r1); } else res.missing.push(part[j]);
-            }catch(e1){ if(bkIsRateLimit(e1)){ hitRl = true; break; } res.missing.push(part[j]); }
-          }
-        }else res.missing.push(part[0]);
-        i += part.length;
-        if(opts.onProgress) try{ opts.onProgress(i, keys.length, res.quotes); }catch(x){}
+        if(opts.onProgress) try{ opts.onProgress(Math.min(done, keys.length), keys.length, res.quotes); }catch(x){}
       }
     }
-    if(!hitRl && i >= keys.length && keys.length > bkChunkGet()){
-      var nc = Math.ceil(bkChunkGet()*1.25);
-      if(bkChunkRl.size && Date.now()-bkChunkRl.at < 6*3600e3) nc = Math.min(nc, bkChunkRl.size-1);
-      bkChunkSet(nc);
-    }
+    var nw = Math.max(1, Math.min(BKL.live.conc, Math.ceil(keys.length / bkChunkGet())));
+    var ws = []; for(var w=0; w<nw; w++) ws.push(worker());
+    await Promise.all(ws);
     if(opts.throwIfEmpty && !Object.keys(res.quotes).length && lastErr) throw lastErr;
     return res;
   }
@@ -14785,7 +15014,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
   function btbSaveBad(){ try{ localStorage.setItem('tv_mkt_bad2', JSON.stringify({day:btbIstDay(Date.now()), list:Object.keys(btb.bad||{}).slice(0, 4000)})); }catch(e){} }
   async function btbScan(){
     if(btb.scanning || !BR.loaded || !bkReady() || Date.now() < bkCooldownUntil || Date.now() < (btb.rlUntil||0)) return;
-    btb.scanning = true; btb.err = ''; btbRender();
+    btb.scanning = true; btb.err = ''; btb.scanStart = Date.now(); btbRender();
     var bad = btbBad(), keys = BR.keys.filter(function(k){ return !bad[k]; }), rows = {}, got = 0, err = '';
     var old = btb.q && btb.q.rows, at0 = Date.now(), lastPaint = 0;
     var toRows = function(qs){ Object.keys(qs).forEach(function(k){
@@ -14811,7 +15040,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
     }
     btbSaveBad();
     btb.err = got ? (err ? 'Partial update ('+got.toLocaleString('en-IN')+' of '+keys.length.toLocaleString('en-IN')+') — '+err : '') : (err || 'No prices came back');
-    btb.scanning = false; btbRender();
+    btb.scanning = false; if(got) btb.scanDur = Date.now() - btb.scanStart; btbRender();
     if(!btb.building && btbNeed().length) setTimeout(btbLoop, 500);
   }
   // carry each stock's stored closes forward from quotes (no candle calls), and catch splits / bonuses
@@ -14878,17 +15107,18 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
         var job = need[qi++];
         try{ await brFetch(job, m); rl = 0; }
         catch(e){
-          if(bkIsRateLimit(e)){ if(++rl>=6){ btb.bErr = 'paused by Groww\'s rate limit'; btb.bPauseUntil = Date.now()+10*60e3; stop = true; break; } need.push(job); await btbSleep(6000*rl); continue; }
+          if(bkIsRateLimit(e)){ if(e.code==='long_limit' || ++rl>=6){ btb.bErr = 'paused by Groww\'s rate limit'; btb.bPauseUntil = Date.now()+10*60e3; stop = true; break; } need.push(job); await btbSleep(3000*rl); continue; }
           if(e.code==='kite_login' || e.code==='no_proxy' || e.code==='network'){ btb.bErr = e.message || 'data provider not ready'; stop = true; break; }
           var h0 = BR.H[job.k]; BR.H[job.k] = Object.assign(h0||{}, {fail:m.today}); brMark(job.k);
         }
         btb.bDone++; sinceCalc++;
         if(sinceCalc >= (BR.calc ? 250 : 60)){ sinceCalc = 0; brComputeSoon(); }
         var pe = bkEl('btbProg'); if(pe) pe.textContent = brProgTxt();
-        await btbSleep(40);
       }
     }
-    await Promise.all([worker(), worker()]);
+    var nw = Math.max(1, Math.min((typeof BKL!=='undefined' && BKL.hist) ? BKL.hist.conc : 2, need.length)), ws = [];
+    for(var w=0; w<nw; w++) ws.push(worker());
+    await Promise.all(ws);
     brFlush(); btb.building = false; btb.bTotal = btb.bDone; brComputeSoon(); btbRender();
   }
   function brProgTxt(){
@@ -15273,7 +15503,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
     var lastClose = m.lastDone ? Date.parse(m.lastDone+'T15:45:00+05:30') : 0;
     // a full scan of 5,000 symbols takes minutes, so pace it by universe size while the market is open;
     // when it's closed, one scan after each session's close is all the breadth needs
-    var openEvery = Math.max(60e3, Math.min(300e3, n*60));
+    var openEvery = Math.max(60e3, btb.scanDur ? btb.scanDur*1.2 : Math.min(300e3, n*60));   // as often as the proxy's real speed allows
     var due = force || !btb.q || (ses.open ? now-qa > openEvery : (qa < lastClose && now >= lastClose));
     if(due && now >= bkCooldownUntil && now >= (btb.rlUntil||0) && !(msState && msState.loading) && now-(btb.loadedAt||0) > 2500) btbScan();
     if(ses.open && now-btbNQAt > 55e3 && now >= bkCooldownUntil){ btbNQAt = now; msFetchQuotes().then(function(){ btbRender(); }); }
@@ -15457,7 +15687,7 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
     if(st){
       var ready = bkReady(), ls = (typeof liveState!=='undefined' && liveState) || {}, busy = bkQBusy();
       var prov = ready ? (bkLoginNeeded ? ['err','Data provider · token not approved'] : ls.status==='err' ? ['err','Prices · '+String(ls.msg||'error').slice(0,60)] : ['ok','Data provider · connected']) : ['','Broker · not set up'];
-      var q = busy ? ['warn','Throttled · resuming in '+busy+'s'] : (Date.now() < bkCooldownUntil ? ['warn','Paused · '+Math.ceil((bkCooldownUntil-Date.now())/1000)+'s'] : ['ok', bkQ.rate.toFixed(1)+' req/s'+(bkQ.jobs.length ? ' · '+bkQ.jobs.length+' queued' : '')]);
+      var q = busy ? ['warn','Throttled · resuming in '+busy+'s'] : (Date.now() < bkCooldownUntil ? ['warn','Paused · '+Math.ceil((bkCooldownUntil-Date.now())/1000)+'s'] : ['ok', bkSpeedLine()]);
       var sync = (bkEl('syncStatusText')||{}).textContent || '', syncCls = (bkEl('syncStatus')||{}).className || '';
       var scan = btb.scanning ? 'Scanning prices…' : btb.building ? 'Building history '+btb.bDone+'/'+btb.bTotal : (btb.q ? 'Breadth updated '+btbAgo(btb.q.at) : '');
       var clock = new Date(Date.now()+19800000).toISOString().slice(11,19);
@@ -16350,6 +16580,475 @@ html:root body #homeDate{ color:#5b6572 !important; } html:root[data-theme="dark
       if(e.key==='Escape') fxTopClose();
       else if(e.key==='Enter' && e.target && /^fxTop(Qty|Price|Note)$/.test(e.target.id)){ e.preventDefault(); fxTopApply(); }
     });
+  })();
+
+
+  // ---------- Settings → data speed ----------
+  function bkFmtDur(sec){ sec = Math.max(0, Math.round(sec)); return sec < 90 ? sec+' s' : sec < 5400 ? Math.round(sec/60)+' min' : (sec/3600).toFixed(1)+' h'; }
+  function bkEstSecs(L, units){                                   // background time to spend `units` Groww calls in a lane
+    var burst = L.s*L.bg, perMin = L.m*L.bg;
+    return units <= perMin ? units/burst : 60*units/perMin;
+  }
+  function bkSpeedRender(){
+    var el = bkEl('bkSpeed'); if(!el || !el.offsetParent) return;
+    var now = Date.now(), Lq = BKL.live, Lh = BKL.hist;
+    var lane = function(L, nowTxt, proxyTxt){
+      var st = now < L.longUntil ? ['bad', 'Background paused until '+new Date(L.longUntil+19800000).toISOString().slice(11,16)+' IST'] : (L.pauseUntil > now && L.jobs.length) ? ['warn', 'Throttled · '+Math.ceil((L.pauseUntil-now)/1000)+'s'] : (L.active || L.jobs.length) ? ['ok', 'Running'] : ['', 'Idle'];
+      return '<div class="bk-lane"><div class="bk-lane-t"><b>'+L.name+'</b><span class="st '+st[0]+'">'+st[1]+'</span></div><div class="bk-lane-g">'+
+        '<div><span>Now</span><b>'+nowTxt+'</b></div><div><span>Your proxy</span><b>'+proxyTxt+'</b></div>'+
+        '<div><span>Groww calls today</span><b>~'+Math.round(L.used).toLocaleString('en-IN')+'</b></div><div><span>Rate limits today</span><b class="'+(L.n429?'neg':'')+'">'+L.n429+'</b></div></div></div>';
+    };
+    var qr = bkLaneRate(Lq), hr = bkLaneRate(Lh);
+    var qProxy = Lq.mode==='batch' ? 'batches up to 50 stocks per Groww call' : Lq.mode==='each' ? 'asks Groww one stock at a time' : 'testing…';
+    var hProxy = Lh.c > 1.4 ? '~'+Lh.c.toFixed(1)+' Groww calls per download' : Lh.c < 0.95 ? 'faster than 1 call a download so far' : '1 Groww call per download';
+    var nUni = (typeof BR!=='undefined' && BR.keys && BR.keys.length) ? BR.keys.length : 0, chunk = bkChunkGet();
+    var scanUnits = nUni ? Math.ceil(nUni/chunk) * Math.max(1, chunk*Lq.c) : 0;
+    var histLeft = (typeof btb!=='undefined' && btb.building) ? Math.max(0, btb.bTotal-btb.bDone) : nUni;
+    el.innerHTML = '<div class="bk-speed-h"><b>Data speed</b><span>paced to Groww\'s limits — 10 calls a second and 300 a minute for each type of data · 30% is kept free for your positions and charts</span></div>'+
+      '<div class="bk-lanes">'+lane(Lq, qr>0.05 ? (qr>=10 ? Math.round(qr) : qr.toFixed(1))+' stocks/s' : '—', qProxy)+lane(Lh, hr>0.05 ? Math.round(hr*60)+' a minute' : '—', hProxy)+'</div>'+
+      (nUni ? '<div class="bk-speed-est">At the learned speed: a price scan of all '+nUni.toLocaleString('en-IN')+' stocks ≈ <b>'+bkFmtDur(bkEstSecs(Lq, scanUnits))+'</b> · '+(btb && btb.building ? 'remaining' : 'a full')+' 3-year history download'+(btb && btb.building ? ' ('+histLeft.toLocaleString('en-IN')+' stocks)' : '')+' ≈ <b>'+bkFmtDur(bkEstSecs(Lh, histLeft*Lh.c))+'</b></div>' : '')+
+      '<button type="button" class="btn ghost" id="bkSpeedReset" style="padding:7px 14px; font-size:12px;">Re-learn speed</button>';
+  }
+  setInterval(bkSpeedRender, 2000);
+  document.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('#bkSpeedReset')) return;
+    BKL.live.c = 1; BKL.live.mode = 'unknown'; BKL.live.probeAt = 0; BKL.live.probing = false; BKL.live.lat = []; BKL.hist.c = 1; BKL.misc.c = 1;
+    Object.keys(BKL).forEach(function(k){ var L = BKL[k]; L.longUntil = 0; L.pauseUntil = 0; L.strikes = 0; L.rlRun = 0; bkPump(L); });
+    bkChunkRl = {size:0, at:0}; bkLSaveSoon(); bkSpeedRender();
+    showToast('Speed reset — it re-learns from the next requests.', 'success');
+  });
+
+
+  // ======================= PORTFOLIO — one summary + one positions table =======================
+  // Merges the old summary hero, the open-risk card, the position cards and the allocation card into a
+  // single summary row and a sortable table (stop, risk, open R and days held per position), with the
+  // actions you take on a position — top up, book profit, move the stop, note, chart, edit — on each row.
+  var PF6 = {k:'value', dir:-1};
+  try{ var _p6 = JSON.parse(localStorage.getItem('tv_pf6_sort')||'null'); if(_p6 && _p6.k) PF6 = _p6; }catch(e){}
+  function pf6Key(r){ return (r.ticker||'')+'|'+r.dir; }
+  function pf6Rows(){
+    var rows = bkOpenRows(), R = fxOpenRisk(), cap = fxCapital(), by = {}, today = todayKey(), tot = 0, inv = 0;
+    R.rows.forEach(function(x){ by[x.t.id] = x; });
+    rows.forEach(function(r){ r.cur = pfCurrent(r); tot += r.cur; inv += r.cost; });
+    rows.forEach(function(r){
+      var risk = 0, est = 0, noSl = 0, locked = 0, stops = {}, init = 0, first = null, sgn = r.dir==='short' ? -1 : 1;
+      r.trades.forEach(function(t){
+        var x = by[t.id], sl = fxNum(t.slPrice), ep = fxNum(t.entryPrice), q = fxNum(t.qty);
+        if(x){ if(x.risk!==null){ risk += x.risk; if(x.locked) locked++; } else { noSl++; if(x.est) est += x.est; } }
+        stops[sl>0 ? String(sl) : '-'] = 1;
+        var isl = fxNum(t.initialSL) || sl; if(isl>0 && ep>0 && q>0) init += Math.abs(ep-isl)*q;
+        var d = fxEntryDate(t); if(d && (!first || d<first)) first = d;
+      });
+      var sk = Object.keys(stops);
+      r.stop = sk.length===1 && sk[0]!=='-' ? +sk[0] : null; r.stopMixed = sk.length>1; r.noSl = noSl; r.locked = locked;
+      r.risk = risk; r.est = est; r.riskAll = risk + est;
+      r.stopDist = (r.stop && r.ltp) ? (r.stop/r.ltp - 1)*100 : null;
+      r.R = (init>0 && r.unreal!==null) ? r.unreal/init : null;
+      r.days = first ? Math.max(0, Math.round((Date.parse(today)-Date.parse(first))/864e5)) : null;
+      r.w = tot ? r.cur/tot*100 : 0;
+      r.k6 = pf6Key(r);
+    });
+    var f = {value:function(r){ return r.cur; }, unreal:function(r){ return r.unreal===null ? -1e15 : r.unreal; }, pct:function(r){ return r.unrealPct===null ? -1e9 : r.unrealPct; },
+      day:function(r){ return r.dayPct===null || r.dayPct===undefined ? -1e9 : r.dayPct; }, risk:function(r){ return r.riskAll; }, R:function(r){ return r.R===null ? -1e9 : r.R; },
+      days:function(r){ return r.days===null ? -1 : r.days; }, w:function(r){ return r.w; }, ticker:function(r){ return r.ticker; }}[PF6.k] || function(r){ return r.cur; };
+    rows.sort(function(a,b){ var x = f(a), y = f(b); return (x<y ? -1 : x>y ? 1 : 0) * PF6.dir; });
+    return {rows:rows, R:R, cap:cap, tot:tot, inv:inv};
+  }
+  function pf6Money(v){ return v===null || v===undefined || isNaN(v) ? '—' : fmtMoney(Math.round(v)); }
+  function pf6Short(v){ if(v===null || v===undefined || isNaN(v)) return '—'; var a = Math.abs(v), s = v<0 ? '−' : ''; return '₹'+s+(a>=1e7 ? (a/1e7).toFixed(2)+'Cr' : a>=1e5 ? (a/1e5).toFixed(2)+'L' : a>=1e3 ? (a/1e3).toFixed(1)+'k' : Math.round(a)); }
+  function pf6Sg(v){ return v===null || v===undefined || isNaN(v) ? '' : v>=0 ? 'pos' : 'neg'; }
+  function pf6Render(){
+    var host = bkEl('pf6'); if(!host) return;
+    var D = pf6Rows(), rows = D.rows, R = D.R, cap = D.cap;
+    if(!rows.length){ host.innerHTML = '<div class="td-card pf6-empty">No open positions right now. Open trades show up here with their live value, risk and quick actions.</div>'; return; }
+    var unreal = 0, day = 0, dayBase = 0, hasDay = false, top = rows.slice().sort(function(a,b){ return b.w-a.w; })[0];
+    rows.forEach(function(r){ unreal += r.unreal||0; if(r.dayPnl!==null && r.dayPnl!==undefined){ hasDay = true; day += r.dayPnl; dayBase += r.cur - r.dayPnl; } });
+    var lim = R.limit, rp = R.pct, noSl = rows.reduce(function(a,r){ return a + r.noSl; }, 0);
+    var tile = function(lbl, val, cls, sub, warn){ return '<div class="pf6-tile'+(warn?' warn':'')+'"><span>'+lbl+'</span><b class="'+(cls||'')+'">'+val+'</b><small>'+(sub||'&nbsp;')+'</small></div>'; };
+    var sum = '<div class="pf6-sum">'+
+      tile('Current value', pf6Money(D.tot), '', 'invested '+pf6Money(D.inv))+
+      tile('Unrealised', plMoney(unreal), pf6Sg(unreal), D.inv ? (unreal>=0?'+':'')+(unreal/D.inv*100).toFixed(2)+'% on cost' : '')+
+      tile('Today', hasDay ? plMoney(day) : '—', hasDay ? pf6Sg(day) : '', hasDay && dayBase ? (day>=0?'+':'')+(day/dayBase*100).toFixed(2)+'%' : 'needs live prices')+
+      tile('Open risk', pf6Money(R.total), lim>0 && rp>lim ? 'neg' : '', (rp!==null ? rp.toFixed(2)+'% of capital' : 'set capital in Settings')+(lim>0 ? ' · limit '+lim+'%' : ''), lim>0 && rp>lim)+
+      tile('Positions', String(rows.length), '', noSl ? '<span class="neg">'+noSl+' without a stop'+(R.est ? ' · ~'+pf6Short(R.est)+' at '+R.msl+'%' : '')+'</span>' : 'largest '+top.ticker+' '+top.w.toFixed(1)+'%', noSl>0)+
+    '</div>';
+    var th = function(k, lbl, cls){ return '<th class="'+(cls||'')+(PF6.k===k?' on':'')+'" data-pf6k="'+k+'">'+lbl+(PF6.k===k ? (PF6.dir<0?' ↓':' ↑') : '')+'</th>'; };
+    var body = rows.map(function(r){
+      var one = r.trades.length===1, latest = r.trades.slice().sort(function(a,b){ return String(b.entryDT||b.date||'').localeCompare(String(a.entryDT||a.date||'')); })[0];
+      var stopCell = r.stop ? '<b>'+bkPx(r.stop)+'</b><small>'+(r.locked===r.trades.length ? 'locks in profit' : (r.stopDist!==null ? (r.stopDist>0?'+':'')+r.stopDist.toFixed(1)+'% · ' : '')+pf6Short(r.risk)+' risk')+'</small>'
+        : r.stopMixed ? '<b>Mixed</b><small>'+(r.noSl ? r.noSl+' with no stop' : pf6Short(r.risk)+' risk')+'</small>'
+        : '<b class="neg">No stop</b><small>'+(r.est ? '~'+pf6Short(r.est)+' at '+R.msl+'%' : 'risk unknown')+'</small>';
+      return '<tr class="pf6-r '+pf6Sg(r.unreal)+'" data-pf6row="'+escapeHtml(r.k6)+'">'+
+        '<td class="pf6-s"><button type="button" class="pf6-tk" data-chart-ticker="'+escapeHtml(r.ticker)+'" title="Open chart">'+escapeHtml(r.ticker)+'</button>'+(r.dir==='short' ? '<span class="pf6-tag">Short</span>' : '')+(one ? '' : '<span class="pf6-tag">'+r.trades.length+' trades</span>')+'<small>'+(r.live ? '<i class="pf6-dot"></i>live' : (r.ltp!==null ? 'last known' : 'no price'))+'</small></td>'+
+        '<td class="n" data-l="Qty @ avg"><b>'+Math.abs(r.qty)+'</b> <i>@</i> '+bkPx(r.avg)+'</td>'+
+        '<td class="n" data-l="LTP · day">'+(r.ltp!==null ? bkPx(r.ltp) : '—')+'<small class="'+pf6Sg(r.dayPct)+'">'+(r.dayPct!==null && r.dayPct!==undefined ? bkPct(r.dayPct) : '&nbsp;')+'</small></td>'+
+        '<td class="n" data-l="Value">'+pf6Money(r.cur)+'<small>cost '+pf6Short(r.cost)+'</small></td>'+
+        '<td class="n '+pf6Sg(r.unreal)+'" data-l="Unrealised"><b>'+(r.unreal!==null ? plMoney(r.unreal) : '—')+'</b><small>'+(r.unrealPct!==null ? bkPct(r.unrealPct) : '&nbsp;')+'</small></td>'+
+        '<td class="n" data-l="Weight"><span class="pf6-w"><i style="width:'+Math.min(100, r.w).toFixed(1)+'%"></i></span>'+r.w.toFixed(1)+'%</td>'+
+        '<td class="n pf6-stop" data-l="Stop · risk">'+stopCell+'</td>'+
+        '<td class="n '+pf6Sg(r.R)+'" data-l="Open R">'+(r.R===null ? '—' : (r.R>=0?'+':'')+r.R.toFixed(2)+'R')+'</td>'+
+        '<td class="n" data-l="Days">'+(r.days===null ? '—' : r.days)+'</td>'+
+        '<td class="pf6-a"><button type="button" data-fx-top="'+escapeHtml(latest.id)+'">＋ Top up</button><button type="button" data-fx-book="'+escapeHtml(r.k6)+'">Book profit</button><button type="button" class="'+(r.stop || r.stopMixed ? '' : 'warn')+'" data-fx-stop="'+escapeHtml(r.k6)+'">'+(r.stop || r.stopMixed ? 'Stop' : 'Set stop')+'</button><button type="button" class="pf6-more" data-pf6-more="'+escapeHtml(r.k6)+'" aria-label="More actions">⋯</button></td></tr>';
+    }).join('');
+    var foot = '<tr class="pf6-f"><td>Total</td><td></td><td></td><td class="n">'+pf6Money(D.tot)+'</td><td class="n '+pf6Sg(unreal)+'">'+plMoney(unreal)+'</td><td class="n">100%</td><td class="n">'+pf6Short(R.total)+(R.est ? ' <small>+ ~'+pf6Short(R.est)+' unstopped</small>' : '')+'</td><td></td><td></td><td></td></tr>';
+    host.innerHTML = sum + '<div class="td-card pf6-card"><div class="td-card-head"><span>Positions <small class="pf6-n">'+rows.length+'</small></span><span class="pf6-hint">tap a column to sort · tap a stock for its chart</span>'+pf6SortSel()+'</div>'+
+      '<div class="pf6-tw"><table class="pf6-t"><thead><tr>'+th('ticker','Stock')+th('value','Qty @ avg','n pf6-hq')+th('day','LTP · day','n')+th('value','Value','n')+th('unreal','Unrealised','n')+th('w','Weight','n')+th('risk','Stop · risk','n')+th('R','Open R','n')+th('days','Days','n')+'<th></th></tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table></div></div>';
+  }
+  // On tablets and phones the column headers are hidden, so sorting moves into a small menu.
+  function pf6SortSel(){
+    var o = [['value:-1','Largest value'],['unreal:-1','Most unrealised gain'],['unreal:1','Biggest unrealised loss'],['day:-1','Best today'],['day:1','Worst today'],['w:-1','Heaviest weight'],['risk:-1','Most risk'],['R:-1','Highest open R'],['days:-1','Held longest'],['ticker:1','A → Z']];
+    var cur = PF6.k+':'+PF6.dir;
+    return '<label class="pf6-sortw"><span>Sort</span><select id="pf6SortSel" aria-label="Sort positions">'+o.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>'; }).join('')+(o.some(function(x){ return x[0]===cur; }) ? '' : '<option value="'+cur+'" selected>Custom</option>')+'</select></label>';
+  }
+  function pf6Trades(key){
+    if(!key) return [];
+    if(key.indexOf('|')<0){ var t = (db.trades||[]).find(function(x){ return x.id===key; }); return t && !t.exitDT ? [t] : []; }
+    var p = key.split('|'), tk = p[0], dir = p[1];
+    return (db.trades||[]).filter(function(t){ return !t.exitDT && (t.ticker||'')===tk && (t.direction==='short' ? 'short' : 'long')===dir && fxNum(t.qty)>0; })
+      .sort(function(a,b){ return String(a.entryDT||a.date||'').localeCompare(String(b.entryDT||b.date||'')); });
+  }
+  function pf6Ltp(t){ var k = bkSymbolKey(t.ticker), q = k && liveQuotes[k]; if(q && q.ltp>0) return +q.ltp; var m = fxNum(t.markPrice); return m>0 ? m : null; }
+  function pf6Pick(list, sel){
+    if(list.length<2) return '';
+    return '<div class="pf6-pick"><span>Which trade</span>'+list.map(function(t, i){ return '<label><input type="radio" name="'+sel+'" value="'+escapeHtml(t.id)+'"'+(i===0?' checked':'')+'> '+escapeHtml(fxTopDateLbl(t.entryDT||t.date))+' · '+fxNum(t.qty)+' @ '+bkPx(fxNum(t.entryPrice))+'</label>'; }).join('')+'</div>';
+  }
+  function pf6Note(t, text, price){
+    var n = {id:'n_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), type:'adjust', text:text, price: price ? String(price) : ''};
+    t.updates = (t.updates||[]).concat([n]);
+    if(editingTradeId===t.id){ try{ trUpdates.push(n); if(trNotesW) trNotesW.render(); }catch(e){} }
+  }
+
+  // ---------- Book profit / exit (part or all of a position) ----------
+  var fxBook = {list:[], id:null};
+  function fxBookTrade(){ return (db.trades||[]).find(function(x){ return x.id===fxBook.id; }) || null; }
+  function fxBookOpen(key){
+    var list = pf6Trades(key); if(!list.length){ showToast('No open quantity to book.', 'error'); return; }
+    fxBook = {list:list, id:list[0].id, reasons:[]};
+    var m = fxEl('fxBookModal'); if(!m) return;
+    fxEl('fxBookTitle').textContent = 'Book profit · '+(list[0].ticker||'');
+    fxEl('fxBookPick').innerHTML = pf6Pick(list, 'fxBookSel');
+    fxEl('fxBookDT').value = fxNowLocal(); fxEl('fxBookQty').value = '';
+    var lt = pf6Ltp(list[0]); fxEl('fxBookPrice').value = lt ? lt.toFixed(2) : '';
+    document.querySelectorAll('#fxBookReasons .chip').forEach(function(c){ c.classList.remove('on'); });
+    fxBookHead(); fxBookPreview(); m.classList.add('open');
+    setTimeout(function(){ var e = fxEl('fxBookQty'); if(e) e.focus(); }, 60);
+  }
+  function fxBookHead(){
+    var t = fxBookTrade(); if(!t) return;
+    var sh = t.direction==='short', lt = pf6Ltp(t), ep = fxNum(t.entryPrice), chg = lt && ep ? (lt/ep-1)*100*(sh?-1:1) : null;
+    fxEl('fxBookNow').innerHTML = (sh ? '<span class="pf6-tag">Short</span> ' : '')+'Open <b>'+fxNum(t.qty)+' sh</b> at <b>'+bkPx(ep)+'</b>'+(lt ? ' · LTP <b>'+bkPx(lt)+'</b> <span class="'+pf6Sg(chg)+'">'+(chg>=0?'+':'')+chg.toFixed(2)+'%</span>' : '')+(fxNum(t.slPrice)>0 ? ' · stop '+bkPx(fxNum(t.slPrice)) : '');
+    fxEl('fxBookPLbl').textContent = sh ? 'Buy-back price' : 'Sell price';
+    fxEl('fxBookQLbl').textContent = sh ? 'Qty to cover' : 'Qty to sell';
+  }
+  function fxBookPreview(){
+    var t = fxBookTrade(), el = fxEl('fxBookPrev'), btn = fxEl('fxBookSave'); if(!t || !el) return;
+    var q = fxNum(t.qty), aq = fxNum(fxEl('fxBookQty').value), px = fxNum(fxEl('fxBookPrice').value), dir = t.direction||'long';
+    if(!(aq>0) || !(px>0)){ el.innerHTML = '<span class="fx-dim">Pick a share of the position (or type a qty) and the price you got.</span>'; if(btn) btn.textContent = 'Book'; return; }
+    if(aq > q + 1e-9){ el.innerHTML = '<span class="neg">Only '+q+' are open.</span>'; return; }
+    var all = Math.abs(aq-q) < 1e-9, au = computeAutoTradeValues(t.entryPrice, px, aq, t.initialSL||t.slPrice, dir), pnl = fxNum(au.pnl), ep = fxNum(t.entryPrice);
+    var ch = null; try{ ch = fxTradeCharges({qty:aq, entryPrice:t.entryPrice, exitPrice:px, exitDT:fxEl('fxBookDT').value || fxNowLocal(), entryDT:t.entryDT, date:t.date, direction:t.direction}); }catch(e){}
+    el.innerHTML = '<div class="fx-top-grid">'+
+      '<div><span>Realised</span><b class="'+pf6Sg(pnl)+'">'+plMoney(pnl)+'</b><small class="'+pf6Sg(pnl)+'">'+(ep ? ((px/ep-1)*100*(dir==='short'?-1:1)).toFixed(2)+'%' : '')+'</small></div>'+
+      '<div><span>R multiple</span><b>'+(au.rMultiple!=='' ? (au.rMultiple>=0?'+':'')+au.rMultiple+'R' : '—')+'</b><small class="fx-dim">'+(au.rMultiple==='' ? 'no stop to measure R' : 'vs the first stop')+'</small></div>'+
+      '<div><span>Est. charges</span><b>'+(ch ? pf6Money(ch.total) : '—')+'</b><small class="fx-dim">'+(ch ? 'net '+plMoney(pnl - ch.total) : '&nbsp;')+'</small></div>'+
+      '<div><span>'+(all ? 'Position' : 'Still open')+'</span><b>'+(all ? 'Closed' : Math.round((q-aq)*10000)/10000+' sh')+'</b><small class="fx-dim">'+(all ? 'the trade moves to closed' : 'booked as a partial exit')+'</small></div></div>';
+    if(btn) btn.textContent = all ? 'Close position' : 'Book '+aq+' sh';
+  }
+  function fxBookApply(){
+    var t = fxBookTrade(); if(!t){ fxBookClose(); return; }
+    var q = fxNum(t.qty), aq = fxNum(fxEl('fxBookQty').value), px = fxNum(fxEl('fxBookPrice').value), dt = fxEl('fxBookDT').value, dir = t.direction||'long';
+    var reasons = Array.prototype.map.call(document.querySelectorAll('#fxBookReasons .chip.on'), function(c){ return c.dataset.tag; });
+    if(t.exitDT){ showToast('This trade is already closed.', 'error'); return; }
+    if(!(aq>0) || aq > q + 1e-9){ showToast('Enter a qty between 0 and '+q+'.', 'error'); return; }
+    if(!(px>0)){ showToast('Enter the price you got.', 'error'); return; }
+    if(!dt){ showToast('Enter the date & time.', 'error'); return; }
+    var ed = fxEntryDate(t); if(ed && dt.slice(0,10) < ed){ showToast('The exit can\'t be before the entry ('+ed+').', 'error'); return; }
+    var au = computeAutoTradeValues(t.entryPrice, px, aq, t.initialSL||t.slPrice, dir), all = Math.abs(aq-q) < 1e-9;
+    if(all){
+      Object.assign(t, {exitPrice:String(px), exitDT:dt, pnl:au.pnl, rMultiple:au.rMultiple, exitReasonTags:reasons});
+      if(au.posSize!=='') t.posSize = au.posSize;
+      pf6Note(t, 'Closed '+aq+' @ '+bkPx(px)+' · '+plMoney(fxNum(au.pnl)), px);
+    } else {
+      var slice = Object.assign({}, t, {id:'trade_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), qty:aq, posSize:au.posSize, exitDT:dt, exitPrice:String(px), pnl:au.pnl, rMultiple:au.rMultiple,
+        exitReasonTags:reasons, screenshot:null, updates:[], partialExit:true, parentTradeId:t.id});
+      db.trades.push(slice);
+      var rem = Math.round((q-aq)*10000)/10000, ra = computeAutoTradeValues(t.entryPrice, '', rem, t.slPrice, dir);
+      t.qty = rem; if(ra.posSize!=='') t.posSize = ra.posSize; t.partiallyExited = true;
+      pf6Note(t, 'Booked '+aq+' @ '+bkPx(px)+' · '+plMoney(fxNum(au.pnl))+' · '+rem+' still open', px);
+    }
+    saveDB(); fxBookClose();
+    if(editingTradeId===t.id){ try{ fillTradeForm(t); updatePartialExitAvailability(); }catch(e){} }
+    renderAll();
+    showToast(all ? (t.ticker||'Trade')+' closed at '+bkPx(px)+' · '+plMoney(fxNum(au.pnl))+'.' : 'Booked '+aq+' @ '+bkPx(px)+' · '+plMoney(fxNum(au.pnl))+'.', 'success');
+  }
+  function fxBookClose(){ var m = fxEl('fxBookModal'); if(m) m.classList.remove('open'); }
+
+  // ---------- Stop loss: set, trail or clear ----------
+  var fxStop = {list:[]};
+  function fxStopOpen(key){
+    var list = pf6Trades(key); if(!list.length){ showToast('No open position to set a stop on.', 'error'); return; }
+    fxStop = {list:list};
+    var m = fxEl('fxStopModal'); if(!m) return;
+    var t = list[0], sh = t.direction==='short', lt = pf6Ltp(t), q = list.reduce(function(a, x){ return a + (fxNum(x.qty)||0); }, 0);
+    var avg = list.reduce(function(a, x){ return a + (fxNum(x.qty)||0)*(fxNum(x.entryPrice)||0); }, 0) / (q||1), cur = fxNum(t.slPrice);
+    fxStop.avg = avg; fxStop.ltp = lt; fxStop.sh = sh;
+    fxEl('fxStopTitle').textContent = 'Stop loss · '+(t.ticker||'');
+    fxEl('fxStopNow').innerHTML = (sh ? '<span class="pf6-tag">Short</span> ' : '')+'<b>'+q+' sh</b> at <b>'+bkPx(avg)+'</b> avg'+(lt ? ' · LTP <b>'+bkPx(lt)+'</b>' : '')+' · '+(cur>0 ? 'stop now <b>'+bkPx(cur)+'</b>'+(list.length>1 ? ' (first trade)' : '') : '<span class="neg">no stop set</span>');
+    var ref = lt || avg, d = sh ? 1 : -1, p = function(v){ return Math.round(v*100)/100; };
+    var quick = [['Breakeven', p(avg)], [(sh?'+':'−')+'2% from LTP', p(ref*(1+d*0.02))], [(sh?'+':'−')+'5% from LTP', p(ref*(1+d*0.05))], [(sh?'+':'−')+'8% from avg', p(avg*(1+d*0.08))]];
+    fxEl('fxStopQuick').innerHTML = quick.map(function(x){ return '<button type="button" class="chip" data-stopv="'+x[1]+'">'+x[0]+' · '+bkPx(x[1])+'</button>'; }).join('')+(cur>0 ? '<button type="button" class="chip rose" data-stopv="">Remove stop</button>' : '');
+    fxEl('fxStopAllWrap').innerHTML = list.length>1 ? '<label class="pf6-all"><input type="checkbox" id="fxStopAll" checked> Apply to all '+list.length+' open '+escapeHtml(t.ticker||'')+' trades</label>' : '';
+    fxEl('fxStopVal').value = cur>0 ? cur : '';
+    fxStopPreview(); m.classList.add('open');
+    setTimeout(function(){ var e = fxEl('fxStopVal'); if(e){ e.focus(); e.select(); } }, 60);
+  }
+  function fxStopTargets(){ var all = fxEl('fxStopAll'); return (all && all.checked) || fxStop.list.length===1 ? fxStop.list : fxStop.list.slice(0,1); }
+  function fxStopPreview(){
+    var el = fxEl('fxStopPrev'); if(!el) return;
+    var raw = String(fxEl('fxStopVal').value||'').trim(), sl = fxNum(raw), cap = fxCapital(), sh = fxStop.sh;
+    if(raw==='' ){ el.innerHTML = '<span class="fx-dim">'+(fxStop.list.some(function(t){ return fxNum(t.slPrice)>0; }) ? 'Saving with no price removes the stop.' : 'Type a stop price or pick one above.')+'</span>'; return; }
+    if(!(sl>0)){ el.innerHTML = '<span class="neg">Enter a valid price.</span>'; return; }
+    var risk = 0, lock = 0, cur = 0;
+    fxStopTargets().forEach(function(t){ var ep = fxNum(t.entryPrice), q = fxNum(t.qty), per = sh ? sl-ep : ep-sl; if(per>0) risk += per*q; else lock += -per*q; var c = fxNum(t.slPrice); if(c>0){ var cp = sh ? c-ep : ep-c; if(cp>0) cur += cp*q; } });
+    var lt = fxStop.ltp, through = lt && (sh ? sl <= lt : sl >= lt);
+    el.innerHTML = '<div class="fx-top-grid">'+
+      '<div><span>If it hits</span><b class="'+(risk>0?'neg':'pos')+'">'+(risk>0 ? '−'+pf6Money(risk) : '+'+pf6Money(lock))+'</b><small class="fx-dim">'+(risk>0 ? 'loss from entry' : 'profit locked in')+'</small></div>'+
+      '<div><span>Risk vs capital</span><b>'+(cap && risk>0 ? (risk/cap*100).toFixed(2)+'%' : '—')+'</b><small class="fx-dim">'+(cur ? 'was '+pf6Money(cur) : 'no stop before')+'</small></div>'+
+      '<div><span>From LTP</span><b>'+(lt ? ((sl/lt-1)*100).toFixed(2)+'%' : '—')+'</b><small class="fx-dim">'+(lt ? 'LTP '+bkPx(lt) : 'no live price')+'</small></div>'+
+      '<div><span>Applies to</span><b>'+fxStopTargets().length+' trade'+(fxStopTargets().length>1?'s':'')+'</b><small class="fx-dim">R stays measured from the first stop</small></div></div>'+
+      (through ? '<div class="fx-top-warn">⚠ That stop is already through the last price — the position would be stopped out now.</div>' : '');
+  }
+  function fxStopApply(){
+    var raw = String(fxEl('fxStopVal').value||'').trim(), sl = raw==='' ? null : fxNum(raw);
+    if(raw!=='' && !(sl>0)){ showToast('Enter a valid stop price.', 'error'); return; }
+    var n = 0;
+    fxStopTargets().forEach(function(t){
+      var old = fxNum(t.slPrice);
+      if(sl!==null && old===sl) return;
+      if(!(fxNum(t.initialSL)>0)) t.initialSL = old>0 ? String(old) : (sl!==null ? String(sl) : '');
+      t.slPrice = sl===null ? '' : String(sl);
+      pf6Note(t, sl===null ? 'Stop removed (was '+bkPx(old)+')' : (old>0 ? 'Stop moved '+bkPx(old)+' → '+bkPx(sl) : 'Stop set at '+bkPx(sl)), sl===null ? '' : sl);
+      if(editingTradeId===t.id){ var e = fxEl('trSLPrice'); if(e){ e.value = t.slPrice; try{ autoCalcTradeFields(); }catch(x){} } }
+      n++;
+    });
+    var m = fxEl('fxStopModal'); if(m) m.classList.remove('open');
+    if(!n){ return; }
+    saveDB(); renderAll();
+    showToast(sl===null ? 'Stop removed.' : 'Stop '+bkPx(sl)+' saved on '+n+' trade'+(n>1?'s':'')+'.', 'success');
+  }
+
+  // ---------- the ⋯ menu on a position ----------
+  function pf6Menu(btn, key){
+    var old = document.getElementById('pf6Menu'); if(old){ var same = old.dataset.k===key; old.remove(); if(same) return; }
+    var list = pf6Trades(key); if(!list.length) return;
+    var m = document.createElement('div'); m.id = 'pf6Menu'; m.className = 'pf6-menu'; m.dataset.k = key;
+    var latest = list[list.length-1];
+    m.innerHTML = '<button type="button" data-pf6m="note" data-id="'+escapeHtml(latest.id)+'">📝 Add a note</button>'+
+      '<button type="button" data-chart-ticker="'+escapeHtml(latest.ticker||'')+'">📈 Open chart</button>'+
+      list.map(function(t){ return '<button type="button" data-pf6m="edit" data-id="'+escapeHtml(t.id)+'">✎ Edit trade'+(list.length>1 ? ' · '+escapeHtml(fxTopDateLbl(t.entryDT||t.date))+' · '+fxNum(t.qty)+' sh' : '')+'</button>'; }).join('');
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+    m.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))+'px';
+    m.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - h - 6 : r.bottom + 6)+'px';
+  }
+
+  // ---------- portfolio wiring ----------
+  (function(){
+    var _rp = renderPortfolio;
+    renderPortfolio = function(){ var r = _rp.apply(this, arguments); try{ pf6Render(); }catch(e){ console.warn('portfolio', e); } return r; };
+    var _ra6 = renderAll;
+    renderAll = function(){ var r = _ra6.apply(this, arguments); try{ if(bkPanelActive('portfolio')) renderPortfolio(); }catch(e){} return r; };
+    document.addEventListener('click', function(e){
+      var t = e.target; if(!t || !t.closest) return;
+      var b;
+      if((b = t.closest('[data-fx-book]'))){ e.stopPropagation(); e.preventDefault(); fxBookOpen(b.getAttribute('data-fx-book')); return; }
+      if((b = t.closest('[data-fx-stop]'))){ e.stopPropagation(); e.preventDefault(); fxStopOpen(b.getAttribute('data-fx-stop')); return; }
+      if((b = t.closest('[data-pf6-more]'))){ e.stopPropagation(); e.preventDefault(); pf6Menu(b, b.getAttribute('data-pf6-more')); return; }
+      var mn = document.getElementById('pf6Menu');
+      if((b = t.closest('[data-pf6m]'))){ e.stopPropagation(); e.preventDefault(); if(mn) mn.remove(); var id = b.getAttribute('data-id'); if(b.dataset.pf6m==='note'){ try{ window.fvQuickNote(id); }catch(x){} } else { editTrade(id); } return; }
+      if(mn && !t.closest('#pf6Menu')) mn.remove();
+      if((b = t.closest('[data-pf6k]'))){ var k = b.getAttribute('data-pf6k'); PF6 = {k:k, dir: PF6.k===k ? -PF6.dir : (k==='ticker' ? 1 : -1)}; try{ localStorage.setItem('tv_pf6_sort', JSON.stringify(PF6)); }catch(x){} pf6Render(); return; }
+      if((b = t.closest('[data-bookpct]'))){ var bt = fxBookTrade(); if(bt){ var q = fxNum(bt.qty), pc = +b.getAttribute('data-bookpct'); fxEl('fxBookQty').value = pc>=100 ? q : Math.max(1, Math.floor(q*pc/100)); fxBookPreview(); } return; }
+      if((b = t.closest('#fxBookReasons .chip'))){ b.classList.toggle('on'); return; }
+      if((b = t.closest('[data-stopv]'))){ fxEl('fxStopVal').value = b.getAttribute('data-stopv'); fxStopPreview(); return; }
+      if(t.id==='fxBookSave'){ fxBookApply(); return; }
+      if(t.id==='fxStopSave'){ fxStopApply(); return; }
+      if(t.id==='fxBookModal') fxBookClose();
+      if(t.id==='fxStopModal') t.classList.remove('open');
+    }, true);
+    document.addEventListener('change', function(e){
+      if(e.target && e.target.name==='fxBookSel'){ fxBook.id = e.target.value; var bt = fxBookTrade(), lt = bt && pf6Ltp(bt); fxEl('fxBookQty').value = ''; if(lt) fxEl('fxBookPrice').value = lt.toFixed(2); fxBookHead(); fxBookPreview(); }
+      if(e.target && e.target.id==='fxStopAll') fxStopPreview();
+      if(e.target && e.target.id==='pf6SortSel'){ var v = e.target.value.split(':'); PF6 = {k:v[0], dir:+v[1]}; try{ localStorage.setItem('tv_pf6_sort', JSON.stringify(PF6)); }catch(x){} pf6Render(); }
+    });
+    document.addEventListener('input', function(e){
+      var id = e.target && e.target.id;
+      if(id==='fxBookQty' || id==='fxBookPrice' || id==='fxBookDT') fxBookPreview();
+      if(id==='fxStopVal') fxStopPreview();
+    });
+    document.addEventListener('keydown', function(e){
+      var bm = fxEl('fxBookModal'), sm = fxEl('fxStopModal'), mn = document.getElementById('pf6Menu');
+      if(e.key==='Escape'){ if(bm) bm.classList.remove('open'); if(sm) sm.classList.remove('open'); if(mn) mn.remove(); }
+      if(e.key==='Enter' && e.target && /^(fxBookQty|fxBookPrice)$/.test(e.target.id)){ e.preventDefault(); fxBookApply(); }
+      if(e.key==='Enter' && e.target && e.target.id==='fxStopVal'){ e.preventDefault(); fxStopApply(); }
+    });
+    window.addEventListener('scroll', function(){ var mn = document.getElementById('pf6Menu'); if(mn) mn.remove(); }, true);
+  })();
+
+  // ======================= NAVIGATION — 5 sections; every old tab lives inside one =======================
+  //   Home · Portfolio (Positions, Watchlist & alerts) · Trades (Log, Calendar, Chart) ·
+  //   Performance (Overview, Breakdown, Discipline, Periods, Exits, Tax) · Journal (Notes, Weekly review, Lessons)
+  // The old panels and their renderers are reused as they are; cards that showed the same thing in two
+  // places are moved together (one equity curve, one "by stock" card, lessons in one place).
+  var NV = {
+    home: {t:'Home'},
+    portfolio: {t:'Portfolio', d:'Open positions, their risk, and what you are watching', tabs:[['positions','Positions'],['watch','Watchlist & alerts']]},
+    trades: {t:'Trades', d:'Every trade you have logged', tabs:[['log','Log'],['calendar','Calendar'],['chart','Chart']]},
+    performance: {t:'Performance', d:'How you are doing — and where it comes from', tabs:[['overview','Overview'],['breakdown','Breakdown'],['discipline','Discipline'],['periods','Periods'],['exits','Exits'],['tax','Tax & charges']]},
+    journal: {t:'Journal', d:'Notes, weekly reviews and lessons', tabs:[['notes','Notes'],['review','Weekly review'],['lessons','Lessons']]}
+  };
+  var nvLast = {portfolio:'positions', trades:'log', performance:'overview', journal:'notes'};
+  try{ Object.assign(nvLast, JSON.parse(localStorage.getItem('tv_nv_last')||'{}')); }catch(e){}
+  var nvBusy = false, nvT = 0;
+  function nvRerender(){ setTimeout(function(){ try{ renderTradeDashboard(); }catch(e){ console.warn(e); } }, 30); }
+  function nvGo(sec, tab){
+    nvBusy = true;
+    try{
+      if(sec==='home'){ switchToView('home'); return; }
+      if(!NV[sec]) return;
+      tab = tab || nvLast[sec] || NV[sec].tabs[0][0];
+      if(tab!=='new'){ nvLast[sec] = tab; try{ localStorage.setItem('tv_nv_last', JSON.stringify(nvLast)); }catch(e){} }
+      if(sec==='portfolio') openTradeNav(tab==='watch' ? 'plan' : 'portfolio');
+      else if(sec==='trades'){
+        if(tab==='chart') openTradeNav('chart');
+        else if(tab==='calendar') openTradeNav('calendar');
+        else if(tab==='new'){ var nb = document.getElementById('fvSbNewTrade'); if(nb) nb.click(); }
+        else openTradeNav('history');
+      }
+      else if(sec==='performance'){
+        if(tab==='overview' || tab==='breakdown'){ var p = document.getElementById('tpanel-pnl'); if(p) p.dataset.nv = tab; openTradeNav('pnl'); nvRerender(); }
+        else { openTradeNav('analytics'); activateAnalyticsPanel({discipline:'risk', periods:'periods', exits:'afterexit', tax:'tax'}[tab] || 'risk'); if(tab==='exits'){ try{ fxRenderAfterExit(); }catch(e){} } }
+      }
+      else if(sec==='journal'){
+        if(tab==='notes') switchToView('notes');
+        else if(tab==='review') openTradeNav('review');
+        else { openTradeNav('analytics'); activateAnalyticsPanel('lessons'); }
+      }
+    } finally { nvBusy = false; nvSync(); }
+  }
+  function nvState(){
+    var av = document.querySelector('.view.active'), v = av ? av.id.replace('view-','') : 'home';
+    if(v==='home') return ['home'];
+    if(v==='notes') return ['journal','notes'];
+    if(v!=='trades') return [v];
+    var ap = document.querySelector('#view-trades .trade-panel.active'), p = ap ? ap.id.replace('tpanel-','') : 'overview';
+    if(p==='overview') return ['performance','overview',1];                 // the old Overview now lives in Performance
+    if(p==='plan') return ['portfolio','watch'];
+    if(p==='portfolio') return ['portfolio','positions'];
+    if(p==='pnl'){ var pn = document.getElementById('tpanel-pnl'); return ['performance', (pn && pn.dataset.nv) || 'overview']; }
+    if(p==='chart') return ['trades','chart'];
+    if(p==='history'){ var cal = document.getElementById('historyCalendarView'); return ['trades', cal && cal.classList.contains('active') ? 'calendar' : 'log']; }
+    if(p==='entry') return ['trades','new'];
+    if(p==='review') return ['journal','review'];
+    if(p==='analytics'){
+      var aa = document.querySelector('#tpanel-analytics .analytics-subpanel.active'), a = aa ? aa.id.replace('apanel-','') : 'risk';
+      if(a==='strategy') return ['performance','breakdown',1];
+      if(a==='lessons') return ['journal','lessons'];
+      return ['performance', {risk:'discipline', periods:'periods', afterexit:'exits', tax:'tax'}[a] || 'discipline'];
+    }
+    return ['trades','log'];
+  }
+  function nvSyncSoon(){ if(nvT) return; nvT = requestAnimationFrame(function(){ nvT = 0; nvSync(); }); }
+  function nvSync(){
+    if(nvBusy) return;
+    var st = nvState();
+    if(st[2]){ nvGo(st[0], st[1]); return; }
+    var sec = st[0], tab = st[1], S = NV[sec];
+    document.querySelectorAll('nav.tabs .tab-btn').forEach(function(b){
+      var on = b.dataset.sec ? b.dataset.sec===sec : (b.dataset.view==='home' && sec==='home');
+      if(b.dataset.sec || b.dataset.view==='home') b.classList.toggle('active', on);
+    });
+    document.querySelectorAll('#fvBottomNav [data-nvb]').forEach(function(b){ b.classList.toggle('on', b.dataset.nvb===sec); });
+    var hb = document.querySelector('#fvBottomNav .bn-btn[data-bn="home"]'); if(hb) hb.classList.toggle('on', sec==='home');
+    var h = document.getElementById('nvHead');
+    if(h){
+      if(!S || !S.tabs){ h.hidden = true; }
+      else {
+        h.hidden = false;
+        var html = '<div class="nv-top"><div class="nv-tt"><h1>'+S.t+'</h1><p>'+S.d+'</p></div><div class="nv-act">'+
+            (sec==='trades' ? '<button type="button" class="btn primary nv-new" data-nv-go="trades:new">＋ New trade</button>' : '')+
+            (sec==='journal' && tab==='notes' ? '<button type="button" class="btn primary nv-new" data-nv-note="1">＋ New note</button>' : '')+'</div></div>'+
+          '<div class="nv-tabs" role="tablist">'+S.tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="'+(t[0]===tab)+'" class="'+(t[0]===tab?'on':'')+'" data-nv-go="'+sec+':'+t[0]+'">'+t[1]+'</button>'; }).join('')+
+            (tab==='new' ? '<button type="button" class="on" aria-selected="true">'+(editingTradeId ? 'Edit trade' : 'New trade')+'</button>' : '')+'</div>';
+        if(h.dataset.sig !== html){ h.dataset.sig = html; h.innerHTML = html; }
+      }
+    }
+    var ct = document.getElementById('fvPageTitle'), cs = document.getElementById('fvPageSub');
+    if(S && S.tabs && ct){
+      var tl = tab==='new' ? (editingTradeId ? 'Edit trade' : 'New trade') : ((S.tabs.filter(function(t){ return t[0]===tab; })[0] || [])[1] || '');
+      if(ct.textContent!==S.t) ct.textContent = S.t;
+      if(cs && cs.textContent!==tl) cs.textContent = tl;
+    }
+    document.body.setAttribute('data-nvsec', sec);
+    var pn = document.getElementById('tpanel-pnl'); if(pn && sec==='performance' && (tab==='overview' || tab==='breakdown') && pn.dataset.nv!==tab) pn.dataset.nv = tab;
+  }
+  // one-time layout: move cards that showed the same thing into one place
+  function nvRestructure(){
+    var $ = function(id){ return document.getElementById(id); }, card = function(id){ var e = $(id); return e ? e.closest('.td-card') : null; };
+    var pnl = $('tpanel-pnl'), grid = pnl && pnl.querySelector('.pl-grid'); if(!pnl || !grid) return;
+    pnl.dataset.nv = 'overview';
+    ['plBanner','plComponents','plUnmapped','plStats'].forEach(function(id){ var e = $(id); if(e) e.classList.add('nv-ov'); });
+    var cCurve = card('plCumChart'), cWf = card('plWaterfall'), cAttr = card('plAttr'), cDist = card('plDist'), cStock = card('plStockBars'), cMae = card('fxMae'), cMc = card('fxMc'), cIns = card('plInsights');
+    [cCurve, cWf, cMc, cIns].forEach(function(c){ if(c) c.classList.add('nv-ov'); });
+    if(cMc){ cMc.classList.remove('pl-span6'); cMc.classList.add('pl-span12'); }
+    [cAttr, cDist].forEach(function(c){ if(c) c.classList.add('nv-bd'); });
+    // Overview: returns vs deposits + XIRR (old Overview tab) and portfolio vs indices, next to the P&L curve
+    var ret = $('tdGrpReturn'), cmp = $('cmpOvCard');
+    if(ret){ ret.classList.add('nv-ov','pl-span12','nv-grp'); grid.insertBefore(ret, cMc || cIns || null); }
+    if(cmp){ cmp.classList.add('nv-ov','pl-span12'); grid.insertBefore(cmp, cMc || cIns || null); }
+    // Breakdown: one "By stock" card (this period's contribution · all-time by ticker · top 5 by return on capital)
+    var by = document.createElement('div'); by.className = 'td-card pl-span12 nv-bd nv-by'; by.id = 'nvByStock';
+    by.innerHTML = '<div class="td-card-head pl-head"><span>By stock</span><div class="tr-seg nv-seg"><button type="button" class="tr-seg-btn on" data-g="gby" data-p="0">This period</button><button type="button" class="tr-seg-btn" data-g="gby" data-p="1">All time · by ticker</button><button type="button" class="tr-seg-btn" data-g="gby" data-p="2">Top 5 · return on capital</button></div></div>'+
+      '<div class="tr-pane on" data-g="gby" data-p="0"></div><div class="tr-pane" data-g="gby" data-p="1"></div><div class="tr-pane" data-g="gby" data-p="2"></div>';
+    grid.insertBefore(by, cMae || cMc || null);
+    var panes = by.querySelectorAll('.tr-pane');
+    if(cStock){ cStock.classList.add('nv-inner'); cStock.classList.remove('nv-bd'); panes[0].appendChild(cStock); }
+    var tk = $('tdByTicker'), tkCard = tk && (tk.closest('.td-card') || tk.parentNode); if(tkCard){ tkCard.classList.add('nv-inner'); panes[1].appendChild(tkCard); }
+    var top5 = $('tdTopRocCard'); if(top5){ var tp = top5.closest('.tr-pane'); top5.classList.add('nv-inner'); panes[2].appendChild(top5);
+      if(tp && ret){ var g = tp.dataset.g, pi = tp.dataset.p, sb = ret.querySelector('.tr-seg-btn[data-g="'+g+'"][data-p="'+pi+'"]'); if(sb) sb.remove(); tp.remove(); } }
+    // Breakdown: position size and return-on-capital vs holding period (old Analysis › Performance)
+    var ps = $('tdByPosSize'), psCard = ps && ps.closest('.td-card'), roc = card('tdRocHoldChart');
+    if(psCard){
+      psCard.classList.add('nv-bd','pl-span6'); grid.insertBefore(psCard, cDist ? cDist.nextSibling : by);
+      if(!psCard.querySelector('.td-card-head')){ var hh = document.createElement('div'); hh.className = 'td-card-head pl-head'; hh.innerHTML = '<span>Position size</span>'; psCard.insertBefore(hh, psCard.firstChild); }
+    }
+    if(roc){ roc.classList.add('nv-bd','pl-span12'); roc.classList.remove('pl-span6'); grid.insertBefore(roc, by.nextSibling); }
+    // Exits: trade management (MAE / MFE) joins "after you sold"
+    var ax = $('apanel-afterexit'); if(cMae && ax){ cMae.classList.remove('pl-span6'); ax.insertBefore(cMae, ax.firstChild); }
+    // Journal › Lessons: the lessons carousel sits on top of the full list
+    var lc = $('tdLessonsCarouselCard'), ls = $('apanel-lessons'); if(lc && ls){ ls.insertBefore(lc, ls.firstChild); lc.classList.add('nv-merged'); }   // same lessons as the list below (and Home's reminder)
+    // Portfolio: the daily-loss banner sits above the positions
+    var dl = $('tdDailyLimitBanner'), pf = $('pf6'); if(dl && pf) pf.parentNode.insertBefore(dl, pf);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target; if(!t.closest) return;
+    var b = t.closest('[data-sec]'); if(b && b.closest('nav.tabs')){ nvGo(b.dataset.sec); try{ closeSidebarDrawer(); }catch(x){} return; }
+    var g = t.closest('[data-nv-go]'); if(g){ var p = g.dataset.nvGo.split(':'); nvGo(p[0], p[1]); return; }
+    var bn = t.closest('[data-nvb]'); if(bn){ if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(x){} } nvGo(bn.dataset.nvb); return; }
+    if(t.closest('[data-nv-note]')){ var nn = document.getElementById('notesAddBtn'); if(nn) nn.click(); return; }
+  });
+  (function(){
+    nvRestructure();
+    var old = window.fvSyncSideNav;
+    window.fvSyncSideNav = function(v){ try{ if(old) old(v); }catch(e){} nvSyncSoon(); };
+    if('MutationObserver' in window){
+      var mo = new MutationObserver(function(list){
+        for(var i=0;i<list.length;i++){ var el = list[i].target; if(el.nodeType===1 && (el.classList.contains('view') || el.classList.contains('trade-panel') || el.classList.contains('analytics-subpanel') || el.id==='historyCalendarView' || el.id==='historyListView')){ nvSyncSoon(); return; } }
+      });
+      var mainEl = document.querySelector('main'); if(mainEl) mo.observe(mainEl, {attributes:true, attributeFilter:['class'], subtree:true});
+      var cr = document.getElementById('fvCrumb'); if(cr) new MutationObserver(nvSyncSoon).observe(cr, {childList:true, characterData:true, subtree:true});
+    }
+    nvSync();
   })();
 
 })();
