@@ -4271,6 +4271,35 @@ html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacin
   .pf6-t tr.pf6-r{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px 10px; padding:12px 14px; }
   .pf6-t tr.pf6-f{ padding:10px 14px; }
 }
+/* ---- Performance › Weekday (P&L by the day it was booked) ---- */
+.wd7-leg{ flex-wrap:wrap; gap:4px 14px; margin-bottom:4px; }
+.wd7-leg .wd7-note{ margin-left:auto; color:var(--ink-faint); }
+.wd7-t{ margin-top:12px; border-top:1px solid var(--line); font-size:12.5px; }
+.wd7-r{ display:grid; grid-template-columns:minmax(44px,.9fr) minmax(40px,.7fr) minmax(40px,.7fr) repeat(3, minmax(58px,1.15fr)) minmax(58px,1fr); gap:8px; align-items:center; padding:7px 6px; border-bottom:1px solid var(--line); }
+.wd7-r > span{ text-align:right; font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink-dim); }
+.wd7-r > span.pos{ color:var(--teal); } .wd7-r > span.neg{ color:var(--rose); }
+.wd7-r > span.wd7-d{ text-align:left; font-family:inherit; font-weight:600; color:var(--ink); }
+.wd7-r.wd7-hd > span{ font:600 10.5px/1.25 inherit; font-family:inherit; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); white-space:normal; }
+.wd7-r.wd7-hd > span:first-child{ text-align:left; }
+.wd7-r.best{ background:color-mix(in srgb, var(--teal) 9%, transparent); border-radius:8px; }
+.wd7-r.none > span{ color:var(--ink-faint); }
+.wd7-r .wd7-top{ font-weight:700; }
+.wd7-r.wd7-tot{ border-bottom:0; border-top:1px solid var(--line-strong); }
+.wd7-r.wd7-tot > span.wd7-d{ color:var(--ink-dim); }
+@media (max-width:560px){
+  .wd7-r{ grid-template-columns:minmax(34px,.8fr) minmax(30px,.6fr) minmax(32px,.6fr) repeat(3, minmax(50px,1.15fr)); gap:5px; padding:7px 2px; font-size:11.5px; }
+  .wd7-r .wd7-avg{ display:none; }
+  .wd7-r.wd7-hd > span{ font-size:9.5px; letter-spacing:.02em; }
+  .wd7-leg .wd7-note{ margin-left:0; width:100%; }
+}
+/* phones: the chart-card tab rows (Equity · Monthly · Weekday · Unrealised · vs Nifty) fit on one line */
+@media (max-width:560px){
+  html:root body #tpanel-pnl .pl-head .tr-seg{ gap:0 !important; max-width:100%; }
+  html:root body #tpanel-pnl .pl-head .tr-seg-btn{ text-transform:none !important; letter-spacing:0 !important; padding:6px 7px !important; font-size:12px !important; }
+}
+@media (max-width:380px){
+  html:root body #tpanel-pnl .pl-head .tr-seg-btn{ padding:6px 4.5px !important; font-size:11.5px !important; }
+}
 </style>
 </head>
 <body class="on-home-view">
@@ -4750,7 +4779,7 @@ html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacin
       <div class="pl-grid">
         <div class="td-card pl-span8">
           <div class="td-card-head pl-head"><span>Performance curve</span>
-            <div class="tr-seg"><button class="tr-seg-btn on" data-g="gpc" data-p="1">Equity</button><button class="tr-seg-btn" data-g="gpc" data-p="3">Monthly</button><button class="tr-seg-btn" data-g="gpc" data-p="2">Unrealised</button><button class="tr-seg-btn" data-g="gpc" data-p="4">vs Nifty</button></div>
+            <div class="tr-seg"><button class="tr-seg-btn on" data-g="gpc" data-p="1">Equity</button><button class="tr-seg-btn" data-g="gpc" data-p="3">Monthly</button><button class="tr-seg-btn" data-g="gpc" data-p="5">Weekday</button><button class="tr-seg-btn" data-g="gpc" data-p="2">Unrealised</button><button class="tr-seg-btn" data-g="gpc" data-p="4">vs Nifty</button></div>
           </div>
           <div class="tr-pane on" data-g="gpc" data-p="1">
             <div class="td-card-sub" id="plCumSub" style="display:block; margin-bottom:6px;"></div>
@@ -4763,6 +4792,11 @@ html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacin
           <div class="tr-pane" data-g="gpc" data-p="3">
             <div class="td-card-sub" id="plMonthlySub" style="display:block; margin-bottom:6px;"></div>
             <div id="plMonthly"></div>
+          </div>
+          <div class="tr-pane" data-g="gpc" data-p="5">
+            <div class="td-card-sub" id="plWeekdaySub" style="display:block; margin-bottom:6px;"></div>
+            <div id="plWeekday"></div>
+            <div id="plWeekdayTbl"></div>
           </div>
           <div class="tr-pane" data-g="gpc" data-p="2" id="tdUnrealCard">
             <div class="pl-head" style="margin-bottom:6px;"><div class="td-card-sub" id="tdUnrealSub" style="display:block;"></div>
@@ -13689,6 +13723,71 @@ html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacin
     var traded = all.filter(function(x){ return x.n; }), bestM = traded.slice().sort(function(a,b){ return b.net-a.net; })[0], worstM = traded.slice().sort(function(a,b){ return a.net-b.net; })[0];
     if(sub) sub.innerHTML = pos+' of '+traded.length+' months positive · best '+new Date(bestM.k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short', year:'2-digit'})+' <b class="pos">'+plShort(bestM.net)+'</b>'+(worstM.net<0?' · worst '+new Date(worstM.k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short', year:'2-digit'})+' <b class="neg">'+plShort(worstM.net)+'</b>':'');
   }
+  // ---- P&L by weekday — the day the trade was closed (profit / loss booked) ----
+  // Same period and gross/net basis as the Monthly view. Light bars = profit booked (up) and
+  // loss booked (down) on that weekday; the solid bar inside them is the net. Partial exits
+  // count on the day each part was sold. Entry-day results stay in Breakdown › Entry weekday.
+  var PL_WD_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function plWeekdayStats(T){
+    var d = PL_WD.map(function(k, i){ return {i:i, k:k, n:0, w:0, l:0, gp:0, gl:0, net:0}; });
+    T.forEach(function(t){
+      if(!t.exit) return;
+      var dt = new Date(t.exit+'T00:00:00Z'); if(isNaN(dt)) return;
+      var x = d[dt.getUTCDay()]; x.n++; x.net += t.pnl;
+      if(t.pnl>0){ x.w++; x.gp += t.pnl; } else if(t.pnl<0){ x.l++; x.gl += -t.pnl; }
+    });
+    // trading week Mon–Fri always; Sat / Sun only when something was booked on them (special sessions)
+    return [1,2,3,4,5].concat(d[6].n ? [6] : [], d[0].n ? [0] : []).map(function(i){ return d[i]; });
+  }
+  function plRenderWeekday(c){
+    var el = bkEl('plWeekday'), sub = bkEl('plWeekdaySub'), tb = bkEl('plWeekdayTbl'); if(!el) return;
+    var T = c.R.trades || [], all = plWeekdayStats(T), traded = all.filter(function(x){ return x.n; });
+    if(!traded.length){ el.innerHTML = '<div class="td-empty-note">No closed trades in this period.</div>'; if(sub) sub.textContent = ''; if(tb) tb.innerHTML = ''; return; }
+    var W = plW(el), H = 236, padL = 8, padR = 8, padT = 24, padB = 46;
+    var mx = Math.max.apply(null, all.map(function(x){ return Math.max(x.gp, x.gl, Math.abs(x.net)); }).concat([1]));
+    var hasNeg = all.some(function(x){ return x.gl>0 || x.net<0; }), zero = hasNeg ? padT + (H-padT-padB)/2 : H-padB, scale = hasNeg ? (H-padT-padB)/2 : (H-padT-padB);
+    var bw = (W-padL-padR)/all.length, gw = Math.min(bw*0.7, 78), nw = Math.min(bw*0.34, 34);
+    var best = traded.slice().sort(function(a,b){ return b.net-a.net; })[0], worst = traded.slice().sort(function(a,b){ return a.net-b.net; })[0];
+    var topGp = traded.slice().sort(function(a,b){ return b.gp-a.gp; })[0];
+    var mono = 'font-family="JetBrains Mono,monospace"', svg = '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+zero.toFixed(1)+'" y2="'+zero.toFixed(1)+'" stroke="var(--line-strong)"/>';
+    all.forEach(function(x, i){
+      var cx = padL+i*bw+bw/2, hp = x.gp/mx*scale, hl = x.gl/mx*scale, hn = Math.abs(x.net)/mx*scale, col = x.net>=0 ? 'var(--teal)' : 'var(--rose)';
+      var tip = PL_WD_FULL[x.i]+' · net '+plMoney(x.net)+' · profit booked '+plMoney(x.gp)+' · loss booked '+plMoney(-x.gl)+' · '+x.n+' trade'+(x.n===1?'':'s')+(x.n ? ' · '+Math.round(x.w/x.n*100)+'% wins' : '');
+      svg += '<g><title>'+escapeHtml(tip)+'</title>';
+      if(hp) svg += '<rect x="'+(cx-gw/2).toFixed(1)+'" y="'+(zero-hp).toFixed(1)+'" width="'+gw.toFixed(1)+'" height="'+hp.toFixed(1)+'" rx="3" fill="var(--teal)" opacity="0.2"/>';
+      if(hl) svg += '<rect x="'+(cx-gw/2).toFixed(1)+'" y="'+zero.toFixed(1)+'" width="'+gw.toFixed(1)+'" height="'+hl.toFixed(1)+'" rx="3" fill="var(--rose)" opacity="0.2"/>';
+      if(x.n) svg += '<rect x="'+(cx-nw/2).toFixed(1)+'" y="'+(x.net>=0 ? zero-hn : zero).toFixed(1)+'" width="'+nw.toFixed(1)+'" height="'+Math.max(1.5, hn).toFixed(1)+'" rx="2" fill="'+col+'"/>';
+      // invisible hit area so the tooltip works on the whole column
+      svg += '<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+padT+'" width="'+bw.toFixed(1)+'" height="'+(H-padT-padB+4)+'" fill="transparent"/></g>';
+      if(x.n){
+        var ly = x.net>=0 ? zero-Math.max(hp, hn)-6 : zero+Math.max(hl, hn)+13;
+        svg += '<text x="'+cx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" '+mono+' fill="'+col+'">'+plShort(x.net)+'</text>';
+      }
+      var on = x===best && x.net>0;
+      svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-26)+'" text-anchor="middle" font-size="11.5" font-weight="'+(on?700:600)+'" fill="'+(on?'var(--ink)':'var(--ink-dim)')+'" font-family="Inter,sans-serif">'+x.k+'</text>'+
+             '<text x="'+cx.toFixed(1)+'" y="'+(H-11)+'" text-anchor="middle" font-size="10" fill="var(--ink-faint)" font-family="Inter,sans-serif">'+(x.n ? x.n+' trade'+(x.n===1?'':'s') : 'no trades')+'</text>';
+    });
+    el.innerHTML = '<div class="pl-legend wd7-leg"><span><i style="background:var(--teal); opacity:.3"></i>Profit booked</span><span><i style="background:var(--rose); opacity:.3"></i>Loss booked</span><span><i style="background:var(--teal)"></i>Net</span><span class="wd7-note">by the day each trade was closed</span></div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%; height:auto; display:block;" aria-label="Realised P&L by weekday">'+svg+'</svg>';
+    var pos = traded.filter(function(x){ return x.net>0; }).length;
+    if(sub) sub.innerHTML = pos+' of '+traded.length+' weekdays positive · best '+PL_WD_FULL[best.i]+' <b class="'+(best.net>=0?'pos':'neg')+'">'+plShort(best.net)+'</b>'+
+      (worst!==best && worst.net<0 ? ' · worst '+PL_WD_FULL[worst.i]+' <b class="neg">'+plShort(worst.net)+'</b>' : '')+
+      (topGp.gp>0 && topGp!==best ? ' · most profit booked on '+PL_WD_FULL[topGp.i]+' <b class="pos">'+plShort(topGp.gp)+'</b>' : '');
+    if(tb){
+      var row = function(x){
+        var wr = x.n ? Math.round(x.w/x.n*100)+'%' : '—', cls = (x===best && x.net>0 ? ' best' : '')+(x.n ? '' : ' none');
+        return '<div class="wd7-r'+cls+'"><span class="wd7-d">'+x.k+'</span><span>'+x.n+'</span><span>'+wr+'</span>'+
+          '<span class="'+(x.gp?'pos':'')+(x===topGp && x.gp>0 ? ' wd7-top' : '')+'">'+(x.gp ? plShort(x.gp) : '—')+'</span>'+
+          '<span class="'+(x.gl?'neg':'')+'">'+(x.gl ? plShort(-x.gl) : '—')+'</span>'+
+          '<span class="'+(x.net>0?'pos':x.net<0?'neg':'')+'"><b>'+(x.n ? plShort(x.net) : '—')+'</b></span>'+
+          '<span class="wd7-avg '+(x.net>0?'pos':x.net<0?'neg':'')+'">'+(x.n ? plShort(x.net/x.n) : '—')+'</span></div>';
+      };
+      var tot = all.reduce(function(s, x){ s.n += x.n; s.w += x.w; s.gp += x.gp; s.gl += x.gl; s.net += x.net; return s; }, {k:'Total', n:0, w:0, gp:0, gl:0, net:0});
+      tb.innerHTML = '<div class="wd7-t"><div class="wd7-r wd7-hd"><span>Day</span><span>Trades</span><span>Win</span><span>Profit booked</span><span>Loss booked</span><span>Net</span><span class="wd7-avg">Avg / trade</span></div>'+
+        all.map(row).join('')+
+        '<div class="wd7-r wd7-tot"><span class="wd7-d">Total</span><span>'+tot.n+'</span><span>'+(tot.n ? Math.round(tot.w/tot.n*100)+'%' : '—')+'</span><span class="pos">'+plShort(tot.gp)+'</span><span class="neg">'+(tot.gl ? plShort(-tot.gl) : '—')+'</span><span class="'+(tot.net>=0?'pos':'neg')+'"><b>'+plShort(tot.net)+'</b></span><span class="wd7-avg '+(tot.net>=0?'pos':'neg')+'">'+(tot.n ? plShort(tot.net/tot.n) : '—')+'</span></div></div>';
+    }
+  }
   function plRenderAttr(c){
     var el = bkEl('plAttr'); if(!el) return;
     var T = c.R.trades || [];
@@ -13787,7 +13886,7 @@ html:root body nav.tabs .nv-sb[data-sec="performance"] .tab-label{ letter-spacin
     if(!bkEl('plComponents')) return;
     var c = plCompute(plPeriod);
     var A = plAnalytics(c);
-    plRenderComponents(c); plRenderStats(c, A); plRenderWaterfall(c); plRenderEdge(c, A); plRenderCumulative(c); plRenderDrawdown(c); plRenderMonthly(c);
+    plRenderComponents(c); plRenderStats(c, A); plRenderWaterfall(c); plRenderEdge(c, A); plRenderCumulative(c); plRenderDrawdown(c); plRenderMonthly(c); try{ plRenderWeekday(c); }catch(e){ console.warn("weekday", e); }
     plRenderAttr(c); plRenderDist(c, A); plRenderProfile(c, A); plRenderStockBars(c); plRenderPareto(c, A); plRenderInsights(c, A);
     try{ fxRenderPnlExtras(c, A); }catch(e){ console.error('fx pnl', e); }
     if(!fromLive || !document.activeElement || !document.activeElement.closest('#plUnmapped')) plRenderUnmapped(c);
