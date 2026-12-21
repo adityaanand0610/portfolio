@@ -5339,45 +5339,36 @@ html:root body .topbar-actions{ padding-right:var(--sar); }
 
 /* ======================= TradeVerge 1.4 — Home desk + industry groups ======================= */
 /* ---- Home: your trading first ---- */
-#view-home .h17{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:14px; margin:4px 0 22px; }
+#view-home .h17{ display:flex; flex-direction:column; gap:14px; margin:4px 0 22px; }
+#view-home .fv-panel.h17-pm-off{ display:none !important; }
+#view-home .h17 > .fv-panel.h17-pm{ grid-column:auto; margin:0; box-shadow:inset 0 2px 0 var(--accent) !important; animation:none; }
+#view-home .h17 > #fvHomeKpis{ display:grid !important; grid-template-columns:repeat(4, minmax(0,1fr)) !important; gap:14px !important; margin:0 !important; }
+#view-home .h17 > #fvHomeKpis .fv-kpi{ border-radius:16px !important; min-height:104px; }
+#fvHomeKpis.h17-still .fv-kpi{ animation:none !important; }
+.h17-cards{ display:flex; flex-direction:column; gap:14px; }
 .h17-card{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; min-width:0; overflow:hidden; }
 .h17-card::before{ content:''; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent); }
-.h17-today{ grid-column:span 7; } .h17-risk{ grid-column:span 5; } .h17-pos{ grid-column:span 8; }
-#view-home .h17 > #fvHomeKpis{ grid-column:span 4; display:grid !important; grid-template-columns:1fr !important; gap:14px !important; margin:0 !important; align-content:start; }
-#view-home .h17 > #fvHomeKpis .fv-kpi.h17-dup{ display:none !important; }
-#view-home .h17 > #fvHomeKpis .fv-kpi{ border-radius:16px !important; min-height:96px; }
+.h17-today{ display:grid; grid-template-columns:minmax(280px, 1fr) minmax(0, 1.7fr); gap:20px; align-items:center; }
 .h17-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; min-width:0; }
-.h17-h > span:first-child{ font:700 11.5px/1.2 var(--display) !important; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); display:inline-flex; align-items:center; gap:8px; }
+.h17-h > span:first-child{ font:700 11.5px/1.2 var(--display) !important; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
 .h17-h > span:first-child::before{ content:''; width:6px; height:6px; border-radius:1px; background:var(--accent); box-shadow:0 0 10px var(--accent); }
 .h17-h em{ font-style:normal; font-family:var(--mono) !important; color:var(--ink); background:var(--surface-raised); border:1px solid var(--line-strong); border-radius:999px; padding:1px 7px; font-size:11px; }
 .h17-hr{ display:flex; align-items:center; gap:12px; font-size:12px; color:var(--ink-dim); } .h17-val{ font-family:var(--mono) !important; }
 .h17-link{ border:0; background:none; padding:0; color:var(--accent); font:600 12.5px var(--font); cursor:pointer; white-space:nowrap; }
 .h17-link:hover{ text-decoration:underline; text-underline-offset:3px; }
-.h17-live{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--accent); font-weight:600; }
+.h17-live{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--accent); font-weight:600; white-space:nowrap; }
 .h17-live i{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .h17-live.off{ color:var(--ink-faint); font-weight:500; }
-.h17-big{ font:700 44px/1.05 var(--mono) !important; letter-spacing:-.03em; color:var(--ink); margin:2px 0 4px; }
+.h17-big{ font:700 42px/1.05 var(--mono) !important; letter-spacing:-.03em; color:var(--ink); margin:2px 0 4px; }
 .h17-big.pos{ color:var(--accent); text-shadow:0 0 28px color-mix(in srgb, var(--accent) 30%, transparent); } .h17-big.neg{ color:var(--rose); text-shadow:0 0 28px color-mix(in srgb, var(--rose) 28%, transparent); }
-.h17-sub{ font-size:12.5px; color:var(--ink-faint); margin-bottom:14px; }
-.h17-split{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
-.h17-s{ display:flex; flex-direction:column; gap:3px; text-align:left; border:1px solid var(--line); background:var(--surface-raised); border-radius:12px; padding:10px 12px; cursor:pointer; color:inherit; font:inherit; min-width:0; transition:border-color .15s, background .15s; }
+.h17-sub{ font-size:12.5px; color:var(--ink-faint); }
+.h17-split{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.h17-s{ display:flex; flex-direction:column; gap:3px; text-align:left; border:1px solid var(--line); background:var(--surface-raised); border-radius:12px; padding:11px 13px; cursor:pointer; color:inherit; font:inherit; min-width:0; transition:border-color .15s, background .15s; }
 .h17-s:hover{ border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .h17-s span{ font-size:11px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.h17-s b{ font:700 16px/1.2 var(--mono) !important; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.h17-s b{ font:700 17px/1.2 var(--mono) !important; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .h17-s small{ font-size:11px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .h17 .pos{ color:var(--accent); } .h17 .neg{ color:var(--rose); }
-.h17-m{ margin-bottom:11px; }
-.h17-m-t{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--ink-dim); margin-bottom:5px; }
-.h17-m-t b{ font:600 12.5px var(--mono) !important; color:var(--ink); } .h17-m-t b i{ font-style:normal; color:var(--ink-faint); font-weight:500; }
-.h17-m-bar{ height:6px; border-radius:3px; background:var(--btb-track, var(--line)); overflow:hidden; }
-.h17-m-bar i{ display:block; height:100%; border-radius:3px; background:var(--accent); transition:width .4s; }
-.h17-m.warn .h17-m-bar i{ background:linear-gradient(90deg, var(--accent), var(--rose)); } .h17-m.bad .h17-m-bar i{ background:var(--rose); } .h17-m.off .h17-m-bar{ opacity:.45; }
-.h17-m small{ display:block; margin-top:4px; font-size:11px; color:var(--ink-faint); }
-.h17-alerts{ list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; }
-.h17-alerts li{ font-size:12px; padding:7px 10px; border-radius:9px; border:1px solid var(--warn-line, var(--line)); background:var(--rose-bg); color:var(--ink); }
-.h17-alerts li.warn{ background:var(--surface-raised); border-color:var(--line-strong); color:var(--ink-dim); }
-.h17-okline{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-dim); margin-top:2px; }
-.h17-okline i{ width:8px; height:8px; border-radius:50%; background:var(--accent); }
 .h17-tw{ overflow-x:auto; margin:0 -18px -16px; }
 .h17-t{ width:100%; border-collapse:collapse; font-size:12.5px; }
 .h17-t th{ text-align:left; font:700 10px/1.2 var(--display) !important; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); padding:9px 12px; border-bottom:1px solid var(--line); border-top:1px solid var(--line); background:var(--surface-raised); white-space:nowrap; }
@@ -5391,18 +5382,25 @@ html:root body .topbar-actions{ padding-right:var(--sar); }
 .h17-wb{ display:inline-block; width:44px; height:4px; border-radius:2px; background:var(--btb-track, var(--line)); vertical-align:middle; margin-right:7px; overflow:hidden; } .h17-wb i{ display:block; height:100%; background:var(--accent); }
 .h17-empty{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:8px 0 4px; }
 .h17-empty b{ font-size:15px; color:var(--ink); } .h17-empty span{ font-size:13px; color:var(--ink-dim); max-width:460px; } .h17-empty .btn{ margin-top:8px; }
-.h17-sec{ display:flex; align-items:center; gap:12px; margin:0 0 12px; }
-.h17-sec span{ font:700 12px/1 var(--display) !important; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); }
-.h17-sec::after{ content:''; flex:1; height:1px; background:var(--line); }
-@media (max-width:1100px){ .h17-today, .h17-risk{ grid-column:span 6; } .h17-pos{ grid-column:span 12; } #view-home .h17 > #fvHomeKpis{ grid-column:span 12; grid-template-columns:1fr 1fr !important; } .h17-split{ grid-template-columns:repeat(2, minmax(0,1fr)); } .h17-big{ font-size:38px !important; } }
+@media (max-width:1100px){ .h17-today{ grid-template-columns:1fr; gap:14px; } .h17-big{ font-size:38px !important; } }
 @media (max-width:767.98px){
-  #view-home .h17{ gap:10px; margin-bottom:16px; }
-  .h17-today, .h17-risk, .h17-pos{ grid-column:1 / -1; } .h17-card{ padding:14px 14px; border-radius:14px; }
-  .h17-big{ font-size:36px !important; } .h17-tw{ margin:0 -14px -14px; } .h17-val{ display:none; } .h17-split{ gap:6px; } .h17-s{ padding:9px 10px; }
+  #view-home .h17{ gap:10px; margin-bottom:16px; } .h17-cards{ gap:10px; }
+  #view-home .h17 > #fvHomeKpis{ grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:10px !important; }
+  #view-home .h17 > #fvHomeKpis .fv-kpi{ min-height:0; padding:12px 13px !important; border-radius:14px !important; gap:4px !important; }
+  #view-home .h17 > #fvHomeKpis .fv-kpi-val{ font-size:22px !important; }
+  #view-home .h17 > #fvHomeKpis .fv-kpi-sub{ font-size:11px !important; padding-right:46px; }
+  #view-home .h17 > #fvHomeKpis .fv-kpi svg.spark{ width:52px; height:24px; right:10px; bottom:10px; }
+  #view-home .h17 > #fvHomeKpis .fv-ring{ width:38px; height:38px; right:10px; }
+  .h17-card{ padding:14px 14px; border-radius:14px; } .h17-big{ font-size:34px !important; } .h17-tw{ margin:0 -14px -14px; }
+  .h17-split{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; } .h17-s-w{ grid-column:1 / -1; } .h17-s{ padding:9px 11px; } .h17-s b{ font-size:16px !important; }
+  .h17-val{ display:none; }
   .h17-t th:first-child, .h17-t td:first-child{ padding-left:14px; } .h17-t th:last-child, .h17-t td:last-child{ padding-right:14px; }
-  .h17-t .h17-c-st, .h17-t .h17-c-w, .h17-t th:nth-child(2), .h17-t td:nth-child(2){ display:none; }
+  .h17-t .h17-c-st, .h17-t .h17-c-w, .h17-t .h17-c-q{ display:none; }
   .h17-t td, .h17-t th{ padding:9px 8px; }
 }
+/* solid top bar and bottom bar — nothing shows through while scrolling */
+html:root[data-theme="light"], html:root[data-theme="light"] body{ --glass:#ffffff; }
+html:root[data-theme="dark"], html:root[data-theme="dark"] body{ --glass:#060706; }
 
 /* ---- industry groups (classification only) ---- */
 .ig-c-ad{ font-family:var(--mono); white-space:nowrap; } .ig-t .ig-c-ad .pos, .igs-t .pos{ color:var(--accent); } .ig-t .ig-c-ad .neg, .igs-t .neg{ color:var(--rose); }
@@ -5519,7 +5517,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 </head>
 <body class="on-home-view">
 
-<div id="appLoading" class="mo-splash" aria-label="TradeVerge is loading"><div class="mo-sp-bg"></div><div class="mo-sp-scan"></div><div class="mo-sp-core"><div class="mo-sp-mark"><svg viewBox="0 0 96 96" aria-hidden="true"><rect class="mo-sp-tile" x="4" y="4" width="88" height="88" rx="22"/><g class="mo-sp-c1"><line class="mo-sp-wick mo-sp-up" x1="30" y1="36" x2="30" y2="74"/><rect class="mo-sp-body mo-sp-up" x="25" y="46" width="10" height="20" rx="2"/></g><g class="mo-sp-c2"><line class="mo-sp-wick mo-sp-dn" x1="48" y1="30" x2="48" y2="66"/><rect class="mo-sp-body mo-sp-dn" x="43" y="38" width="10" height="18" rx="2"/></g><g class="mo-sp-c3"><line class="mo-sp-wick mo-sp-up" x1="66" y1="16" x2="66" y2="54"/><rect class="mo-sp-body mo-sp-up" x="61" y="22" width="10" height="24" rx="2"/></g><path class="mo-sp-line" d="M14 78 L30 62 L48 68 L66 42 L82 24"/><circle class="mo-sp-ping" cx="82" cy="24" r="5"/><circle class="mo-sp-dot" cx="82" cy="24" r="4.5"/></svg></div><div class="mo-sp-word display" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">e</span><span style="--i:5" class="accent">V</span><span style="--i:6" class="accent">e</span><span style="--i:7" class="accent">r</span><span style="--i:8" class="accent">g</span><span style="--i:9" class="accent">e</span></div><div class="mo-sp-tag"><b>Plan</b> · Execute · <i>Review</i></div><div class="mo-sp-bar"><i></i></div></div><div class="mo-sp-ver">TRADEVERGE <b>v1.4</b></div></div>
+<div id="appLoading" class="mo-splash" aria-label="TradeVerge is loading"><div class="mo-sp-bg"></div><div class="mo-sp-scan"></div><div class="mo-sp-core"><div class="mo-sp-mark"><svg viewBox="0 0 96 96" aria-hidden="true"><rect class="mo-sp-tile" x="4" y="4" width="88" height="88" rx="22"/><g class="mo-sp-c1"><line class="mo-sp-wick mo-sp-up" x1="30" y1="36" x2="30" y2="74"/><rect class="mo-sp-body mo-sp-up" x="25" y="46" width="10" height="20" rx="2"/></g><g class="mo-sp-c2"><line class="mo-sp-wick mo-sp-dn" x1="48" y1="30" x2="48" y2="66"/><rect class="mo-sp-body mo-sp-dn" x="43" y="38" width="10" height="18" rx="2"/></g><g class="mo-sp-c3"><line class="mo-sp-wick mo-sp-up" x1="66" y1="16" x2="66" y2="54"/><rect class="mo-sp-body mo-sp-up" x="61" y="22" width="10" height="24" rx="2"/></g><path class="mo-sp-line" d="M14 78 L30 62 L48 68 L66 42 L82 24"/><circle class="mo-sp-ping" cx="82" cy="24" r="5"/><circle class="mo-sp-dot" cx="82" cy="24" r="4.5"/></svg></div><div class="mo-sp-word display" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">e</span><span style="--i:5" class="accent">V</span><span style="--i:6" class="accent">e</span><span style="--i:7" class="accent">r</span><span style="--i:8" class="accent">g</span><span style="--i:9" class="accent">e</span></div><div class="mo-sp-tag"><b>Plan</b> · Execute · <i>Review</i></div><div class="mo-sp-bar"><i></i></div></div><div class="mo-sp-ver">TRADEVERGE <b>v1.5</b></div></div>
 
 <div id="toastContainer"></div>
 <div id="celebrateLayer"></div>
@@ -6540,7 +6538,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
         </div>
       </details>
       <div class="about-row"><span>App</span><span class="mono">TradeVerge</span></div>
-      <div class="about-row"><span>Version</span><span><b class="mono" id="moVersion">1.4</b> · <button type="button" class="nt8-link" id="moWhatsNewBtn">What’s new</button></span></div>
+      <div class="about-row"><span>Version</span><span><b class="mono" id="moVersion">1.5</b> · <button type="button" class="nt8-link" id="moWhatsNewBtn">What’s new</button></span></div>
       <div class="about-row"><span>Storage</span><span class="mono" id="aboutStorageMode">Local + Cloud</span></div>
     </div>
 
@@ -10368,7 +10366,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
       r.unreal = mark!==null ? (mark-r.avg)*r.qty*sgn : null;
       if(!q){ var st = r.trades.map(function(t){ return parseFloat(t.unrealizedPnl); }); if(st.length && st.every(function(x){ return !isNaN(x); })) r.unreal = st.reduce(function(a,b){ return a+b; },0); }
       r.unrealPct = (r.unreal!==null && r.cost) ? r.unreal/r.cost*100 : null;
-      r.dayPnl = (q && q.dayChange!==null && q.dayChange!==undefined) ? q.dayChange*r.qty*sgn : null;
+      r.dayPnl = bkDayPnl(r, q, sgn);
       r.dayPct = q ? q.dayChangePct : null;
       return r;
     });
@@ -18947,7 +18945,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   // One motion system for the whole app. Everything runs on transform / opacity (GPU), plays when you
   // arrive somewhere (never on the live re-renders that happen every few seconds), and respects
   // Settings → Animations (Full / Subtle / Off) and the phone's "reduce motion" setting.
-  function tvVersion(){ return '1.4'; }
+  function tvVersion(){ return '1.5'; }
   function moLvl(){ return document.documentElement.getAttribute('data-motion') || 'full'; }
   function moOn(){ return moLvl()!=='off'; }
   function moFull(){ return moLvl()==='full'; }
@@ -18994,6 +18992,10 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var old = document.getElementById('moWhatsNew'); if(old) old.remove();
     var w = document.createElement('div'); w.id = 'moWhatsNew'; w.className = 'mo-wn'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'What\u2019s new');
     var NOTES = {
+      '1.5':[['🎯','Today’s P&L, exact','shares you bought today now count from your buy price, not from yesterday’s close — on Home, Portfolio and Performance'],
+        ['📌','Pinned at the top','today, this week, win rate and journal streak lead Home; risk & limits moved off Home (they stay in the status bar and Performance › Discipline)'],
+        ['⏰','Pre-market routine, 8–9 AM','it shows at the top of Home only between 8 and 9 AM on trading days'],
+        ['🧈','Smoother','Home updates only the numbers that change, and the top and bottom bars are solid — nothing shows through while you scroll']],
       '1.4':[['🏠','Home: your trading first','today’s P&L, open positions and your risk limits on top — markets below'],
         ['🎨','Fresh look everywhere','Portfolio, Trades, Performance, Journal and Market outlook redesigned — every feature where it was'],
         ['🔗','Shared market data','daily closes are downloaded once and shared through your TradeVerge hub, so a new device loads a few files instead of thousands of requests'],
@@ -21891,84 +21893,119 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(MK.tab==='outlook' && MK.panel && MK.panel.offsetParent && Math.abs(olW()-(OL.w||0))>8) olRender(); }, 250); });
   })();
 
-  // ======================= HOME — your trading first (TradeVerge 1.4) =======================
-  // Top of Home: today's P&L (booked + the move on what you hold), your risk limits, and your open positions.
-  // Markets (breadth, industry groups, outlook) and the rest of Home follow below.
+  // ======================= HOME — your trading first (TradeVerge 1.4 → 1.5) =======================
+  // Top of Home: the pre-market routine (only 8–9 AM on trading days), the four pinned tiles (today, this week,
+  // win rate, journal streak), today's P&L and your open positions. Markets and the rest of Home follow.
+  // Updates patch only what changed (no flicker, scroll and hover stay put).
+
+  // ---- a position's P&L for the session: shares held from before move from yesterday's close,
+  //      shares bought this session move from the price you paid ----
+  function bkSessDay(){ try{ var m = btbMap(); return m.ltpDate || todayKey(); }catch(e){ return todayKey(); } }
+  function bkDayPnl(r, q, sgn){
+    if(!q || !(+q.ltp>0)) return null;
+    var lt = +q.ltp, pc = +q.prevClose;
+    if(!(pc>0) && q.dayChange!==null && q.dayChange!==undefined && isFinite(+q.dayChange)) pc = lt - (+q.dayChange);
+    if(!(pc>0) && q.dayChangePct!==null && q.dayChangePct!==undefined && isFinite(+q.dayChangePct)) pc = lt/(1 + (+q.dayChangePct)/100);
+    if(!(pc>0)) return null;
+    var ses = bkSessDay(), tot = 0;
+    r.trades.forEach(function(t){
+      var Q = parseFloat(t.qty); if(!(Q>0)) return;
+      var bought = 0, cost = 0;
+      fxTopLegs(t).forEach(function(l){ if(String(l.dt||'').slice(0, 10)===ses && l.qty>0 && l.price>0){ bought += l.qty; cost += l.qty*l.price; } });
+      var held = Math.min(bought, Q), old = Q - held;                     // anything sold today comes out of the older shares first
+      tot += old*(lt - pc) + (held ? held*(lt - cost/bought) : 0);
+    });
+    return tot*sgn;
+  }
+
   function h17Money(n){ return n===null || n===undefined || isNaN(n) ? '—' : (n>0 ? '+' : '')+fmtMoney(n); }
   function h17Cls(n){ return n===null || n===undefined || isNaN(n) || Math.abs(n)<0.005 ? '' : n>0 ? 'pos' : 'neg'; }
-  function h17Meter(lbl, used, lim, txt, sub){
-    var p = lim>0 ? Math.max(0, Math.min(100, used/lim*100)) : 0, tone = !(lim>0) ? 'off' : p>=100 ? 'bad' : p>=80 ? 'warn' : 'ok';
-    return '<div class="h17-m '+tone+'"><div class="h17-m-t"><span>'+lbl+'</span><b>'+txt+'</b></div><div class="h17-m-bar"><i style="width:'+(lim>0 ? p.toFixed(1) : 0)+'%"></i></div>'+(sub ? '<small>'+sub+'</small>' : '')+'</div>';
+  // make the live DOM look like freshly built markup, touching only what differs
+  function h17Morph(a, b){
+    if(a.nodeType!==b.nodeType || a.nodeName!==b.nodeName){ a.parentNode.replaceChild(b.cloneNode(true), a); return; }
+    if(a.nodeType===3){ if(a.nodeValue!==b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if(a.nodeType!==1) return;
+    var i, aa = a.attributes, ba = b.attributes;
+    for(i=aa.length-1;i>=0;i--){ if(!b.hasAttribute(aa[i].name)) a.removeAttribute(aa[i].name); }
+    for(i=0;i<ba.length;i++){ if(a.getAttribute(ba[i].name)!==ba[i].value) a.setAttribute(ba[i].name, ba[i].value); }
+    var ac = a.childNodes, bc = b.childNodes;
+    if(ac.length!==bc.length){ a.innerHTML = b.innerHTML; return; }
+    for(i=0;i<bc.length;i++) h17Morph(ac[i], bc[i]);
   }
-  function h17Render(){
-    var host = bkEl('h17Desk'); if(!host) return;
-    var R = fxRules(), risk = R.risk, rows = [], s = appSettings, today = todayKey();
+  function h17PreMkt(){
+    var now = Date.now(), d = btbIstDay(now);
+    try{ if(!btbTradingDay(d)) return false; }catch(e){ var wd = new Date(d+'T12:00:00Z').getUTCDay(); if(wd===0 || wd===6) return false; }
+    return now >= Date.parse(d+'T08:00:00+05:30') && now < Date.parse(d+'T09:00:00+05:30');
+  }
+  function h17Html(){
+    var rows = [];
     try{ rows = pf6Rows().rows || []; }catch(e){ rows = []; }
-    var dayOpen = 0, liveN = 0, unreal = 0, haveU = false, cost = 0, value = 0;
-    rows.forEach(function(r){ if((r.dayPnl===null || r.dayPnl===undefined) && r.ltp>0 && r.dayPct!==null && r.dayPct!==undefined && isFinite(r.dayPct)) r.dayPnl = (r.ltp - r.ltp/(1+r.dayPct/100))*r.qty*(r.dir==='short' ? -1 : 1);
-      if(r.dayPnl!==null && r.dayPnl!==undefined){ dayOpen += r.dayPnl; liveN++; } if(r.unreal!==null){ unreal += r.unreal; haveU = true; } cost += r.cost; value += pfCurrent(r); });
-    var booked = R.dayP, nBooked = (db.trades||[]).filter(function(t){ return fxExitDate(t)===today && fxNum(t.pnl)!==null; }).length;
-    var m = btbMap(), mOpen = bkMarketOpen(), sesToday = !!(m && m.ltpDate===today), total = booked + (liveN && sesToday ? dayOpen : 0), sesLbl = m && m.ltpDate ? new Date(m.ltpDate+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : '';
-    var asOf = mOpen ? '<span class="h17-live"><i></i>Live</span>' : '<span class="h17-live off">Market closed'+(m && m.ltpDate ? ' · prices of '+new Date(m.ltpDate+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : '')+'</span>';
-    // ---- today ----
-    var t = '<div class="h17-card h17-today"><div class="h17-h"><span>Today’s P&amp;L</span>'+asOf+'</div>'+
+    var dayOpen = 0, liveN = 0, unreal = 0, haveU = false, cost = 0, value = 0, today = todayKey();
+    rows.forEach(function(r){
+      if(r.dayPnl!==null && r.dayPnl!==undefined){ dayOpen += r.dayPnl; liveN++; }
+      if(r.unreal!==null){ unreal += r.unreal; haveU = true; } cost += r.cost; value += pfCurrent(r);
+    });
+    var R = fxRules(), booked = R.dayP, nBooked = (db.trades||[]).filter(function(t){ return fxExitDate(t)===today && fxNum(t.pnl)!==null; }).length;
+    var m = btbMap(), mOpen = bkMarketOpen(), sesToday = !!(m && m.ltpDate===today), total = booked + (liveN && sesToday ? dayOpen : 0);
+    var sesLbl = m && m.ltpDate ? new Date(m.ltpDate+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : '';
+    var asOf = mOpen ? '<span class="h17-live"><i></i>Live</span>' : '<span class="h17-live off">Market closed'+(sesLbl ? ' · prices of '+sesLbl : '')+'</span>';
+    var t = '<div class="h17-card h17-today"><div class="h17-tl"><div class="h17-h"><span>Today’s P&amp;L</span>'+asOf+'</div>'+
       '<div class="h17-big '+h17Cls(total)+'">'+h17Money(total)+'</div>'+
-      '<div class="h17-sub">'+(liveN && sesToday ? 'booked '+h17Money(booked)+' · open positions '+h17Money(dayOpen) : liveN ? 'booked today · no session today — open positions moved '+h17Money(dayOpen)+' on '+sesLbl : rows.length ? 'booked today · open positions need live prices' : 'booked today')+'</div>'+
+      '<div class="h17-sub">'+(liveN && sesToday ? 'booked '+h17Money(booked)+' · open positions '+h17Money(dayOpen) : liveN ? 'booked today · no session today — open positions moved '+h17Money(dayOpen)+' on '+sesLbl : rows.length ? 'booked today · open positions need live prices' : 'booked today')+'</div></div>'+
       '<div class="h17-split">'+
         '<button type="button" class="h17-s" data-nv-go="performance:overview"><span>Booked today</span><b class="'+h17Cls(booked)+'">'+h17Money(booked)+'</b><small>'+nBooked+' exit'+(nBooked===1 ? '' : 's')+'</small></button>'+
-        '<button type="button" class="h17-s" data-nv-go="portfolio:positions"><span>Open positions '+(sesToday || !sesLbl ? 'today' : '· '+sesLbl)+'</span><b class="'+h17Cls(liveN ? dayOpen : null)+'">'+(liveN ? h17Money(dayOpen) : '—')+'</b><small>'+rows.length+' position'+(rows.length===1 ? '' : 's')+'</small></button>'+
-        '<button type="button" class="h17-s" data-nv-go="performance:periods"><span>This week</span><b class="'+h17Cls(R.wkP)+'">'+h17Money(R.wkP)+'</b><small>booked</small></button>'+
-        '<button type="button" class="h17-s" data-nv-go="portfolio:positions"><span>Open P&amp;L</span><b class="'+h17Cls(haveU ? unreal : null)+'">'+(haveU ? h17Money(unreal) : '—')+'</b><small>'+(cost ? (haveU ? (unreal/cost*100>=0 ? '+' : '')+(unreal/cost*100).toFixed(2)+'% on ' : 'on ')+fmtMoney(cost) : 'nothing open')+'</small></button>'+
+        '<button type="button" class="h17-s" data-nv-go="portfolio:positions" title="Shares you held before move from yesterday’s close; shares bought this session move from your buy price"><span>Open positions '+(sesToday || !sesLbl ? 'today' : '· '+sesLbl)+'</span><b class="'+h17Cls(liveN ? dayOpen : null)+'">'+(liveN ? h17Money(dayOpen) : '—')+'</b><small>'+rows.length+' position'+(rows.length===1 ? '' : 's')+'</small></button>'+
+        '<button type="button" class="h17-s h17-s-w" data-nv-go="portfolio:positions"><span>Open P&amp;L</span><b class="'+h17Cls(haveU ? unreal : null)+'">'+(haveU ? h17Money(unreal) : '—')+'</b><small>'+(cost ? (haveU ? (unreal/cost*100>=0 ? '+' : '')+(unreal/cost*100).toFixed(2)+'% on ' : 'on ')+fmtMoney(cost) : 'nothing open')+'</small></button>'+
       '</div></div>';
-    // ---- risk & limits ----
-    var dl = fxNum(s.dailyLossLimit), wl = fxNum(s.weeklyLossLimit), mt = fxNum(s.maxTradesDay), nT = fxTradesOn(today);
-    var rp = R.openPct, alerts = R.breach.map(function(x){ return '<li class="bad">'+escapeHtml(x)+'</li>'; }).concat(R.warn.map(function(x){ return '<li class="warn">'+escapeHtml(x)+'</li>'; }));
-    var rk = '<div class="h17-card h17-risk"><div class="h17-h"><span>Risk &amp; limits</span><button type="button" class="h17-link" data-nv-go="performance:discipline">Rules →</button></div>'+
-      h17Meter('Open risk', rp||0, risk.limit, rp===null ? '—' : rp.toFixed(1)+'%'+(risk.limit>0 ? ' <i>of '+risk.limit+'%</i>' : ''), risk.total ? fmtMoney(risk.total)+' at stake if every stop is hit'+(risk.noSl ? ' · '+risk.noSl+' without a stop' : '') : (rows.length ? 'no stops set' : 'nothing open'))+
-      h17Meter('Daily loss', Math.max(0, -R.dayP), dl, (R.dayP<0 ? fmtMoney(-R.dayP) : fmtMoney(0))+(dl>0 ? ' <i>of '+fmtMoney(dl)+'</i>' : ''), dl>0 ? '' : 'set a limit in Settings')+
-      h17Meter('Weekly loss', Math.max(0, -R.wkP), wl, (R.wkP<0 ? fmtMoney(-R.wkP) : fmtMoney(0))+(wl>0 ? ' <i>of '+fmtMoney(wl)+'</i>' : ''), wl>0 ? '' : 'set a limit in Settings')+
-      h17Meter('Trades today', nT, mt, nT+(mt>0 ? ' <i>of '+mt+'</i>' : ''), '')+
-      (alerts.length ? '<ul class="h17-alerts">'+alerts.slice(0, 3).join('')+'</ul>' : '<div class="h17-okline"><i></i>Within all your limits</div>')+'</div>';
-    // ---- open positions ----
     var body;
     if(!rows.length) body = '<div class="h17-empty"><b>No open positions</b><span>When you log a trade without an exit it shows here with its live P&amp;L, stop and risk.</span><button type="button" class="btn primary" data-nv-go="trades:new">＋ New trade</button></div>';
     else {
       var list = rows.slice().sort(function(a, b){ return pfCurrent(b)-pfCurrent(a); });
-      body = '<div class="h17-tw"><table class="h17-t"><thead><tr><th>Stock</th><th class="n">Qty @ avg</th><th class="n">LTP · day</th><th class="n">'+(sesToday || !sesLbl ? 'Today' : sesLbl)+'</th><th class="n">P&amp;L</th><th class="n h17-c-st">Stop · risk</th><th class="n h17-c-w">Weight</th></tr></thead><tbody>'+
+      body = '<div class="h17-tw"><table class="h17-t"><thead><tr><th>Stock</th><th class="n h17-c-q">Qty @ avg</th><th class="n">LTP · day</th><th class="n" title="Shares you held before move from yesterday’s close; shares bought this session move from your buy price">'+(sesToday || !sesLbl ? 'Today' : sesLbl)+'</th><th class="n">P&amp;L</th><th class="n h17-c-st">Stop · risk</th><th class="n h17-c-w">Weight</th></tr></thead><tbody>'+
         list.map(function(r){
           var sg = r.dir==='short' ? ' <em class="h17-sh">short</em>' : '';
-          return '<tr data-h17-tk="'+escapeHtml(r.ticker)+'"><td class="h17-tk"><b>'+escapeHtml(r.ticker)+'</b>'+sg+'<small>'+(r.days!==null ? r.days+'d' : '')+(r.live ? ' · <span class="pos">live</span>' : '')+'</small></td>'+
-            '<td class="n">'+r.qty+' <i>@</i> '+bkPx(r.avg)+'</td>'+
+          return '<tr data-h17-tk="'+escapeHtml(r.ticker)+'"><td class="h17-tk"><b>'+escapeHtml(r.ticker)+'</b>'+sg+'<small>'+(r.days!==null && r.days!==undefined ? r.days+'d' : '')+(r.live ? ' · <span class="pos">live</span>' : '')+'</small></td>'+
+            '<td class="n h17-c-q">'+r.qty+' <i>@</i> '+bkPx(r.avg)+'</td>'+
             '<td class="n">'+bkPx(r.ltp)+'<small class="'+h17Cls(r.dayPct)+'">'+(r.dayPct===null || r.dayPct===undefined ? '—' : bkPct(r.dayPct))+'</small></td>'+
             '<td class="n '+h17Cls(r.dayPnl)+'">'+(r.dayPnl===null || r.dayPnl===undefined ? '—' : h17Money(r.dayPnl))+'</td>'+
             '<td class="n '+h17Cls(r.unreal)+'">'+(r.unreal===null ? '—' : h17Money(r.unreal))+'<small class="'+h17Cls(r.unrealPct)+'">'+(r.unrealPct===null ? '' : bkPct(r.unrealPct))+'</small></td>'+
             '<td class="n h17-c-st">'+(r.stop ? bkPx(r.stop) : r.stopMixed ? 'mixed' : '<span class="neg">no stop</span>')+'<small>'+(r.riskAll ? fmtMoney(r.riskAll)+' risk' : r.locked ? 'locked in' : '')+'</small></td>'+
             '<td class="n h17-c-w"><span class="h17-wb"><i style="width:'+Math.min(100, r.w).toFixed(0)+'%"></i></span>'+r.w.toFixed(0)+'%</td></tr>';
-        }).join('')+'</tbody><tfoot><tr><td>Total</td><td></td><td></td><td class="n '+h17Cls(liveN ? dayOpen : null)+'">'+(liveN ? h17Money(dayOpen) : '—')+'</td><td class="n '+h17Cls(haveU ? unreal : null)+'">'+(haveU ? h17Money(unreal) : '—')+'</td><td class="n h17-c-st">'+(risk.total ? fmtMoney(risk.total) : '')+'</td><td class="n h17-c-w">'+fmtMoney(value)+'</td></tr></tfoot></table></div>';
+        }).join('')+'</tbody><tfoot><tr><td>Total</td><td class="h17-c-q"></td><td></td><td class="n '+h17Cls(liveN ? dayOpen : null)+'">'+(liveN ? h17Money(dayOpen) : '—')+'</td><td class="n '+h17Cls(haveU ? unreal : null)+'">'+(haveU ? h17Money(unreal) : '—')+'</td><td class="n h17-c-st">'+(R.risk.total ? fmtMoney(R.risk.total) : '')+'</td><td class="n h17-c-w">'+fmtMoney(value)+'</td></tr></tfoot></table></div>';
     }
     var ps = '<div class="h17-card h17-pos"><div class="h17-h"><span>Open positions'+(rows.length ? ' <em>'+rows.length+'</em>' : '')+'</span><span class="h17-hr">'+(rows.length ? '<span class="h17-val">Value '+fmtMoney(value)+'</span>' : '')+'<button type="button" class="h17-link" data-nv-go="portfolio:positions">Portfolio →</button></span></div>'+body+'</div>';
-    var sig = t+rk+ps; if(host.dataset.sig===sig) return; host.dataset.sig = sig;
-    var kp = bkEl('fvHomeKpis');
-    host.querySelectorAll('.h17-card').forEach(function(c){ c.remove(); });
-    host.insertAdjacentHTML('afterbegin', t+rk+ps);
-    if(kp && kp.parentNode!==host) host.appendChild(kp);
-    if(kp) kp.querySelectorAll('.fv-kpi').forEach(function(b){ var l = (b.querySelector('.fv-kpi-lbl')||{}).textContent||''; b.classList.toggle('h17-dup', /^\s*(today|this week)/i.test(l)); });
+    return t+ps;
+  }
+  function h17Render(){
+    var host = bkEl('h17Desk'); if(!host) return;
+    // pinned: the pre-market routine (8–9 AM, trading days) and the four tiles
+    var pm = bkEl('fvPanelChecklist'), kp = bkEl('fvHomeKpis'), cards = bkEl('h17Cards'), show = h17PreMkt();
+    if(pm){ if(show && pm.parentNode!==host) host.insertBefore(pm, host.firstChild); pm.classList.toggle('h17-pm-off', !show); pm.classList.toggle('h17-pm', show); }
+    if(kp && kp.parentNode!==host) host.insertBefore(kp, cards);
+    var html = h17Html(); if(cards.dataset.sig===html) return; var first = !cards.dataset.sig; cards.dataset.sig = html;
+    if(first){ cards.innerHTML = html; return; }
+    var tpl = document.createElement('div'); tpl.innerHTML = html;
+    if(tpl.childNodes.length!==cards.childNodes.length){ cards.innerHTML = html; return; }
+    for(var i=0;i<tpl.childNodes.length;i++) h17Morph(cards.childNodes[i], tpl.childNodes[i]);
   }
   function h17Mount(){
     var v = bkEl('view-home'); if(!v || bkEl('h17Desk')) return;
     var d = document.createElement('section'); d.id = 'h17Desk'; d.className = 'h17'; d.setAttribute('aria-label', 'Your trading today');
+    d.innerHTML = '<div id="h17Cards" class="h17-cards"></div>';
     var hero = v.querySelector('.home-hero'); if(hero) hero.insertAdjacentElement('afterend', d); else v.insertBefore(d, v.firstChild);
-    var lbl = document.createElement('div'); lbl.className = 'h17-sec'; lbl.innerHTML = '<span>Markets</span>';
-    var bc = bkEl('btbCard'); if(bc) bc.insertAdjacentElement('beforebegin', lbl);
+    var pm = bkEl('fvPanelChecklist'); if(pm) pm.classList.add('h17-pm-off');
     h17Render();
+    setTimeout(function(){ var k = bkEl('fvHomeKpis'); if(k) k.classList.add('h17-still'); }, 1500);   // tiles animate in once, then update quietly
   }
   (function h17Wire(){
     var go = function(){ try{ h17Mount(); h17Render(); }catch(e){ console.warn('home', e); } };
     setTimeout(go, 0);
     var _b = btbRender, at = 0; btbRender = function(){ var r = _b.apply(this, arguments); if(Date.now()-at > 1500){ at = Date.now(); go(); } return r; };
     setInterval(function(){ var v = bkEl('view-home'); if(v && v.classList.contains('active') && document.visibilityState==='visible') go(); }, 5000);
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') go(); });
     try{ var _rd = renderTradeDashboard; renderTradeDashboard = function(){ var r = _rd.apply(this, arguments); go(); return r; }; }catch(e){}
     document.addEventListener('click', function(e){ var r = e.target.closest && e.target.closest('[data-h17-tk]'); if(r){ var tk = r.getAttribute('data-h17-tk'); try{ nvGo('trades', 'chart'); }catch(x){} setTimeout(function(){ try{ chGo(tk, bkSymbolKey(tk)); }catch(x){} }, 80); } });
+    window.__tvHome = {preMkt:h17PreMkt, render:go};
   })();
 
 })();
