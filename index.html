@@ -6215,6 +6215,25 @@ html:root body.c2-act #tpanel-chart .c2.xc-on .c2-bk{ display:inline-flex; color
 #xcCard .xc-n{ margin:0 0 16px; } .xc-h{ margin:4px 0 8px; } .xc-h b{ display:block; font:600 14px/1.3 var(--font); color:var(--ink); } .xc-h small{ font:400 12.5px/1.4 var(--font); color:var(--ink-dim); } .xc-b{ display:flex; gap:8px; margin-top:12px; } .xc-b .btn{ flex:1; justify-content:center; min-height:40px; } #xcCard .xc-b .btn{ flex:0 0 auto; padding:0 18px; }
 @media (max-width:767.98px){ .c2 .ch-pos > .xc-h{ margin-top:6px; } .xc-n{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .xc-n b{ font-size:15px; } .xc-b .btn{ min-height:46px; } }
 
+/* ---- charges you really paid (2.4) ---- */
+.cp-bar{ display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:11px 12px 11px 14px; border:1px solid var(--line-strong); border-radius:12px; background:var(--surface-raised); } .cp-bar span{ flex:1; min-width:0; font:500 13px/1.45 var(--font); color:var(--ink-dim); } .cp-bar b{ font:700 14px/1.3 var(--mono); color:var(--ink); }
+.cp-bar.on{ border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); } html:root body .cp-bar .btn{ flex:none; width:auto; min-height:40px; height:auto; margin:0; padding:0 15px; font-size:13px; white-space:nowrap; }
+.fx-net-note .fx-link, #fxNetNote .fx-link{ white-space:nowrap; }
+.cp-sh{ max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain; } .cp-s{ margin:2px 0 0; padding-right:26px; font:400 13.5px/1.5 var(--font); color:var(--ink-dim); }
+html:root body .cp-amt input{ height:54px; font:700 22px/1 var(--mono); padding-left:38px; letter-spacing:-.02em; } .cp-amt.cu-v{ flex:none; } .cp-amt.cu-v.rs span{ left:15px; font-size:19px; } .cp-amt input::placeholder{ font:500 15px/1 var(--font); letter-spacing:0; color:var(--ink-faint); opacity:1; }
+.cp-d{ display:flex; gap:8px; align-items:center; } html:root body .cp-sh .cp-d input.cu-in{ flex:1; width:auto; min-width:0; height:44px; -webkit-appearance:none; appearance:none; text-align:left; font:600 14.5px/1.2 var(--font); } .cp-d input::-webkit-date-and-time-value{ text-align:left; margin:0; } .cp-d .chip{ flex:none; margin:0; min-height:44px; display:inline-flex; align-items:center; padding:0 12px; }
+.cp-h{ margin-top:7px; font:500 12.5px/1.45 var(--font); color:#f5a524; } .cp-h:empty{ display:none; } html:root[data-theme="light"] .cp-h{ color:#8a5200; }
+.cp-k{ margin-top:16px; border:1px solid var(--line); border-radius:12px; } .cp-k summary{ display:flex; align-items:baseline; gap:8px; padding:12px 14px; min-height:44px; box-sizing:border-box; cursor:pointer; list-style:none; font:600 13.5px/1.4 var(--font); color:var(--ink); } .cp-k summary::-webkit-details-marker{ display:none; } .cp-k summary small{ flex:1; font:500 12px/1.4 var(--font); color:var(--ink-faint); } .cp-k summary::after{ content:''; align-self:center; width:7px; height:7px; margin-right:3px; border:solid var(--ink-faint); border-width:0 1.7px 1.7px 0; transform:rotate(45deg) translate(-2px, -2px); transition:transform .18s; } .cp-k[open] summary::after{ transform:rotate(-135deg) translate(-3px, -3px); }
+.cp-g{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 12px; padding:2px 14px 14px; } .cp-g label{ display:block; min-width:0; } .cp-g label span{ display:block; margin-bottom:5px; font:500 12px/1.3 var(--font); color:var(--ink-dim); } html:root body .cp-sh .cp-g input{ width:100%; height:42px; margin:0; padding:0 12px; font:600 14.5px/1 var(--mono); } .cp-g input::placeholder{ color:var(--ink-faint); opacity:.75; font-weight:500; }
+.cp-p{ margin-top:16px; padding:11px 14px; border-radius:12px; background:var(--surface-raised); border:1px solid var(--line); } .cp-r{ display:flex; align-items:baseline; gap:12px; padding:4px 0; font:500 13.5px/1.4 var(--font); color:var(--ink-dim); } .cp-r span{ flex:1; min-width:0; } .cp-r b{ font:600 14px/1.2 var(--mono); letter-spacing:-.02em; color:var(--ink); white-space:nowrap; } .cp-r.sum{ margin-top:5px; padding-top:9px; border-top:1px solid var(--line); color:var(--ink); font-weight:600; } .cp-r.sum b{ font-size:17px; font-weight:700; } .cp-p .pos{ color:var(--teal); } .cp-p .neg{ color:var(--rose); }
+.cp-p p{ margin:0; font:400 12.5px/1.5 var(--font); color:var(--ink-dim); } .cp-r + p{ margin-top:7px; } .cp-p p.bad{ color:var(--rose); font-weight:500; } .cp-p p.warn{ color:#f5a524; font-weight:500; } html:root[data-theme="light"] .cp-p p.warn{ color:#8a5200; }
+.cp-st{ display:flex; align-items:center; gap:12px; width:100%; margin-top:14px; padding:11px 14px; text-align:left; border:1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius:12px; background:transparent; color:var(--ink-dim); font:500 13px/1.45 var(--font); cursor:pointer; } .cp-st span{ flex:1; } .cp-st b{ color:var(--ink); } .cp-st i{ font-style:normal; font-weight:600; color:var(--accent); white-space:nowrap; }
+.cp-x{ display:block; margin:8px auto 0; min-height:36px; } .cp-x[hidden], .cp-sh [hidden]{ display:none !important; }
+@media (max-width:480px){ .cp-bar:not(.on){ flex-direction:column; align-items:stretch; gap:10px; } }
+html:root body .cp-sh{ padding-bottom:0; } .cp-sh .modal-actions{ position:sticky; bottom:0; z-index:2; margin:4px -22px 0; padding:12px 22px calc(16px + var(--sab, 0px)); background:var(--surface); }
+/* the overall result with charges in it: four parts instead of three */
+.h17-split.n4{ grid-template-columns:repeat(4, minmax(0, 1fr)); } @media (max-width:767.98px){ .h17-split.n4{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+
 </style>
 <script>(function(){try{var d=document.documentElement,S=null;try{S=JSON.parse(localStorage.getItem('study_register_settings_v1')||'null');}catch(e){}
 if(!localStorage.getItem('tv_term_v1')){localStorage.setItem('tv_term_v1','1');localStorage.setItem('study_register_theme','dark');if(S&&S.autoTheme){S.autoTheme=false;localStorage.setItem('study_register_settings_v1',JSON.stringify(S));}}
@@ -6233,7 +6252,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 </head>
 <body class="on-home-view">
 
-<div id="appLoading" class="mo-splash" aria-label="TradeVerge is loading"><div class="mo-sp-bg"></div><div class="mo-sp-scan"></div><div class="mo-sp-core"><div class="mo-sp-mark"><svg viewBox="0 0 96 96" aria-hidden="true"><rect class="mo-sp-tile" x="4" y="4" width="88" height="88" rx="22"/><g class="mo-sp-c1"><line class="mo-sp-wick mo-sp-up" x1="30" y1="36" x2="30" y2="74"/><rect class="mo-sp-body mo-sp-up" x="25" y="46" width="10" height="20" rx="2"/></g><g class="mo-sp-c2"><line class="mo-sp-wick mo-sp-dn" x1="48" y1="30" x2="48" y2="66"/><rect class="mo-sp-body mo-sp-dn" x="43" y="38" width="10" height="18" rx="2"/></g><g class="mo-sp-c3"><line class="mo-sp-wick mo-sp-up" x1="66" y1="16" x2="66" y2="54"/><rect class="mo-sp-body mo-sp-up" x="61" y="22" width="10" height="24" rx="2"/></g><path class="mo-sp-line" d="M14 78 L30 62 L48 68 L66 42 L82 24"/><circle class="mo-sp-ping" cx="82" cy="24" r="5"/><circle class="mo-sp-dot" cx="82" cy="24" r="4.5"/></svg></div><div class="mo-sp-word display" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">e</span><span style="--i:5" class="accent">V</span><span style="--i:6" class="accent">e</span><span style="--i:7" class="accent">r</span><span style="--i:8" class="accent">g</span><span style="--i:9" class="accent">e</span></div><div class="mo-sp-tag"><b>Plan</b> · Execute · <i>Review</i></div><div class="mo-sp-bar"><i></i></div></div><div class="mo-sp-ver">TRADEVERGE <b>v2.3</b></div></div>
+<div id="appLoading" class="mo-splash" aria-label="TradeVerge is loading"><div class="mo-sp-bg"></div><div class="mo-sp-scan"></div><div class="mo-sp-core"><div class="mo-sp-mark"><svg viewBox="0 0 96 96" aria-hidden="true"><rect class="mo-sp-tile" x="4" y="4" width="88" height="88" rx="22"/><g class="mo-sp-c1"><line class="mo-sp-wick mo-sp-up" x1="30" y1="36" x2="30" y2="74"/><rect class="mo-sp-body mo-sp-up" x="25" y="46" width="10" height="20" rx="2"/></g><g class="mo-sp-c2"><line class="mo-sp-wick mo-sp-dn" x1="48" y1="30" x2="48" y2="66"/><rect class="mo-sp-body mo-sp-dn" x="43" y="38" width="10" height="18" rx="2"/></g><g class="mo-sp-c3"><line class="mo-sp-wick mo-sp-up" x1="66" y1="16" x2="66" y2="54"/><rect class="mo-sp-body mo-sp-up" x="61" y="22" width="10" height="24" rx="2"/></g><path class="mo-sp-line" d="M14 78 L30 62 L48 68 L66 42 L82 24"/><circle class="mo-sp-ping" cx="82" cy="24" r="5"/><circle class="mo-sp-dot" cx="82" cy="24" r="4.5"/></svg></div><div class="mo-sp-word display" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">e</span><span style="--i:5" class="accent">V</span><span style="--i:6" class="accent">e</span><span style="--i:7" class="accent">r</span><span style="--i:8" class="accent">g</span><span style="--i:9" class="accent">e</span></div><div class="mo-sp-tag"><b>Plan</b> · Execute · <i>Review</i></div><div class="mo-sp-bar"><i></i></div></div><div class="mo-sp-ver">TRADEVERGE <b>v2.4</b></div></div>
 
 <div id="toastContainer"></div>
 <div id="celebrateLayer"></div>
@@ -7019,7 +7038,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 </div>
 <div class="analytics-subpanel" id="apanel-tax">
   <div class="td-card"><div class="td-card-head pl-head"><span>Tax summary by financial year</span><span class="td-card-sub">estimate · not tax advice</span></div><div id="fxTax"></div></div>
-  <div class="td-card"><div class="td-card-head pl-head"><span>Estimated charges · all closed trades</span></div><div id="fxCharges"></div></div>
+  <div class="td-card"><div class="td-card-head pl-head"><span>Charges · all closed trades</span></div><div id="fxCharges"></div></div>
         <div class="td-card" id="tdCostsCard" style="display:none;">
           <div class="td-card-head"><span>Actual charges · from imported statements</span></div>
           <div class="td-card-sub" style="margin-bottom:8px; display:block;">Brokerage, STT, DP charges, GST &amp; MTF interest — from every P&amp;L Statement you've imported. Gross P&amp;L below covers only trades closed inside those same statement periods, so the two numbers are apples-to-apples.</div>
@@ -7212,7 +7231,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 
       <div class="st-p" data-stp="about">
         <div class="st-g st-kv">
-          <div class="about-row"><span>Version</span><span><b class="mono" id="moVersion">2.3</b> · <button type="button" class="nt8-link" id="moWhatsNewBtn">What’s new</button><span id="swUpd"></span></span></div>
+          <div class="about-row"><span>Version</span><span><b class="mono" id="moVersion">2.4</b> · <button type="button" class="nt8-link" id="moWhatsNewBtn">What’s new</button><span id="swUpd"></span></span></div>
           <div class="about-row"><span>Opens without internet</span><span id="swOff" style="text-align:right;">…</span></div>
           <div class="about-row"><span>Storage</span><span id="aboutStorageMode">Local + Cloud</span></div>
         </div>
@@ -8180,7 +8199,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   function fxRenderPnlExtras(c, A){
     try{ fxRenderMc(c); }catch(e){ console.error('fx mc', e); }
     try{ fxRenderBench(c); }catch(e){ console.error('fx bench', e); }
-    var nt = fxEl('fxNetNote'); if(nt) nt.innerHTML = fxNetMode && c.R.charges ? '<b>'+fmtMoney(c.R.charges)+'</b> estimated charges deducted from '+pmN(c.R.count, c.R.parts.length) : '';
+    var nt = fxEl('fxNetNote'); if(nt) nt.innerHTML = cpNote(c);
     fxEnRun(false);
   }
 
@@ -8188,7 +8207,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   function fxFy(d){ var y = +d.slice(0,4), m = +d.slice(5,7); var s = m>=4 ? y : y-1; return s; }
   function fxRenderTax(){
     var el = fxEl('fxTax'), ce = fxEl('fxCharges'), fe = fxEl('fxChForm'); if(!el) return;
-    var fy = {}, tot = {brokerage:0, stt:0, exchange:0, sebi:0, ipft:0, stamp:0, dp:0, gst:0, total:0, n:0, gross:0, turn:0};
+    var fy = {}, tot = {brokerage:0, stt:0, exchange:0, sebi:0, ipft:0, stamp:0, dp:0, gst:0, mtfInterest:0, mtfPledge:0, other:0, total:0, n:0, gross:0, turn:0};
     (db.trades||[]).forEach(function(t){
       var x = fxExitDate(t), p = fxNum(t.pnl); if(!x || p===null) return;
       var ch = fxTradeCharges(t), ed = fxEntryDate(t), intra = ed===x, days = 0;
@@ -8221,17 +8240,11 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
           var stOldW = (f.st>0 && f.stOld>0) ? Math.min(1, f.stOld/f.st) : 0, ltOldW = (f.lt>0 && f.ltOld>0) ? Math.min(1, f.ltOld/f.lt) : 0;
           var stR = y<2024 ? 0.15 : 0.20*(1-stOldW) + 0.15*stOldW, ltR = y<2024 ? 0.10 : 0.125*(1-ltOldW) + 0.10*ltOldW;
           var tax = Math.max(0, st)*stR + ltTax*ltR;
-          return '<tr><td><b>FY '+y+'–'+String(y+1).slice(2)+'</b></td><td class="num">'+f.n+'</td><td class="num '+(f.spec>=0?'pos':'neg')+'">'+plMoney(f.spec)+'</td><td class="num '+(f.st>=0?'pos':'neg')+'">'+plMoney(f.st)+'</td><td class="num '+(f.lt>=0?'pos':'neg')+'">'+plMoney(f.lt)+'</td><td class="num">'+fmtMoney(ltTax)+'</td><td class="num"><b>'+fmtMoney(tax)+'</b>'+(f.spec>0 ? '<div class="fx-dim">+ slab on '+fmtMoney(f.spec)+'</div>' : '')+'</td><td class="num">'+fmtMoney(f.ch)+'</td></tr>';
+          return '<tr><td><b>FY '+y+'–'+String(y+1).slice(2)+'</b></td><td class="num">'+f.n+'</td><td class="num '+(f.spec>=0?'pos':'neg')+'">'+plMoney(f.spec)+'</td><td class="num '+(f.st>=0?'pos':'neg')+'">'+plMoney(f.st)+'</td><td class="num '+(f.lt>=0?'pos':'neg')+'">'+plMoney(f.lt)+'</td><td class="num">'+fmtMoney(ltTax)+'</td><td class="num"><b>'+fmtMoney(tax)+'</b>'+(f.spec>0 ? '<div class="fx-dim">+ slab on '+fmtMoney(f.spec)+'</div>' : '')+'</td><td class="num">'+cpM(f.ch)+'</td></tr>';
         }).join('')+'</table></div>'+
-        '<div class="fx-dim fx-taxnote">* Estimate only, not tax advice. Gains are after estimated charges except STT. Short-term = held ≤ 12 months (20% from 23 Jul 2024, 15% before); long-term = held > 12 months (12.5% above the ₹1.25 lakh yearly exemption; 10% above ₹1 lakh before FY 2024-25). Short-term losses are set off against long-term gains within the year; carry-forward losses, surcharge and 4% cess are not included. Intraday profit is speculative business income taxed at your slab rate. Check the final numbers against your broker\'s tax P&L or with a CA.</div>';
+        '<div class="fx-dim fx-taxnote">* Estimate only, not tax advice. Gains are after '+(cpNum() ? '' : 'estimated ')+'charges except STT'+(tot.mtfInterest>=.5 ? ' and MTF interest' : '')+'. Short-term = held ≤ 12 months (20% from 23 Jul 2024, 15% before); long-term = held > 12 months (12.5% above the ₹1.25 lakh yearly exemption; 10% above ₹1 lakh before FY 2024-25). Short-term losses are set off against long-term gains within the year; carry-forward losses, surcharge and 4% cess are not included. Intraday profit is speculative business income taxed at your slab rate. Check the final numbers against your broker\'s tax P&L or with a CA.</div>';
     }
-    if(ce){
-      var rows = [['Brokerage','brokerage'],['STT','stt'],['Exchange txn','exchange'],['Stamp duty','stamp'],['DP charges','dp'],['GST','gst'],['SEBI + IPFT', null]];
-      var mx = Math.max(1, tot.brokerage, tot.stt, tot.exchange, tot.stamp, tot.dp, tot.gst);
-      ce.innerHTML = '<div class="pl-stats fx-4"><div class="pl-stat"><span>Est. charges</span><b class="neg">'+fmtMoney(tot.total)+'</b><small>'+tot.n+' exits</small></div><div class="pl-stat"><span>Gross P&amp;L</span><b class="'+(tot.gross>=0?'pos':'neg')+'">'+plMoney(tot.gross)+'</b><small>as recorded</small></div><div class="pl-stat"><span>Net of charges</span><b class="'+(tot.gross-tot.total>=0?'pos':'neg')+'">'+plMoney(tot.gross-tot.total)+'</b><small>&nbsp;</small></div><div class="pl-stat"><span>Charges / gross profit</span><b>'+(tot.gross>0 ? (tot.total/tot.gross*100).toFixed(1)+'%' : '—')+'</b><small>turnover '+fmtMoney(tot.turn)+'</small></div></div>'+
-        '<div class="fx-chbars">'+rows.map(function(r){ var v = r[1] ? tot[r[1]] : tot.sebi+tot.ipft; return '<div class="fx-chb"><span>'+r[0]+'</span><div><i style="width:'+Math.min(100, v/mx*100).toFixed(1)+'%"></i></div><b>'+fmtMoney(v)+'</b></div>'; }).join('')+'</div>'+
-        '<div class="fx-dim">Estimated from each trade\'s entry, exit and quantity using the rates below — actual charges from imported broker statements are shown below.</div>';
-    }
+    if(ce) ce.innerHTML = tot.n ? cpCard(tot) : '<div class="td-empty-note">Close a trade and its charges show here.</div>';
     if(fe && !fe.dataset.done){
       fe.dataset.done = '1'; var cfg = fxChCfg();
       fe.innerHTML = FX_CH_LBL.map(function(r){ return '<label class="fx-chf"><span>'+r[1]+'</span><input type="number" step="any" data-fxch="'+r[0]+'" value="'+cfg[r[0]]+'"></label>'; }).join('');
@@ -8555,7 +8568,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   //   CLB         that common copy, kept in IndexedDB                clPend a newer copy waiting until you finish typing
   var CL_KEY = 'tv_sync_v1', CL_MAPS = ['unrealSnaps','dayCmp','marketStates'], CL_LISTS = ['trades','notes','plans','tradeCharges','capitalHistory'];
   var CL_META = {_rev:1, _n:1, _at:1, _v:1, _sig:1, _by:1, _devs:1, _z:1, _al:1}, CL_LIVE = {markPrice:1, markDate:1, unrealizedPnl:1, liveMark:1};
-  var CL_PREFS = ['tv_ch','tcType','tv_pf6_sort','tv_mk_ratio','tv_ol_rng','tv_ol_seg','tv_mt_u','tv_ig2','tv_eq_open','tv_br_ui','tv_br_depth','tv_nt8_attr','fv_ms_risk','fv_cmp_primary','tv_em_ema','tv_sx'];
+  var CL_PREFS = ['tv_ch','tcType','tv_pf6_sort','tv_mk_ratio','tv_ol_rng','tv_ol_seg','tv_mt_u','tv_ig2','tv_eq_open','tv_br_ui','tv_br_depth','tv_nt8_attr','fv_ms_risk','fv_cmp_primary','tv_em_ema','tv_sx','tv_net'];
   var CL_FIELDS = [['settAccountCapital','accountCapital'],['settMaxRiskPct','maxRiskPct'],['settMaxAllocationPct','maxAllocationPct'],['settMaxSlPct','maxSlPct'],['settDailyLossLimit','dailyLossLimit'],['settWeeklyLossLimit','weeklyLossLimit'],['settMaxOpenRiskPct','maxOpenRiskPct'],['settMaxTradesDay','maxTradesDay']];
   var CL = {rev:'', n:0, un:false, unAt:0, uid:''}, CLB = null, CLX = {seq:0, takes:0, mine:{}, q:Promise.resolve(), tries:0, retry:0, wait:false, why:'', pend:null, unsub:null, okAt:0, inAt:0, hid:0, typed:0, re:0, devs:{}, bytes:0, found:null, first:null, boot:false};
   try{ CL = Object.assign(CL, JSON.parse(localStorage.getItem(CL_KEY)||'{}')); delete CL.ids; delete CL.next; }catch(e){}
@@ -13797,7 +13810,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   // outside those windows are deliberately excluded from the "gross in
   // period" comparison so the percentage isn't diluted by unrelated data.
   function computeChargesSummary(){
-    const periods = db.tradeCharges||[];
+    const periods = cpStmts(db.tradeCharges);
     if(!periods.length) return null;
     const totalCharges = periods.reduce((s,p)=> s + (parseFloat(p.charges&&p.charges.Total)||0), 0);
     const inPeriod = (db.trades||[]).filter(t=>{
@@ -15408,9 +15421,9 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 
   /* ---------- Portfolio value vs invested (daily) ---------- */
   var pvRangeDays = 0, pvPts = [], pvRealised = true;
-  function pvRealisedSeries(){
+  function pvRealisedSeries(net){
     var arr = (db.trades||[]).filter(function(t){ return t.exitDT && t.pnl!==undefined && t.pnl!=='' && !isNaN(parseFloat(t.pnl)); })
-      .map(function(t){ return {d:t.exitDT.slice(0,10), v:parseFloat(t.pnl)}; }).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
+      .map(function(t){ return {d:t.exitDT.slice(0,10), v:parseFloat(t.pnl)-(net ? cpOff(t) : 0)}; }).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
     return function(day){ var sm = 0; for(var i=0;i<arr.length && arr[i].d<=day;i++) sm += arr[i].v; return Math.round(sm); };
   }
   function pvBuildPoints(){
@@ -15420,8 +15433,8 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
       var c = +sn.c, u = +sn.u; if(isNaN(c)||isNaN(u)) return;
       pts.push({d:k, inv:c, val:(sn.v!==undefined && !isNaN(+sn.v)) ? +sn.v : Math.round(c+u), u:u});
     });
-    var rAt = pvRealisedSeries();
-    pts.forEach(function(p){ p.r = rAt(p.d); p.hold = p.val; if(pvRealised){ p.val = p.hold + p.r; p.u = p.u + p.r; } });
+    var rAt = pvRealisedSeries(), nAt = cpNum() ? pvRealisedSeries(1) : rAt;
+    pts.forEach(function(p){ p.r = nAt(p.d); p.hold = p.val; if(pvRealised){ p.val = p.hold + p.r; p.u = p.u + rAt(p.d); } });
     return pts;
   }
   function pvFmtDate(k){ var d = new Date(k+'T00:00:00'); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
@@ -15445,7 +15458,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var cls = function(n){ return n>=0?'pos':'neg'; };
     if(sub){
       var chgTxt = last.chg!==null ? ' · Today <span class="'+cls(last.chg)+'">'+plMoney(last.chg)+'</span>' : '';
-      sub.innerHTML = (pvRealised?'Total value (incl. realised '+plMoney(last.r)+') ':'Value ')+fmtMoney(last.val)+' vs invested '+fmtMoney(last.inv)+' · <span class="'+cls(gap)+'">'+plMoney(gap)+' ('+bkPct(gp)+(pvRealised && gb!==last.inv ? ' of your capital' : '')+')</span>'+chgTxt+' · '+pts.length+' day'+(pts.length===1?'':'s')+' tracked';
+      sub.innerHTML = (pvRealised?'Total value (incl. realised '+plMoney(last.r)+(cpNum() ? ' after charges' : '')+') ':'Value ')+fmtMoney(last.val)+' vs invested '+fmtMoney(last.inv)+' · <span class="'+cls(gap)+'">'+plMoney(gap)+' ('+bkPct(gp)+(pvRealised && gb!==last.inv ? ' of your capital' : '')+')</span>'+chgTxt+' · '+pts.length+' day'+(pts.length===1?'':'s')+' tracked';
     }
     var W = Math.max(320, Math.min(720, wrap.clientWidth||640)), H = W<500 ? 250 : 300, L = 8, R = W<500 ? 44 : 52, T = 14, Bm = 26, barH = W<500 ? 38 : 46, gapY = 12;
     var mainB = H - Bm - barH - gapY;
@@ -15503,7 +15516,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
       var p = pts[i], x = xs(i);
       cur.setAttribute('x1', x); cur.setAttribute('x2', x); cur.setAttribute('opacity', '.5');
       var gl = p.val-p.inv, gb = nwBase(p.inv), glp = gb ? gl/gb*100 : null;
-      tip.innerHTML = '<b>'+pvFmtDate(p.d)+'</b><br>Value '+fmtMoney(p.val)+'<br>Invested '+fmtMoney(p.inv)+(pvRealised?'<br>Realised '+plMoney(p.r):'')+'<br>Gain <span class="'+(gl>=0?'p':'n')+'">'+plMoney(gl)+' ('+bkPct(glp)+')</span>' +
+      tip.innerHTML = '<b>'+pvFmtDate(p.d)+'</b><br>Value '+fmtMoney(p.val)+'<br>Invested '+fmtMoney(p.inv)+(pvRealised?'<br>Realised '+plMoney(p.r)+(cpNum() ? ' after charges' : ''):'')+'<br>Gain <span class="'+(gl>=0?'p':'n')+'">'+plMoney(gl)+' ('+bkPct(glp)+')</span>' +
         (p.chg!==null ? '<br>Day <span class="'+(p.chg>=0?'p':'n')+'">'+plMoney(p.chg)+'</span>' : '');
       tip.style.display = 'block';
       var px = x/W*r.width, tw = tip.offsetWidth;
@@ -19749,7 +19762,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   // One motion system for the whole app. Everything runs on transform / opacity (GPU), plays when you
   // arrive somewhere (never on the live re-renders that happen every few seconds), and respects
   // Settings → Animations (Full / Subtle / Off) and the phone's "reduce motion" setting.
-  function tvVersion(){ return '2.3'; }
+  function tvVersion(){ return '2.4'; }
   function moLvl(){ return document.documentElement.getAttribute('data-motion') || 'full'; }
   function moOn(){ return moLvl()!=='off'; }
   function moFull(){ return moLvl()==='full'; }
@@ -19796,6 +19809,10 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var old = document.getElementById('moWhatsNew'); if(old) old.remove();
     var w = document.createElement('div'); w.id = 'moWhatsNew'; w.className = 'mo-wn'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'What\u2019s new');
     var NOTES = {
+      '2.4':[['🧾','Your real charges','type the total your broker charged you till now, in Performance › Tax & charges. It takes the place of the app’s estimate, to the rupee'],
+        ['🔁','Later sales add themselves','what you sell after that day is estimated on top, without counting a buy twice. Change your number whenever you like'],
+        ['➖','Overall, after charges','with your number in, Home and the top bar show what you really made: realised and unrealised, less charges'],
+        ['🏦','MTF interest in the list','Tax & charges shows MTF interest and pledge fees as well']],
       '2.3':[['📦','Two years of prices, inside the app','the closing prices of all 3,623 stocks since December 2024 come with it. No more long downloads, on any device'],
         ['🕓','4 pm takes seconds','the day’s prices of all stocks load in one go. In the evening NSE’s official closes take their place'],
         ['🌙','It goes on without you','your hub collects every day’s closes in the cloud, also while the app is closed for days or weeks. Open it and it catches up'],
@@ -21014,7 +21031,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var stat = function(list){
       var o = {n:0, w:0, gross:0, net:0, ch:0, int:0, pledge:0, margin:0, val:0, days:0, lev:0, flip:0, flipAmt:0};
       list.forEach(function(t){
-        var g = fxNum(t.pnl); if(g===null) return; var ch = fxTradeCharges(t), m = mtfOf(t), n = g - (ch ? ch.total : 0);
+        var g = fxNum(t.pnl); if(g===null) return; var ch = fxTradeCharges(t), m = mtfOf(t), n = g - (ch ? ch.total : 0); if(m && ch && ch.mtfInterest!==undefined) m = Object.assign({}, m, {interest:ch.mtfInterest});
         o.n++; o.gross += g; o.net += n; if(n>0) o.w++; o.ch += ch ? ch.total : 0;
         o.val += (fxNum(t.qty)||0)*(fxNum(t.entryPrice)||0);
         if(m){ o.int += m.interest; o.pledge += ch && ch.mtfPledge ? ch.mtfPledge*(1+fxChCfg().gst/100) : 0; o.margin += m.margin; o.days += m.days; o.lev += m.lev; if(g>0 && n<=0){ o.flip++; o.flipAmt += g; } }
@@ -25140,6 +25157,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     if((v = g('fv_cmp_primary')) && CMP_KEYS.indexOf(v)>-1) cmpIndexSel = v;
     EQ.open = g('tv_eq_open')!=='0'; MK.ratio = g('tv_mk_ratio')||'sc'; MK.rng = g('tv_ol_rng')||'all'; MK.seg = g('tv_ol_seg')||'all'; MT.u = g('tv_mt_u')==='all' ? 'all' : 'main';
     v = +g('tv_em_ema'); if(EM_N.indexOf(v)>=0) EM.n = v;
+    if((v = g('tv_net'))!==null && (v==='1')!==fxNetMode) pmNet(v==='1', true);           // results as recorded, or after charges
     if((v = j('tv_sx')) && !sxOn()) ['x','g','r','v','s','cmp','ct'].forEach(function(k){ if(v[k]!==undefined) SX[k] = v[k]; });
     CHP = !!CH; clChartPrefs();
   }
@@ -25785,7 +25803,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
   function tbPaint(){
     if(document.visibilityState!=='visible' || !db) return; var home = !!document.querySelector('#view-home.active'), s = tbSes(), T = tbToday(), wide = window.innerWidth>=768, mk = bkEl('tvTape'), pl = bkEl('tbPl'), ln = bkEl('tbLine'), h;
     var has = T && (T.pos>0 || T.nr>0), dv = has && T.d ? T.d.pnl : null, txt = pdSign(dv), dl = has ? nwLbl(T) : '', eye = '<button type="button" class="hb-eye" data-tb="eye" aria-pressed="'+(appSettings.hideAmounts ? 'true' : 'false')+'" title="'+(appSettings.hideAmounts ? 'Show amounts' : 'Hide amounts')+'" aria-label="Hide amounts"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>'+(appSettings.hideAmounts ? '<path d="M4 20 20 4"/>' : '<circle cx="12" cy="12" r="2.8"/>')+'</svg></button>';
-    if(wide && pl){ h = (home || !has ? '' : '<button type="button" class="hb-td" data-nw aria-haspopup="dialog" aria-expanded="'+NW.open+'" title="Realised and unrealised together. Tap to see where it comes from"><span class="nw-c"><span>'+dl+'</span><b class="'+(dv===null ? '' : pdCls(dv))+'">'+txt+'</b></span><span class="nw-c"><span>Overall</span><b class="'+pdCls(T.net)+'">'+pdSign(T.net)+'</b></span></button>')+eye; if(pl.__h!==h){ pl.__h = h; pl.innerHTML = h; } }
+    if(wide && pl){ h = (home || !has ? '' : '<button type="button" class="hb-td" data-nw aria-haspopup="dialog" aria-expanded="'+NW.open+'" title="Realised and unrealised together'+(T.ch ? ', less charges' : '')+'. Tap to see where it comes from"><span class="nw-c"><span>'+dl+'</span><b class="'+(dv===null ? '' : pdCls(dv))+'">'+txt+'</b></span><span class="nw-c"><span>Overall</span><b class="'+pdCls(T.net)+'">'+pdSign(T.net)+'</b></span></button>')+eye; if(pl.__h!==h){ pl.__h = h; pl.innerHTML = h; } }
     if(wide && mk){ h = tbCells().join(''); if(mk.__h!==h){ mk.__h = h; mk.innerHTML = h; TB.w = 0; } tbFit(); }
     if(!wide && ln){                                         // on the phone: as much as fits, the amount always
       var u = '<u class="'+s.st+'"></u>', B = function(l){ return '<button type="button" class="nw-l" data-nw aria-haspopup="dialog" aria-expanded="'+NW.open+'">'+l+'<b class="'+(dv===null ? '' : pdCls(dv))+'">'+txt+'</b></button>'; }, lb = T && T.today ? 'today ' : dl+' ',
@@ -26876,7 +26894,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
 
   // ---------- the switch "Gross / Net of charges": remembered, and for every tab of Performance ----------
   function pmNet(on, quiet){
-    fxNetMode = !!on; try{ localStorage.setItem('tv_net', on ? '1' : '0'); }catch(e){} PM.tw = null;
+    fxNetMode = !!on; if(!quiet) try{ localStorage.setItem('tv_net', on ? '1' : '0'); }catch(e){} PM.tw = null;
     document.querySelectorAll('#fxNetToggle [data-net]').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-net')==='1')===fxNetMode); }); if(quiet) return;
     [renderPnlPanel, renderStrategyBreakdown, renderRiskPanel, renderDisciplinePanel, renderPeriodsPanel, function(){ rocDepPointsAll = buildRocDepositsSeries(); renderRocDepositsRange(rocDepRange); }, pmNote].forEach(function(f){ try{ f(); }catch(e){ console.warn('net', e); } });
   }
@@ -26889,6 +26907,176 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var _s = saveDB, _r = renderAll; saveDB = function(){ pmDrop(); return _s.apply(this, arguments); }; renderAll = function(){ pmDrop(); var r = _r.apply(this, arguments); try{ pmNote(); }catch(e){} return r; };
   })();
   window.__tvPm = {S:PM, ix:pmIx, trades:pmTrades, one:pmOne, comp:function(p){ return plCompute(p||plPeriod); }, an:plAnalytics, met:function(L){ return computeTradeMetrics(L); }, ch:function(t){ return fxTradeCharges(t); }, roc:function(){ return buildRocDepositsSeries(); }, ret:returnOnCapitalPct, back:pmBack, net:pmNet, mode:function(){ return fxNetMode; }, bw:function(){ return computeBestWorst(db.trades); }, week:function(w){ return fxWeekStats(w); }, dims:function(T){ return plDims(T); }, month:pmByMonth, risk:pmRisk, period:function(p){ plPeriod = p; }, db:function(){ return db; }, set:function(k, v){ appSettings[k] = v; }, save:function(){ saveDB(); renderAll(); }, group:plGroups, bucket:function(t){ return plHoldBucket(t.hd); }, wd:plWeekdayStats, en:function(t){ return fxEnGet(t); }, nifty:function(){ return fxNiftyBars(); }, home:function(){ return window.__fvWin ? window.__fvWin() : null; }};
+
+  // ======================= CHARGES YOU REALLY PAID (TradeVerge 2.4) =======================
+  // The total of your broker's report, typed once with the day it goes up to. It takes the place of the app's estimate for everything you
+  // sold up to that moment: each exit carries a share in proportion to its own estimate, so the shares add up to exactly your number.
+  // What you sell later is estimated as before, without what was already paid for it by then (the buy, MTF interest so far): that is in
+  // your number. Kept with the journal and synced: db.chargesPaid = {amt, to, tm, from, kinds, at}; tm = when you typed it, if the last day
+  // was that same day; from = the start of the year if the number is only for this financial year; kinds = the amounts typed one by one.
+  var CP = {ix:null, src:null, k:'', f:null, t:0}, cpEst = fxTradeCharges;
+  var CP_K = [['brokerage', 'Brokerage'], ['stt', 'STT'], ['exchange', 'Exchange fees'], ['stamp', 'Stamp duty'], ['dp', 'DP charges'], ['gst', 'GST'], ['sebi', 'SEBI + IPFT', 'ipft'], ['mtfInterest', 'MTF interest'], ['mtfPledge', 'Pledge fees'], ['other', 'Other']];
+  var CP_ALL = ['brokerage', 'stt', 'exchange', 'stamp', 'dp', 'gst', 'sebi', 'ipft', 'mtfInterest', 'mtfPledge', 'other'];
+  function cpIso(d){ return /^\d{4}-\d\d-\d\d$/.test(d||''); }
+  function cpNum(){ var p = db && db.chargesPaid; return p && p.amt!=='' && +p.amt>=0 && cpIso(p.to) ? p : null; }
+  function cpIn(p, s){ s = String(s||''); return s>=(p.from||'') && s<=(p.tm || p.to+'T99'); }
+  function cpAdd(o){ o.total = 0; CP_ALL.forEach(function(k){ o.total += o[k]||0; }); o.deductible = o.total-(o.stt||0)-(o.mtfInterest||0); return o; }
+  function cpLess(o, s){ var e = Object.assign({}, o); if(s) CP_ALL.forEach(function(k){ if(s[k]) e[k] = Math.max(0, (e[k]||0)-s[k]); }); return cpAdd(e); }
+
+  // what a trade cost apart from its sale: the buys `ok` says yes to, and the interest of the days after `a` up to `b`
+  function cpSide(t, o, ok, a, b){
+    var c = fxChCfg(), I = pmIx(), H = pmChIx(), h = H[t.id]||{}, sh = t.direction==='short', q = fxNum(t.qty)||0, v = (fxNum(t.entryPrice)||0)*q, m = o.mtf, V = 0, W = 0, B = 0, D = 0, e = {}, d1 = fxExitDate(t);
+    var own = t.partialExit && !(t.topups||[]).length ? I.by[I.root[t.id]] : null, L = fxTopLegs(own && (own.topups||[]).length ? own : t).filter(function(l){ return l.price>0 && l.qty>0; }); if(L.length<2) L = [{dt:t.entryDT||t.date, price:v||1, qty:1}];
+    L.forEach(function(l){ var x = l.price*l.qty, y = H.brk(x); V += x; B += y; if(ok(String(l.dt||t.date||''))){ W += x; D += y; } });
+    var w = W/V, x = v*w;
+    e.brokerage = m ? x*mtfCfg().brok/100 : Math.max(0, o.brokerage-(h.xb!==undefined ? h.xb : H.brk((fxNum(t.exitPrice)||0)*q)))*(B ? D/B : 0);
+    e.exchange = x*c.exch/100; e.sebi = x*c.sebi/100; e.ipft = x*c.ipft/100; e.stt = x*(o.intra ? (sh ? c.sttIntra : 0) : c.sttDel)/100; e.stamp = sh ? 0 : x*(o.intra ? c.stampIntra : c.stampDel)/100; e.dp = sh && w ? o.dp : 0;
+    if(m){ var due = function(d){ var z = d && mtfOf(Object.assign({}, t, {exitDT:d})); return z ? z.interest : 0; }; e.mtfPledge = w ? mtfCfg().pledge*(h.pl!==undefined ? h.pl : 1) : 0; e.mtfInterest = Math.max(0, due(b<d1 ? b : d1)-due(a)); }      // as if it had been closed on that day: every buy from its own day
+    e.gst = (e.brokerage+e.exchange+e.sebi+e.ipft+e.dp+(e.mtfPledge||0))*c.gst/100; return cpAdd(e);
+  }
+  // your number by kind: what you typed as it is, the rest in the proportions of the estimate
+  function cpKinds(p, S){
+    var V = {}, K = p.kinds||{}, typed = 0, rest = 0, U = [];
+    CP_K.forEach(function(x){
+      if(x[0]==='other') return; var ks = x[2] ? [x[0], x[2]] : [x[0]], s = ks.reduce(function(a, k){ return a+S[k]; }, 0), v = K[x[0]];
+      if(v===undefined || v===null || v===''){ rest += s; U = U.concat(ks); return; }
+      typed += +v; ks.forEach(function(k, i){ V[k] = s>0 ? v*S[k]/s : i ? 0 : +v; });
+    });
+    var R = Math.max(0, p.amt-typed); U.forEach(function(k){ V[k] = rest>0 ? R*S[k]/rest : 0; }); V.other = rest>0 ? 0 : R; return V;
+  }
+  function cpCalc(p){                                     // {by: the charges of each exit, n: exits in your number, est: what the app would have said for them, …}
+    var X = {by:{}, n:0, est:0, later:0, nl:0, before:0, nb:0, V:{}, total:0}, A = [], S = {}, F = p.from||'', none = 0; CP_ALL.forEach(function(k){ S[k] = 0; });
+    (db.trades||[]).forEach(function(t){
+      if(!t || !t.id || pmPnl(t)===null) return; var o = cpEst(t), at = String(t.exitDT), e = null, s = null;
+      if(at<F){ X.nb++; if(o) X.before += o.total; return; }
+      if(!cpIn(p, at)){ X.nl++; if(!o) return; X.by[t.id] = e = cpLess(o, cpSide(t, o, function(d){ return cpIn(p, d); }, F ? fxAddDays(F, -1) : '', p.to)); X.later += e.total; return; }
+      X.n++; if(o && F && String(t.entryDT||t.date||'')<F){ s = cpSide(t, o, function(d){ return d<F; }, '', fxAddDays(F, -1)); X.before += s.total; }      // bought before the year your number is for
+      if(o) e = cpLess(o, s); if(e && e.total>0){ X.est += e.total; CP_ALL.forEach(function(k){ S[k] += e[k]||0; }); } else { e = null; none++; } A.push([t, o, e, s]);
+    });
+    // an exit without prices has no estimate of its own: it carries an average share
+    var mean = X.est>0 ? X.est/(A.length-none) : 1, W = X.est+none*mean, V = X.V = cpKinds(p, S);
+    A.forEach(function(a){
+      var e = a[2], r = Object.assign({}, a[1]||{intra:fxEntryDate(a[0])===fxExitDate(a[0]), turnover:0});
+      CP_ALL.forEach(function(k){ r[k] = V[k]*(e ? X.est/W*(S[k]>0 ? (e[k]||0)/S[k] : e.total/X.est) : mean/W)+(a[3] ? a[3][k]||0 : 0); }); X.by[a[0].id] = cpAdd(r);
+    });
+    X.total = (X.n ? +p.amt : 0)+X.later+X.before; return X;
+  }
+  function cpIx(){ var p = cpNum(); if(!p) return null; var I = pmIx(), k = JSON.stringify([p, fxChCfg(), mtfCfg()]); if(!CP.ix || CP.src!==I || CP.k!==k){ CP.ix = cpCalc(p); CP.src = I; CP.k = k; } return CP.ix; }
+  fxTradeCharges = function(t){
+    var o = cpEst.apply(this, arguments); if(!t || !t.id || t.parts || !cpNum()) return o; var r = pmIx().by[t.id];
+    if(!r || !r.exitDT || r.exitDT!==t.exitDT || String(r.exitPrice)!==String(t.exitPrice) || fxNum(r.qty)!==fxNum(t.qty)) return o;      // “what if I sell at …” is not the sale itself
+    var x = cpIx().by[t.id]; return x ? Object.assign({}, x) : o;
+  };
+
+  // statements you imported: a period that lies in one already counted is not counted again
+  function cpStmts(L){
+    var out = [], D = (L||[]).filter(function(x){ return x && cpIso(x.from) && cpIso(x.to); }).sort(function(a, b){ return (pmDn(b.to)-pmDn(b.from))-(pmDn(a.to)-pmDn(a.from)) || (b.importedAt>a.importedAt ? 1 : -1); });
+    D.forEach(function(x){ if(!out.some(function(y){ return x.from<=y.to && x.to>=y.from; })) out.push(x); }); return out.concat((L||[]).filter(function(x){ return x && D.indexOf(x)<0; }));
+  }
+  function cpStmt(){
+    var L = cpStmts(db.tradeCharges).filter(function(x){ return cpIso(x.to); }), o = {amt:0, from:'9', to:'', kinds:{}}; if(!L.length) return null;
+    L.forEach(function(x){
+      var n = 0; if(x.to>o.to) o.to = x.to; if((x.from||'')<o.from) o.from = x.from||'';
+      Object.keys(x.charges||{}).forEach(function(l){
+        var v = fxNum(x.charges[l]), s = l.toLowerCase(); if(v===null || s==='total') return; v = Math.abs(v); n += v;
+        var k = /interest/.test(s) ? 'mtfInterest' : /pledge/.test(s) ? 'mtfPledge' : /brokerage/.test(s) ? 'brokerage' : /\bstt\b|securities transaction/.test(s) ? 'stt' : /sebi|ipft|investor protection/.test(s) ? 'sebi' : /exchange|transaction/.test(s) ? 'exchange' : /stamp/.test(s) ? 'stamp' : /\bdp\b|depository/.test(s) ? 'dp' : /gst/.test(s) ? 'gst' : ''; if(k) o.kinds[k] = Math.round(((o.kinds[k]||0)+v)*100)/100;
+      });
+      var t = Math.abs(fxNum((x.charges||{}).Total)||0) || n; o.amt += t;
+    });
+    o.amt = Math.round(o.amt*100)/100; var ks = Object.keys(o.kinds).reduce(function(a, k){ return a+o.kinds[k]; }, 0); if(Math.abs(ks-o.amt)>Math.max(1, o.amt*.01)) o.kinds = null; return o.amt>0 ? o : null;
+  }
+
+  // ---------- where it shows ----------
+  function cpDay(d, y){ return new Date(d+'T00:00:00').toLocaleDateString('en-IN', y || d.slice(0, 4)!==todayKey().slice(0, 4) ? {day:'numeric', month:'short', year:'numeric'} : {day:'numeric', month:'short'}); }
+  function cpM(v){ return fmtMoney(Math.round(v*100)/100); }                                     // shares added up: 4,870.4999999 is 4,870.50
+  function cpEx(n){ return n+' exit'+(n===1 ? '' : 's'); }
+  function cpNote(c){                                     // Overview, under the switch Gross / Net of charges
+    if(!fxNetMode || !c.R.charges) return ''; var p = cpNum(), X = p && cpIx(), of = pmN(c.R.count, c.R.parts.length), b = function(l){ return ' <button type="button" class="fx-link" data-cp-open>'+l+'</button>'; };
+    return p && X.n ? '<b>'+cpM(c.R.charges)+'</b> charges deducted from '+of+(Math.abs(c.R.charges-p.amt)<1 ? ', your total till ' : ', based on your total till ')+cpDay(p.to)+'.'+b('Change') : '<b>'+cpM(c.R.charges)+'</b> estimated charges deducted from '+of+'.'+b('Enter what you really paid');
+  }
+  function cpCard(T){                                     // Tax & charges: everything your sales cost, by kind
+    var p = cpNum(), X = p && cpIx(), sum = function(x){ return (T[x[0]]||0)+(x[2] ? T[x[2]]||0 : 0); }, R = CP_K.filter(function(x, i){ return i<7 || sum(x)>=.5; }), mx = Math.max.apply(null, [1].concat(R.map(sum))), net = Math.round((T.gross-T.total)*100)/100, est = X ? X.later+X.before : 0;
+    var tile = function(l, v, s, cls){ return '<div class="pl-stat"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+s+'</small></div>'; }, say = function(n, s, a){ return cpEx(n)+' '+s+(n===1 ? ' adds ' : ' add ')+fmtMoney(a)+' by estimate.'; };
+    var bar = p ? '<div class="cp-bar on"><span><b>'+fmtMoney(+p.amt)+'</b> paid '+(p.from ? 'in '+fyLabel(fyKeyForDate(p.from))+', ' : '')+'till '+cpDay(p.to, 1)+', your number.'+(!X.n ? ' Nothing was sold up to that day yet, so it isn’t used.' : (X.nl && X.later>=.5 ? ' '+say(X.nl, 'since then', X.later) : '')+(X.before>=.5 ? ' '+fmtMoney(X.before)+' for the time before is estimated.' : ''))+'</span><button type="button" class="btn ghost" data-cp-open>Change</button></div>' :
+      '<div class="cp-bar"><span>These are the app’s estimates. Your broker’s report has the exact total.</span><button type="button" class="btn primary" data-cp-open>Enter what you paid</button></div>';
+    return bar+'<div class="pl-stats fx-4">'+tile('Charges', cpM(T.total), p && X.n ? (est>=.5 ? fmtMoney(est)+' of it estimated' : 'your number, '+cpEx(T.n)) : 'estimated, '+cpEx(T.n), 'neg')+tile('Gross P&amp;L', plMoney(T.gross), 'as recorded', T.gross>=0 ? 'pos' : 'neg')+tile('Net of charges', plMoney(net), '&nbsp;', net>=0 ? 'pos' : 'neg')+tile('Share of profit', T.gross>0 ? (T.total/T.gross*100).toFixed(1)+'%' : '—', 'turnover '+fmtMoney(T.turn))+'</div>'+
+      '<div class="fx-chbars">'+R.map(function(x){ var v = sum(x); return '<div class="fx-chb"><span>'+x[1]+'</span><div><i style="width:'+Math.min(100, v/mx*100).toFixed(1)+'%"></i></div><b>'+fmtMoney(v)+'</b></div>'; }).join('')+'</div>'+
+      '<div class="fx-dim">'+(p && X.n ? (p.kinds ? 'The kinds you typed are exact, the others are split like the estimate.' : 'The split by kind follows the estimate. You can type each kind as well.') : 'Estimated from each trade’s entry, exit and quantity with the rates below.')+((db.tradeCharges||[]).length ? ' What your imported statements say is in the next card.' : '')+'</div>';
+  }
+  function cpTotal(){ var X = cpIx(); return X && (X.n || X.later || X.before) ? X.total : 0; }
+  function cpOff(t){ if(!CP || !cpNum()) return 0; var c = fxTradeCharges(t); return c ? c.total : 0; }                     // what comes off a result, once your number is in
+
+  // ---------- the dialog ----------
+  function cpModal(){
+    var m = bkEl('cpModal'); if(m) return m; m = document.createElement('div'); m.className = 'modal-backdrop'; m.id = 'cpModal';
+    m.innerHTML = '<div class="modal-sheet cu-sh cp-sh" role="dialog" aria-modal="true" aria-labelledby="cpT"><button class="modal-close" type="button" data-cp="close" aria-label="Close">✕</button><div class="modal-title" id="cpT">Charges paid till now</div>'+
+      '<p class="cp-s">The total from your Groww P&amp;L report. It takes the place of the app’s estimate everywhere.</p><div id="cpStm"></div>'+
+      '<label class="cu-l" for="cpAmt">Total charges</label><div class="cu-v rs cp-amt"><input type="text" id="cpAmt" inputmode="decimal" autocomplete="off" placeholder="for example 4,870.50"><span aria-hidden="true">₹</span></div>'+
+      '<label class="cu-l" for="cpTo">Paid up to and including</label><div class="cp-d"><input type="date" id="cpTo" class="cu-in"><button type="button" class="chip" data-cp="y">Yesterday</button><button type="button" class="chip" data-cp="t">Today</button></div><div class="cp-h" id="cpHint" role="status"></div>'+
+      '<div id="cpFromW" hidden><div class="cu-l" id="cpFromL">What it covers</div><div class="cu-seg" id="cpFrom" role="radiogroup" aria-labelledby="cpFromL"></div></div>'+
+      '<details class="cp-k" id="cpKinds"><summary><span>Type each kind</span><small>optional</small></summary><div class="cp-g" id="cpG"></div></details><div class="cp-p" id="cpPrev" role="status"></div>'+
+      '<button type="button" class="fx-link cp-x" data-cp="del" id="cpDel">Go back to the app’s estimate</button><div class="modal-actions"><button class="btn primary" type="button" data-cp="save">Save</button><button class="btn ghost" type="button" data-cp="close">Cancel</button></div></div>';
+    document.body.appendChild(m); return m;
+  }
+  function cpRead(s){ s = String(s===undefined || s===null ? '' : s).replace(/[₹,\s]/g, '').replace(/^(rs\.?|inr)/i, '').replace(/^[-−–+]/, '').replace(/\/-$/, ''); if(!s) return null; return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Math.round(parseFloat(s)*100)/100 : NaN; }
+  function cpShow(v){ return v===null || v===undefined || v==='' ? '' : (+v).toLocaleString('en-IN', {maximumFractionDigits:2}); }
+  function cpOpen(){
+    var m = cpModal(), p = cpNum(), st = cpStmt(); if(p && st && st.to<=p.to) st = null; CP.f = {fy:!!(p && p.from), auto:!p, st:st, tried:false};
+    bkEl('cpAmt').value = p ? cpShow(p.amt) : ''; var to = bkEl('cpTo'); to.max = todayKey(); to.value = p ? p.to : todayKey(); bkEl('cpDel').hidden = !p;
+    bkEl('cpStm').innerHTML = st ? '<button type="button" class="cp-st" data-cp="stm"><span>Your imported statements add up to <b>'+fmtMoney(st.amt)+'</b> till '+cpDay(st.to)+'.</span><i>Use it</i></button>' : '';
+    cpGrid(p && p.kinds); bkEl('cpKinds').open = !!(p && p.kinds); cpPrev(); m.classList.add('open'); m.firstChild.scrollTop = 0;
+    if(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(function(){ var a = bkEl('cpAmt'); a.focus(); a.select(); }, 60);
+  }
+  function cpGrid(K){
+    var mtf = (db.trades||[]).some(mtfIs), e = bkEl('cpG'); e.innerHTML = CP_K.filter(function(x){ return x[0]!=='other' && (mtf || !/^mtf/.test(x[0]) || (K && K[x[0]]!==undefined)); }).map(function(x){ return '<label><span>'+x[1]+'</span><input type="text" inputmode="decimal" autocomplete="off" data-cpk="'+x[0]+'" value="'+(K ? cpShow(K[x[0]]) : '')+'"></label>'; }).join('');
+  }
+  function cpFy(to){ return cpIso(to) ? fyKeyForDate(to)+'-04-01' : ''; }
+  function cpForm(){                                      // what's in the fields: {p} or {bad, at}
+    var a = cpRead(bkEl('cpAmt').value), to = bkEl('cpTo').value, K = {}, ks = 0, any = false, bad = null, td = todayKey(), o = {p:null, a:a, to:cpIso(to) && to<=td ? to : td};
+    document.querySelectorAll('#cpG input').forEach(function(i){ var v = cpRead(i.value); if(v===null) return; if(v!==v){ bad = bad||i; return; } K[i.getAttribute('data-cpk')] = v; ks = Math.round((ks+v)*100)/100; any = true; });
+    o.ks = ks; o.any = any; var fy = CP.f.fy && cpOld(o.to); o.p = {amt:a===null || a!==a ? 0 : a, to:o.to, tm:o.to===td ? fxNowLocal() : '', from:fy ? cpFy(o.to) : '', kinds:any ? K : null, at:Date.now()};
+    if(a!==a) return Object.assign(o, {bad:'The total has to be a number.', at:'cpAmt'}); if(bad) return Object.assign(o, {bad:'Each kind has to be a number.', at:bad}); if(a===null) return Object.assign(o, {bad:'Type the total first.', at:'cpAmt', empty:true});
+    if(!cpIso(to)) return Object.assign(o, {bad:'Choose the day your number goes up to.', at:'cpTo'}); if(to>td) return Object.assign(o, {bad:'That day is still to come.', at:'cpTo'});
+    if(any && ks>a+.005) return Object.assign(o, {bad:'The kinds add up to '+fmtMoney(ks)+', more than your total.', at:'cpAmt'}); return o;
+  }
+  function cpOld(to){ var f = cpFy(to); return (db.trades||[]).some(function(t){ return pmPnl(t)!==null && fxExitDate(t)<f; }); }        // did you sell anything before that financial year?
+  function cpPrev(){
+    var f = cpForm(), p = f.p, X = cpCalc(p), el = bkEl('cpPrev'), td = todayKey(), old = cpOld(f.to), hint = '', g = 0, no = !X.n, day = cpDay(p.to);
+    (db.trades||[]).forEach(function(t){ var v = pmPnl(t); if(v!==null) g += v; });
+    if(p.to===td && (db.trades||[]).some(function(t){ return pmPnl(t)!==null && fxExitDate(t)===td; })) hint = 'You sold something today. If your report doesn’t have it yet, choose yesterday.'; bkEl('cpHint').textContent = hint;
+    [['y', fxAddDays(td, -1)], ['t', td]].forEach(function(x){ document.querySelector('#cpModal [data-cp="'+x[0]+'"]').classList.toggle('on', bkEl('cpTo').value===x[1]); });
+    bkEl('cpFromW').hidden = !old; if(old){ var h = [[0, 'Everything so far'], [1, 'Only '+fyLabel(fyKeyForDate(f.to))]].map(function(x){ var on = !!x[0]===!!CP.f.fy; return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on ? 'on' : '')+'" data-cp-fy="'+x[0]+'">'+x[1]+'</button>'; }).join(''), w = bkEl('cpFrom'); if(w.__h!==h){ w.__h = h; w.innerHTML = h; } }
+    document.querySelectorAll('#cpG input').forEach(function(i){ var k = i.getAttribute('data-cpk'), v = (X.V[k]||0)+(k==='sebi' ? X.V.ipft||0 : 0); i.placeholder = f.empty || !(v>=.5) ? '' : '≈ '+Math.round(v).toLocaleString('en-IN'); });
+    var row = function(l, v, c){ return '<div class="cp-r'+(c ? ' '+c : '')+'"><span>'+l+'</span><b class="'+pdCls(v)+'">'+pdSign(v)+'</b></div>'; }, foot = 'The app’s own estimate for the '+(X.n===1 ? 'same exit' : 'same '+cpEx(X.n))+' is '+fmtMoney(X.est)+'.', far = !f.bad && X.est>50 && (p.amt>X.est*3 || p.amt<X.est/3);
+    if(no) el.innerHTML = '<p class="'+(CP.f.tried ? 'bad' : '')+'">Nothing was sold up to '+day+(p.from ? ' in this financial year' : '')+', so there is nothing to deduct charges from yet.</p>';
+    else if(f.bad) el.innerHTML = '<p class="'+(f.empty && !CP.f.tried ? '' : 'bad')+'">'+(f.empty && !CP.f.tried ? 'The app’s own estimate for '+cpEx(X.n)+' up to '+day+' is '+fmtMoney(X.est)+'.' : f.bad)+'</p>';
+    else el.innerHTML = row('Booked so far', g)+row('Your charges till '+day, -p.amt)+(X.nl ? row(cpEx(X.nl)+' after that, estimated', -X.later) : '')+(X.before>=.5 ? row('Before '+fyLabel(fyKeyForDate(p.to))+', estimated', -X.before) : '')+row('After charges', g-X.total, 'sum')+'<p class="'+(far ? 'warn' : '')+'">'+foot+(far ? ' That is far from your number: check the amount and the day.' : '')+'</p>';
+    f.no = no; return f;
+  }
+  function cpClose(){ var m = bkEl('cpModal'); if(m) m.classList.remove('open'); CP.f = null; }
+  function cpSaved(){ saveDB(); renderAll(); }
+  function cpSave(){
+    CP.f.tried = true; clearTimeout(CP.t); var f = cpPrev(); if(f.bad || f.no){ var e = f.no && !f.bad ? bkEl('cpTo') : typeof f.at==='string' ? bkEl(f.at) : f.at; if(e){ if(e.closest('details')) bkEl('cpKinds').open = true; e.focus(); } return; }
+    db.chargesPaid = f.p; cpClose(); cpSaved(); var on = !fxNetMode; if(on) pmNet(true); showToast('Saved. '+(on ? 'Performance now shows your results after charges.' : 'Your results are worked out with it.'), 'success');
+  }
+  function cpDel(){ delete db.chargesPaid; cpClose(); cpSaved(); if(fxNetMode) pmNet(true); showToast('The app estimates your charges again.', 'success'); }
+  function cpKindsIn(){                                   // the total follows the kinds as long as you haven't typed one yourself
+    var f = cpForm(); if(!CP.f.auto || f.bad && f.at && typeof f.at!=='string') return; bkEl('cpAmt').value = f.any ? cpShow(f.ks) : '';
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target, b; if(!t || !t.closest) return; if(t.closest('[data-cp-open]')){ e.preventDefault(); cpOpen(); return; } if(!CP.f) return; if(t.id==='cpModal'){ cpClose(); return; }
+    if((b = t.closest('[data-cp-fy]'))){ CP.f.fy = b.getAttribute('data-cp-fy')==='1'; cpPrev(); return; } if(!(b = t.closest('[data-cp]'))) return; var k = b.getAttribute('data-cp');
+    if(k==='close') cpClose(); else if(k==='save') cpSave(); else if(k==='del') cpDel(); else if(k==='t' || k==='y'){ bkEl('cpTo').value = k==='t' ? todayKey() : fxAddDays(todayKey(), -1); cpPrev(); }
+    else if(k==='stm'){ var s = CP.f.st; bkEl('cpAmt').value = cpShow(s.amt); bkEl('cpTo').value = s.to>todayKey() ? todayKey() : s.to; CP.f.auto = false; CP.f.fy = cpOld(bkEl('cpTo').value) && s.from>=cpFy(s.to); cpGrid(s.kinds); bkEl('cpKinds').open = !!s.kinds; cpPrev(); }
+  });
+  document.addEventListener('input', function(e){ var t = e.target; if(!CP.f || !t || !t.closest || !t.closest('#cpModal')) return; if(t.id==='cpAmt') CP.f.auto = !t.value.trim(); else if(t.getAttribute('data-cpk')) cpKindsIn(); clearTimeout(CP.t); CP.t = setTimeout(function(){ if(CP.f) cpPrev(); }, 90); });
+  document.addEventListener('keydown', function(e){
+    if(!CP.f) return; if(e.key==='Escape'){ e.stopPropagation(); cpClose(); } else if(e.key==='Enter' && e.target && e.target.tagName==='INPUT'){ e.preventDefault(); cpSave(); }
+    else if(e.key==='Tab'){ var L = [].filter.call(document.querySelectorAll('#cpModal button, #cpModal input, #cpModal summary'), function(x){ return x.offsetParent; }), a = L[0], z = L[L.length-1]; if(e.shiftKey && document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus(); } }
+  }, true);
+  // the page Tax & charges follows when something changes elsewhere (another device, new rates)
+  (function(){ var _r = renderAll; renderAll = function(){ var r = _r.apply(this, arguments); try{ if(document.querySelector('#apanel-tax.active')) fxRenderTax(); }catch(e){ console.warn('charges', e); } return r; }; })();
+  window.__tvCp = {num:cpNum, ix:cpIx, calc:cpCalc, est:function(t){ return cpEst(t); }, ch:function(t){ return fxTradeCharges(t); }, side:cpSide, total:cpTotal, stmt:cpStmt, stmts:cpStmts, read:cpRead, open:cpOpen};
 
   // ======================= WHAT YOUR PORTFOLIO DID (TradeVerge 2.2) =======================
   // One result for a day, the same everywhere: the shares you hold move from yesterday's close (or from your price, if you bought them
@@ -26908,7 +27096,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var m = btbMap(), td = todayKey(), H = null, u = 0, o = {day:m.ltpDate, live:m.open, today:m.ltpDate===td, real:0, nr:0, unreal:null, pos:0, priced:0, cost:0, value:0, booked:0, nb:0, wk:0, mo:0, d:null, wait:0}, w0 = fxWeekStart(td), m0 = td.slice(0, 8)+'01';
     try{ H = pdCalc(); }catch(e){ console.warn('net', e); }
     (db.trades||[]).forEach(function(t){ var p = pmPnl(t), x = fxExitDate(t); if(p===null) return; o.real += p; o.nr++; if(x===td){ o.booked += p; o.nb++; } if(x>=w0) o.wk += p; if(x>=m0) o.mo += p; });
-    bkOpenRows().forEach(function(r){ o.pos++; o.cost += r.cost; o.value += pfCurrent(r); if(r.unreal!==null){ u += r.unreal; o.priced++; } }); if(o.priced) o.unreal = u; o.net = o.real+u;
+    bkOpenRows().forEach(function(r){ o.pos++; o.cost += r.cost; o.value += pfCurrent(r); if(r.unreal!==null){ u += r.unreal; o.priced++; } }); if(o.priced) o.unreal = u; o.ch = 0; try{ o.ch = cpTotal(); }catch(e){ console.warn('charges', e); } o.net = o.real+u-o.ch;      // the charges count once you have typed what you really paid (paid24.js)
     var l = H && H.live; if(l){ if(l.n || !l.miss) o.d = {pnl:l.pnl, p:l.p, held:l.held, sold:l.sold, n:l.n, miss:l.miss}; } else if(H && H.rec && H.rec.length) o.d = {pnl:0, p:0, held:0, sold:0, n:0, miss:0};
     o.week = nwSpan(H, w0); o.month = nwSpan(H, m0); o.wait = H ? H.wait||0 : 0; NW.s = o; NW.at = Date.now(); return o;
   }
@@ -26935,8 +27123,8 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     var o = nwSum(true), cap = parseFloat(appSettings && appSettings.accountCapital), pc = nwOwn(o), n = pmTrades(null, true).length, day = o.day ? new Date(o.day+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : '';
     var as = bkLoginNeeded ? '<span class="h17-live off">Prices paused</span>' : bkMarketOpen() ? '<span class="h17-live"><i></i>Live</span>' : '<span class="h17-live off">Market closed'+(day ? ', prices of '+day : '')+'</span>', s = function(go, l, v, sub, w){ return '<button type="button" class="h17-s'+(w ? ' h17-s-w' : '')+'" data-nv-go="'+go+'"><span>'+l+'</span><b class="'+h17Cls(v)+'">'+h17Money(v)+'</b><small>'+sub+'</small></button>'; };
     if(!o.pos && !o.nr) return '<div class="h17-card h17-today"><div class="h17-empty"><b>Your result shows here</b><span>Log a trade: what you book and what is still open count together.</span><button type="button" class="btn primary" data-nv-go="trades:new">＋ New trade</button></div></div>';
-    return '<div class="h17-card h17-today"><div class="h17-tl"><div class="h17-h"><span>Overall result</span>'+as+'</div><div class="h17-big '+h17Cls(o.net)+'">'+h17Money(o.net)+'</div><div class="h17-sub">'+(o.pos && !o.priced ? 'realised only, your open positions need live prices' : (o.pos>o.priced ? o.priced+' of '+o.pos+' positions priced' : 'realised and unrealised together')+(cap>0 ? ', '+nwP(o.net/cap*100)+' of your capital' : ''))+'</div></div><div class="h17-split">'+
-      s('performance:overview', 'Realised', o.real, pmN(n)+' closed')+s('portfolio:positions', 'Unrealised', o.unreal, o.pos ? (pc===null ? 'needs live prices' : nwP(pc)+' on '+fmtMoney(o.cost)) : 'nothing open')+s('performance:periods', 'This month', o.month.n ? o.month.pnl : null, o.mo ? 'booked '+h17Money(o.mo) : 'nothing booked', 1)+'</div></div>';
+    return '<div class="h17-card h17-today"><div class="h17-tl"><div class="h17-h"><span>Overall result</span>'+as+'</div><div class="h17-big '+h17Cls(o.net)+'">'+h17Money(o.net)+'</div><div class="h17-sub">'+(o.pos && !o.priced ? 'realised only'+(o.ch ? ' and after charges' : '')+', your open positions need live prices' : (o.pos>o.priced ? o.priced+' of '+o.pos+' positions priced'+(o.ch ? ', after charges' : '') : o.ch ? 'after charges' : 'realised and unrealised together')+(cap>0 ? ', '+nwP(o.net/cap*100)+' of your capital' : ''))+'</div></div><div class="h17-split'+(o.ch ? ' n4' : '')+'">'+
+      s('performance:overview', 'Realised', o.real, pmN(n)+' closed')+s('portfolio:positions', 'Unrealised', o.unreal, o.pos ? (pc===null ? 'needs live prices' : nwP(pc)+' on '+fmtMoney(o.cost)) : 'nothing open')+(o.ch ? s('performance:tax', 'Charges', -Math.round(o.ch), 'till '+cpDay(cpNum().to)+(o.ch-cpNum().amt>=1 ? ' and since' : '')) : '')+s('performance:periods', 'This month', o.month.n ? o.month.pnl : null, o.mo ? 'booked '+h17Money(o.mo) : 'nothing booked', !o.ch)+'</div></div>';
   };
   (function(){ var _r = h17Render; h17Render = function(){ var r = _r.apply(this, arguments); try{ nwKpi(); }catch(e){ console.warn('tiles', e); } return r; }; })();
 
@@ -26946,7 +27134,7 @@ d.setAttribute('data-theme',localStorage.getItem('study_register_theme')||'dark'
     if(!d) no.push(o.pos ? 'Today needs live prices.' : 'Nothing was held in the last session.'); else if(d.miss>0) no.push('Shares worth '+fmtMoney(d.miss)+' have no price right now and are left out of today.'); if(o.pos>o.priced) no.push((o.pos-o.priced)+' position'+(o.pos-o.priced===1 ? ' has' : 's have')+' no price, so '+(o.pos-o.priced===1 ? 'it is' : 'they are')+' missing in unrealised.'); if(o.wait) no.push('Older closing prices are still being read; week and month can change a little.');
     return '<div class="nw-h"><b>Your portfolio</b><span class="'+(o.live && !bkLoginNeeded ? 'on' : '')+'">'+(bkLoginNeeded ? 'prices paused' : o.live ? 'live' : o.day ? 'prices of '+fxDateLbl(o.day) : '')+'</span></div>'+
       r(nwLbl(o, 1), d ? d.pnl : null, d && d.n ? nwP(d.p) : '', 'big')+(d && d.sold ? r('Shares you hold', d.held, '', 'sub')+r(o.today ? 'Shares sold today' : 'Shares sold that day', d.sold, '', 'sub') : '')+r('This week', o.week.n ? o.week.pnl : null)+r('This month', o.month.n ? o.month.pnl : null)+
-      '<hr>'+r('Unrealised', o.unreal, nwP(pc))+r('Realised', o.nr ? o.real : null)+r('Overall', o.net, '', 'big')+(no.length ? '<p>'+no.join(' ')+'</p>' : '<p>Shares count from the close before, or from your price if you bought them that day.</p>')+
+      '<hr>'+r('Unrealised', o.unreal, nwP(pc))+r('Realised', o.nr ? o.real : null)+(o.ch ? r('Charges', -o.ch) : '')+r('Overall', o.net, '', 'big')+(no.length ? '<p>'+no.join(' ')+'</p>' : '<p>Shares count from the close before, or from your price if you bought them that day.</p>')+
       '<div class="nw-b"><button type="button" class="btn ghost" data-nv-go="portfolio:positions" data-nw-x>Portfolio</button><button type="button" class="btn ghost" data-nv-go="performance:overview" data-nw-x>Performance</button></div>';
   }
   function nwOpen(on, from){
